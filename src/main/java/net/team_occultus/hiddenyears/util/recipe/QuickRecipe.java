@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
-public interface QuickRecipe<T extends Container> extends net.minecraft.world.item.crafting.Recipe<T> {
+public interface QuickRecipe extends net.minecraft.world.item.crafting.Recipe<Container> {
 
     default boolean matches(Container p_44002_, Level p_44003_) {
         return false;

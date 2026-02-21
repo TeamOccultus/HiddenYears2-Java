@@ -1,0 +1,27 @@
+package net.team_occultus.hiddenyears.recipe.magic_smithing_table;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.team_occultus.hiddenyears.register.recipe.HYRecipeSerializer;
+import net.team_occultus.hiddenyears.register.recipe.HYRecipeType;
+import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
+
+public record MagicSmithingTableRecipe(ResourceLocation id, Type type, String lore, String base, String addition, ItemStack output) implements QuickRecipe {
+    public enum Type{ADDTIONAL,TRANSFROM}
+    @Override
+    public ResourceLocation getId() {
+        return this.id;
+    }
+
+    @Override
+    public RecipeSerializer<?> getSerializer() {
+        return HYRecipeSerializer.MagicSmithingTableRecipeSerializer.get();
+    }
+
+    @Override
+    public RecipeType<?> getType() {
+        return HYRecipeType.MagicSmithingTableRecipeType.get();
+    }
+}
