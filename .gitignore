@@ -117,4 +117,5 @@ runs/
 
 # Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
 !gradle-wrapper.jar
-/src/main/java/net/team_occultus/hiddenyears/QuickFile.java
+/src/main/java/net/team_occultus/hiddenyears/workflow/*
+/src/main/resources/zh_CN.json
