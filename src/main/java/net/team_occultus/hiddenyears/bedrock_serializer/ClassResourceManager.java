@@ -24,7 +24,7 @@ public class ClassResourceManager implements ResourceManager {
         }
     }
     private static Map<ResourceLocation,Resource> findResources(String path){
-        Resource resource= new Resource(PackResources.METADATA_EXTENSION,"");
+        Resource resource= new Resource(PackResources.METADATA_EXTENSION,"12");
     }
     @Override
     public Set<String> getNamespaces() {
