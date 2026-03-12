@@ -1,0 +1,107 @@
+{
+  "music.boss.ruby": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "hiddenyears:music/boss/ruby",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss.pharaohs_ghost": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "hiddenyears:music/boss/pharaohs_ghost",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss.common": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "hiddenyears:music/boss/common_battle",
+        "stream": true
+      }
+    ]
+  },
+  "music.biome.cherry_plains": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "hiddenyears:music/biome/plain_thoughts",
+        "stream": true
+      }
+    ]
+  },
+  "use.coin": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "hiddenyears:item/coin"
+      }
+    ]
+  },
+  "mob.mutas_wrath.death": {
+    "category": "hostile",
+    "sounds": [
+      "hiddenyears:mob/mutas_wrath_death"
+    ]
+  },
+  "mob.mutas_wrath.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "hiddenyears:mob/mutas_wrath_hit"
+    ]
+  },
+  "mob.mutas_wrath.say": {
+    "category": "hostile",
+    "sounds": [
+      "hiddenyears:mob/mutas_wrath_say"
+    ]
+  },
+  "ui.challenge_complete": {
+    "category": "ui",
+    "sounds": [
+      {
+        "name": "hiddenyears:ui/challenge_complete"
+      }
+    ]
+  },
+  "music.biome.desert_song": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "hiddenyears:music/biome/desert_song",
+        "stream": true,
+        "volume": 1.2
+      }
+    ]
+  },
+  "mob.lunamutatio.death": {
+    "category": "hostile",
+    "sounds": [
+      "hiddenyears:mob/lunamutatio_death_1",
+      "hiddenyears:mob/lunamutatio_death_2"
+    ]
+  },
+  "mob.lunamutatio.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "hiddenyears:mob/lunamutatio_hurt_1",
+      "hiddenyears:mob/lunamutatio_hurt_2",
+      "hiddenyears:mob/lunamutatio_hurt_3",
+      "hiddenyears:mob/lunamutatio_hurt_4",
+      "hiddenyears:mob/lunamutatio_hurt_5"
+    ]
+  },
+  "mob.lunamutatio.say": {
+    "category": "hostile",
+    "sounds": [
+      "hiddenyears:mob/lunamutatio_say_1",
+      "hiddenyears:mob/lunamutatio_say_2",
+      "hiddenyears:mob/lunamutatio_say_3"
+    ]
+  }
+}

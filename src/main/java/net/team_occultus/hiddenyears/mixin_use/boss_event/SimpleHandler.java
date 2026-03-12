@@ -1,0 +1,61 @@
+package net.team_occultus.hiddenyears.mixin_use.boss_event;
+
+import net.minecraft.client.gui.components.LerpingBossEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBossEventPacket;
+import net.minecraft.world.BossEvent;
+
+import java.util.Map;
+import java.util.UUID;
+
+public final class SimpleHandler implements ClientboundBossEventPacket.Handler{
+    private final ClientboundBossEventPacket.Handler handler;
+    public SimpleHandler(ClientboundBossEventPacket.Handler handler){
+        this.handler =handler;
+    }
+
+    @Override
+    public void add(UUID p_178689_, Component p_178690_, float p_178691_, BossEvent.BossBarColor p_178692_, BossEvent.BossBarOverlay p_178693_, boolean p_178694_, boolean p_178695_, boolean p_178696_) {
+        handler.add(p_178689_, p_178690_, p_178691_, p_178692_, p_178693_, p_178694_, p_178695_, p_178696_);
+    }
+
+    @Override
+    public void remove(UUID p_178681_) {
+        handler.remove(p_178681_);
+    }
+
+    @Override
+    public void updateProgress(UUID p_178682_, float p_178683_) {
+        handler.updateProgress(p_178682_, p_178683_);
+    }
+
+    @Override
+    public void updateName(UUID p_178687_, Component p_178688_) {
+        handler.updateName(p_178687_, p_178688_);
+    }
+
+    @Override
+    public void updateStyle(UUID p_178684_, BossEvent.BossBarColor p_178685_, BossEvent.BossBarOverlay p_178686_) {
+        handler.updateStyle(p_178684_, p_178685_, p_178686_);
+    }
+
+    @Override
+    public void updateProperties(UUID p_178697_, boolean p_178698_, boolean p_178699_, boolean p_178700_) {
+        handler.updateProperties(p_178697_, p_178698_, p_178699_, p_178700_);
+    }
+
+    public void add2(BossEventCustomRenderer renderer,UUID uuid){
+        BossEventCustomRenderer renderer2 = (BossEventCustomRenderer) events.get(uuid);
+        renderer2.setUse$HY(renderer.isUse$HY());
+        if(renderer2.isUse$HY()){
+            renderer2.setFilledInfo$HY(renderer.getFilledInfo$HY());
+            renderer2.setEmptyInfo$HY(renderer.getEmptyInfo$HY());
+            renderer2.setEmpty$HY(renderer.getEmpty$HY());
+            renderer2.setFilled$HY(renderer.getFilled$HY());
+        }
+    }
+    private Map<UUID,LerpingBossEvent> events;
+    public void set(Map<UUID,LerpingBossEvent> bossEvent){
+        this.events =bossEvent;
+    }
+}

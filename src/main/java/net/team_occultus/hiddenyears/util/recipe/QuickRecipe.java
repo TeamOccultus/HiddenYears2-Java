@@ -20,6 +20,6 @@ public interface QuickRecipe extends net.minecraft.world.item.crafting.Recipe<Co
     }
 
     default @NotNull ItemStack getResultItem(RegistryAccess p_267052_) {
-        return null;
+        return ItemStack.EMPTY;
     }
 }

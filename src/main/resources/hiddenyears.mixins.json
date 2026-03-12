@@ -5,8 +5,14 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "hiddenyears.refmap.json",
   "mixins": [
+    "BlockMixin",
+    "boss_event.AddOperationMixin",
+    "boss_event.BossEventMixin"
   ],
   "client": [
+    "boss_event.BossHealthOverlayMixin"
+  ],
+  "server": [
   ],
   "injectors": {
     "defaultRequire": 1

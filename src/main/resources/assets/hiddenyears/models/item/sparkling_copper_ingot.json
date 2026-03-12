@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hiddenyears:item/sparkling_copper_ingot"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "hiddenyears:block/compact_gold_ore"
+  }
+}

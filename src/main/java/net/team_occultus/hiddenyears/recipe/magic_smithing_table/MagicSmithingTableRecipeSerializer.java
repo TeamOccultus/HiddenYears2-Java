@@ -10,9 +10,12 @@ import org.jetbrains.annotations.NotNull;
 public class MagicSmithingTableRecipeSerializer implements QuickRecipeSerializer<MagicSmithingTableRecipe> {
     @Override
     public @NotNull MagicSmithingTableRecipe fromJson(@NotNull ResourceLocation id, @NotNull JsonObject jsonObject) {
-        return new MagicSmithingTableRecipe(id, MagicSmithingTableRecipe.Type.valueOf(jsonObject.get("type").getAsString()),
-                jsonObject.get("lore").getAsString(),jsonObject.get("base").getAsString(),jsonObject.get("addition").getAsString(),
-                RecipeUtil.itemStackFromString(jsonObject.get("output")));
+            return new MagicSmithingTableRecipe(id,
+                    MagicSmithingTableRecipe.Type.valueOf2(jsonObject.get("model_type").getAsString()),
+                    jsonObject.has("lore")?jsonObject.get("lore").getAsString():"",
+                    jsonObject.get("base").getAsString(),
+                    jsonObject.get("addition").getAsString(),
+                    RecipeUtil.itemStackFromString(jsonObject.get("output")));
     }
 
     @Override

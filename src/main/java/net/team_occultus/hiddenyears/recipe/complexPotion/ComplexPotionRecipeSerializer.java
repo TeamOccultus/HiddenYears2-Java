@@ -16,7 +16,7 @@ public class ComplexPotionRecipeSerializer implements QuickRecipeSerializer<Comp
         String effect = jsonObject.get("effect").getAsString();
         int amplifier = jsonObject.get("amplifier").getAsInt();
         int duration = jsonObject.get("duration").getAsInt();
-        boolean canAlwaysUse= jsonObject.get("canAlwaysUse").getAsBoolean();
+        boolean canAlwaysUse= jsonObject.has("can_always_use") && jsonObject.get("can_always_use").getAsBoolean();
         return new ComplexPotionRecipe(id,ingredient,effect,duration,amplifier,canAlwaysUse);
     }
 

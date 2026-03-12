@@ -30,7 +30,7 @@ logoFile="logo.png" #optional
 #credits="Thanks for this example mod goes to Java" #optional
 # A text field displayed in the mod UI
 authors="${mod_authors}" #optional
-# Display Test controls the display for your mod in the server connection screen
+# Display Test controls the display for your mod in the server connection main
 # MATCH_VERSION means that your mod will cause a red X if the versions on client and server differ. This is the default behaviour and should be what you choose if you have server and client elements to your mod.
 # IGNORE_SERVER_VERSION means that your mod will not cause a red X if it's present on the server but not on the client. This is what you should use if you're a server only mod.
 # IGNORE_ALL_VERSION means that your mod will not cause a red X if it's present on the client or the server. This is a special case and should only be used if your mod has no server component.
@@ -39,7 +39,7 @@ authors="${mod_authors}" #optional
 #displayTest="MATCH_VERSION" # MATCH_VERSION is the default if nothing is specified (#optional)
 
 # The description text for the mod (multi line!) (#mandatory)
-description='''${mod_description}'''
+description='''https://codeberg.org/TeamOccultus/HiddenYears2'''
 # A dependency - use the . to indicate dependency for a specific modid. Dependencies are optional.
 [[dependencies."${mod_id}"]] #optional
    # the modid of the dependency
@@ -59,5 +59,17 @@ description='''${mod_description}'''
    mandatory=true
    # This version range declares a minimum of the current minecraft version up to but not including the next major version
    versionRange="${minecraft_version_range}"
+   ordering="NONE"
+   side="BOTH"
+[[dependencies."${mod_id}"]]
+   modId="jei"
+   mandatory=false
+   versionRange="15.20.0.129"
+   ordering="NONE"
+   side="BOTH"
+[[dependencies."${mod_id}"]]
+   modId="geckolib"
+   mandatory=true
+   versionRange="4.8,)"
    ordering="NONE"
    side="BOTH"
