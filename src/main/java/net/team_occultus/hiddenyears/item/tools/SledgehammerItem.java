@@ -5,6 +5,6 @@ import net.minecraft.world.item.Tier;
 
 public class SledgehammerItem extends SwordItem {
     public SledgehammerItem(Tier tier, int attack, float speed, Properties properties) {
-        super(tier,attack,speed,properties);
+        super(tier,properties);
     }
 }

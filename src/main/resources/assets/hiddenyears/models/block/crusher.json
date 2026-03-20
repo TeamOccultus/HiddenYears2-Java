@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "up": "hiddenyears:block/crusher_top",
+    "particle": "hiddenyears:crusher_top",
+    "down": "hiddenyears:block/crusher_bottom",
+    "north": "hiddenyears:block/crusher_other_side",
+    "south": "hiddenyears:block/crusher_other_side",
+    "west": "hiddenyears:block/crusher_side",
+    "east": "hiddenyears:block/crusher_other_side"
+  }
+}

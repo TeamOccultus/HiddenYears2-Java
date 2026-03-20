@@ -23,8 +23,8 @@ import net.team_occultus.hiddenyears.register.entity.HYBossEntityTypes;
 import net.team_occultus.hiddenyears.util.CoolingTimer;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.GeoAnimatable;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
@@ -49,9 +49,9 @@ public class KingRuby extends PathfinderMob implements GeoEntity{
     }
     @Override
     protected void registerGoals(){
-        this.stealExperienceTimer =new CoolingTimer(300);
-        this.spawnGuardianTimer =new CoolingTimer(500);
-        this.pastLightingTimer =new CoolingTimer(800);
+        this.stealExperienceTimer =new CoolingTimer(300,150);
+        this.spawnGuardianTimer =new CoolingTimer(500,200);
+        this.pastLightingTimer =new CoolingTimer(800,260);
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1,new KingRubyStealExperienceGoal(this,this.stealExperienceTimer));
         this.goalSelector.addGoal(1,new KingRubySpawnGuardian(this,this.spawnGuardianTimer));
@@ -64,7 +64,7 @@ public class KingRuby extends PathfinderMob implements GeoEntity{
         this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
     public KingRuby(Level level){
-        this(HYBossEntityTypes.KingOfRuby.get(),level);
+        this(HYBossEntityTypes.KingOfRubyType.get(),level);
     }
     @Override
     public void knockback(double p_147241_, double p_147242_, double p_147243_){
@@ -96,7 +96,7 @@ public class KingRuby extends PathfinderMob implements GeoEntity{
     public static AttributeSupplier.Builder createAttributes(){
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 800.0D)
-                .add(Attributes.ATTACK_DAMAGE, 2.5D)
+                .add(Attributes.ATTACK_DAMAGE, 5D)
                 .add(Attributes.MOVEMENT_SPEED, 0.6D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0D)
                 .add(Attributes.FOLLOW_RANGE, 64.0D)
@@ -107,12 +107,12 @@ public class KingRuby extends PathfinderMob implements GeoEntity{
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar control) {
         control.add(new AnimationController<GeoAnimatable>(this, "control",1,state ->{
-            if(this.isDance){
-                this.isDance=false;
-                return state.setAndContinue(RawAnimation.begin().thenPlay("animation.king_of_ruby.dance"));
-            } else if(this.isAttack){
+            if(this.isAttack){
                 this.isAttack=false;
                 return state.setAndContinue(RawAnimation.begin().thenPlay("animation.king_of_ruby.attack"));
+            }else if(this.isDance){
+                this.isDance=false;
+                return state.setAndContinue(RawAnimation.begin().thenPlay("animation.king_of_ruby.dance"));
             } else if(state.isMoving()){
                 return state.setAndContinue(RawAnimation.begin().thenLoop("animation.king_of_ruby.walk"));
             }

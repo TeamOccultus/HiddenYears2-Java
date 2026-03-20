@@ -18,13 +18,15 @@ public class KingRubySpawnGuardian extends Goal {
     private static final int[] offest2 =new int[]{0,0,2,-2};
     @Override
     public void start(){
-        timer.reset();
-        BlockPos pos =kingRuby.getOnPos();
-        Level level =kingRuby.level();
-        for(int i =0;i<4;++i){
-            RubyGuardian guardian =new RubyGuardian(level);
-            guardian.setPos(pos.offset(offest2[i],0,offest1[i]).getCenter());
-            level.addFreshEntity(guardian);
+        if(kingRuby.getTarget()!=null){
+            timer.reset();
+            BlockPos pos = kingRuby.getOnPos();
+            Level level = kingRuby.level();
+            for (int i = 0; i < 4; ++i) {
+                RubyGuardian guardian = new RubyGuardian(level);
+                guardian.setPos(pos.offset(offest2[i], 1, offest1[i]).getCenter());
+                level.addFreshEntity(guardian);
+            }
         }
     }
     @Override

@@ -1,8 +1,12 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "down":  "minecraft:block/sandstone_bottom" ,
-    "up": "minecraft:block/sandstone_top" ,
-    "all": "hiddenyears:block/sandstone_coal_ore"
+    "down": "hiddenyears:block/sandstone_copper_ore",
+    "up": "hiddenyears:block/sandstone_copper_ore",
+    "particle": "sandstone_top",
+    "east": "hiddenyears:block/sandstone_copper_ore",
+    "west": "hiddenyears:block/sandstone_copper_ore",
+    "south": "hiddenyears:block/sandstone_copper_ore",
+    "north": "hiddenyears:block/sandstone_copper_ore"
   }
 }

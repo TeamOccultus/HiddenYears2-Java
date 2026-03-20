@@ -15,20 +15,16 @@ public class ComplexPotionRecipe implements QuickRecipe {
     public final int duration;
     public final int amplifier;
     public final boolean canAlwaysUse;
-    public final ResourceLocation id;
-    public ComplexPotionRecipe(ResourceLocation id, Ingredient ingredient, String effect, int duration, int amplifier, boolean canAlwaysUse){
+    public ComplexPotionRecipe(Ingredient ingredient, String effect, int duration, int amplifier, boolean canAlwaysUse){
         this.ingredient = ingredient;
         this.effect = effect;
         this.duration=duration;
         this.amplifier=amplifier;
         this.canAlwaysUse=canAlwaysUse;
-        this.id=id;
     }
 
-    @Override
-    public @NotNull ResourceLocation getId() {
-        return id;
-    }
+
+
 
     @Override
     public @NotNull RecipeSerializer<?> getSerializer() {

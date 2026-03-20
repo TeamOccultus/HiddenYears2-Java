@@ -1,6 +1,7 @@
 package net.team_occultus.hiddenyears.mixin.boss_event;
 
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundBossEventPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.BossEvent;
@@ -33,8 +34,8 @@ public abstract class AddOperationMixin {
         }
     }
 
-    @Inject(method = "<init>(Lnet/minecraft/network/FriendlyByteBuf;)V",at=@At("RETURN"))
-    public void initOperation2(FriendlyByteBuf buf,CallbackInfo ci){
+    @Inject(method = "<init>(Lnet/minecraft/network/RegistryFriendlyByteBuf;)V",at=@At("RETURN"))
+    public void initOperation2(RegistryFriendlyByteBuf buf, CallbackInfo ci){
         this.hy$renderer = new SimpleCustomRenderer();
         hy$renderer.setUse$HY(buf.readBoolean());
         if(hy$renderer.isUse$HY()){
@@ -55,11 +56,11 @@ public abstract class AddOperationMixin {
     }
     @Unique
     private static ResourceLocation readResourceLocation$HY(FriendlyByteBuf buf){
-        return new ResourceLocation(buf.readUtf(),buf.readUtf());
+        return ResourceLocation.fromNamespaceAndPath(buf.readUtf(),buf.readUtf());
     }
 
     @Inject(method = "write",at= @At("RETURN"))
-    public void writeBuf(FriendlyByteBuf buf, CallbackInfo ci) {
+    public void writeBuf(RegistryFriendlyByteBuf buf, CallbackInfo ci) {
         buf.writeBoolean(hy$renderer.isUse$HY());
         if(hy$renderer.isUse$HY()){
             writeResourceLocation$HY(buf, hy$renderer.getEmpty$HY());

@@ -11,20 +11,14 @@ import net.team_occultus.hiddenyears.register.recipe.HYRecipeType;
 import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
 
 public class CrowBarRecipe implements QuickRecipe{
-    public final ResourceLocation id;
     public final Block block;
     public final ItemStack output;
     public final int max,min;
-    public CrowBarRecipe(ResourceLocation id, Block block, ItemStack output, int min, int max){
-        this.id=id;
+    public CrowBarRecipe(Block block, ItemStack output, int min, int max){
         this.block = block;
         this.output =output;
         this.min =min;
         this.max=max;
-    }
-    @Override
-    public ResourceLocation getId() {
-        return id;
     }
     @Override
     public RecipeSerializer<?> getSerializer() {

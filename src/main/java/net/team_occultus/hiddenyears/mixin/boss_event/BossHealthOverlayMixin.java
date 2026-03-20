@@ -6,6 +6,7 @@ import net.minecraft.client.gui.components.LerpingBossEvent;
 import net.minecraft.network.protocol.game.ClientboundBossEventPacket;
 import net.minecraft.network.protocol.game.ClientboundBossEventPacket.Handler;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.world.BossEvent;
 import net.team_occultus.hiddenyears.mixin_use.boss_event.BossEventCustomRenderer;
 import net.team_occultus.hiddenyears.mixin_use.boss_event.MixinTextureInfo;
@@ -24,28 +25,33 @@ public abstract class BossHealthOverlayMixin {
     @Shadow
     @Final
     Map<UUID, LerpingBossEvent> events;
+    @Shadow
+    @Final
+    private static ResourceLocation[] OVERLAY_PROGRESS_SPRITES;
 
-    @Redirect(method = "drawBar(Lnet/minecraft/client/gui/GuiGraphics;IILnet/minecraft/world/BossEvent;II)V",
-            at= @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/ResourceLocation;IIIIII)V",
+    @Shadow
+    @Final
+    private static ResourceLocation[] OVERLAY_BACKGROUND_SPRITES;
+
+    @Redirect(method = "drawBar(Lnet/minecraft/client/gui/GuiGraphics;IILnet/minecraft/world/BossEvent;I[Lnet/minecraft/resources/ResourceLocation;[Lnet/minecraft/resources/ResourceLocation;)V",
+            at= @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lnet/minecraft/resources/ResourceLocation;IIIIIIII)V",
                     ordinal = 0))
-    private void drawBarNew(GuiGraphics instance, ResourceLocation texture, int x , int y, int p_283134_, int p_282778_, int p_281478_, int p
-    , GuiGraphics graphics, int p_283675_, int p_282498_, BossEvent bossEvent, int p_283619_, int i){
+    private void drawBarNew(GuiGraphics instance, ResourceLocation texture, int p_283134_, int p_2827782_,int p_2831342_,int p_281478_, int p_282778_,int x , int y,  int i
+    , GuiGraphics graphics, int x1, int y2, BossEvent bossEvent,int p_283619_,ResourceLocation[] p_296156_, ResourceLocation[] p_296292_){
         BossEventCustomRenderer renderer=(BossEventCustomRenderer)bossEvent;
         MixinTextureInfo info =renderer.getEmptyInfo$HY();
         MixinTextureInfo info2 =renderer.getEmptyInfo$HY();
         if(renderer.isUse$HY()){
-            switch (i){
-                case 0:
+            if(p_296292_== OVERLAY_BACKGROUND_SPRITES)
                     instance.blit(renderer.getEmpty$HY(), x + info.offestX, y + info.offestY
                             , info.offestU, info.offestV, info.uWidth, info.vHeight, info.uWidth, info.vHeight);
-                    break;
-                case 5:
+
+               else if(p_296292_== OVERLAY_PROGRESS_SPRITES)
                     instance.blit(renderer.getFilled$HY(), x + info2.offestX, y + info2.offestY
                             , info2.offestU, info2.offestV,(int)(bossEvent.getProgress()*info2.uWidth), info2.vHeight,info2.uWidth, info2.vHeight);
-                    break;
-            }
+
         }else{
-            instance.blit(texture,x,y,p_283134_,p_282778_,p_281478_,i);
+            instance.blit(texture,p_283134_,  p_2827782_, p_2831342_, p_281478_,  p_282778_,x ,  y,i);
 
         }
     }

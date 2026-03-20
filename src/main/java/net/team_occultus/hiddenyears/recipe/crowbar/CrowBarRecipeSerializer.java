@@ -9,28 +9,28 @@ import net.team_occultus.hiddenyears.util.recipe.QuickRecipeSerializer;
 import net.team_occultus.hiddenyears.util.recipe.RecipeUtil;
 import org.jetbrains.annotations.NotNull;
 
-public class CrowBarRecipeSerializer implements QuickRecipeSerializer<CrowBarRecipe> {
+public class CrowBarRecipeSerializer extends QuickRecipeSerializer<CrowBarRecipe> {
 
     @Override
-    public @NotNull CrowBarRecipe fromJson(@NotNull ResourceLocation id, @NotNull JsonObject jsonObject) {
+    public @NotNull CrowBarRecipe fromJson( @NotNull JsonObject jsonObject) {
         Block ingredient = RecipeUtil.BLOCK.blockFromJson(jsonObject.get("ingredient"));
         JsonObject amount = jsonObject.getAsJsonObject("amount");
         int min = amount.get("min").getAsInt(),max=amount.get("max").getAsInt();
-        return new CrowBarRecipe(id,ingredient, RecipeUtil.itemStackFromString(jsonObject.get("output")),min,max);
+        return new CrowBarRecipe(ingredient, RecipeUtil.itemStackFromString(jsonObject.get("output")),min,max);
     }
 
     @Override
-    public CrowBarRecipe fromNetwork(@NotNull ResourceLocation id, @NotNull FriendlyByteBuf buf) {
+    public CrowBarRecipe fromNetwork( @NotNull FriendlyByteBuf buf) {
         Block block = RecipeUtil.BLOCK.fromNetworkBlock(buf);
-        ItemStack output = buf.readItem();
+        ItemStack output = RecipeUtil.ITEM.fromNet(buf);
         int min = buf.readInt(),max=buf.readInt();
-        return new CrowBarRecipe(id,block,output,min,max);
+        return new CrowBarRecipe(block,output,min,max);
     }
 
     @Override
     public void toNetwork(@NotNull FriendlyByteBuf buf, @NotNull CrowBarRecipe recipe) {
         RecipeUtil.BLOCK.toNetworkBlock(recipe.block,buf);
-        buf.writeItem(recipe.output);
+        RecipeUtil.ITEM.toNet(recipe.output,buf);
         buf.writeInt(recipe.min);
         buf.writeInt(recipe.max);
     }

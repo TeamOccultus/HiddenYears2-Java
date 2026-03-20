@@ -10,20 +10,22 @@ public class CoolingTimer {
         TICK,NANA
     }
     public boolean use(){
-        System.out.println(time-(System.nanoTime() - startTime));
         return time-(System.nanoTime() - startTime)<=0;
     }
-    public CoolingTimer(long time,Type type){
+    public CoolingTimer(long time,Type type,long initTime){
         switch (type){
             case NANA -> this.time = time;
-            case TICK -> this.time = time*1000000L;
+            case TICK -> this.time = time*50000000L;
             default -> this.time=time;
         }
+        this.startTime=System.nanoTime()-time+initTime;
+    }
+    public CoolingTimer(long time,long initTime){
+        this(time,Type.TICK,initTime);
     }
     public CoolingTimer(long time){
-        this.time = time*1000000L;
+        this(time,Type.TICK,0);
     }
-
 
     public long nanaTime(){
         long t =System.nanoTime()-this.time - startTime;

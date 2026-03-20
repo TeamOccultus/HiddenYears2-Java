@@ -5,6 +5,6 @@ import net.minecraft.world.item.Tier;
 
 public class SawItem  extends AxeItem {
     public SawItem(Tier tier, int attack, float speed, Properties properties) {
-        super(tier,attack,speed,properties);
+        super(tier,properties);
     }
 }

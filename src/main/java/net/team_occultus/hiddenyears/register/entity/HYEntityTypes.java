@@ -1,6 +1,7 @@
 package net.team_occultus.hiddenyears.register.entity;
 
-import net.minecraftforge.eventbus.api.IEventBus;
+
+import net.neoforged.bus.api.IEventBus;
 
 public class HYEntityTypes {
     public static void  register(IEventBus bus){

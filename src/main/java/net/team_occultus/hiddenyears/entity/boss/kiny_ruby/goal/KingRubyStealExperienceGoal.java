@@ -16,10 +16,13 @@ public class KingRubyStealExperienceGoal extends Goal {
     @Override
     public void start(){
         Player player = (Player)kingRuby.getTarget();
-        timer.reset();
-        kingRuby.setHealth(player.getHealth()+player.totalExperience/5);
-        player.totalExperience=0;
-        player.sendSystemMessage(Component.translatable("message.hiddenyears:boss.king_of_ruby.steal_exp"));
+        if(player!=null){
+            timer.reset();
+            kingRuby.setHealth(kingRuby.getHealth() + (int)((player.experienceProgress+player.experienceLevel)*7 / 5));
+            player.experienceLevel=0;
+            player.experienceProgress=0;
+            player.sendSystemMessage(Component.translatable("message.hiddenyears.boss.king_of_ruby.steal_exp"));
+        }
     }
 
     @Override

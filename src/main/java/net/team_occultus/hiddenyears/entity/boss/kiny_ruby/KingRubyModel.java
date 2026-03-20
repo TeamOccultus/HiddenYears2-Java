@@ -12,10 +12,10 @@ public class KingRubyModel extends GeoModel<KingRuby> {
 
     @Override
     public ResourceLocation getTextureResource(KingRuby kingRuby) {
-        return new ResourceLocation(HiddenYears.MODID,"textures/entity/ruby/king_of_ruby.png");
+        return new ResourceLocation(HiddenYears.MODID,"textures/entity/king_of_ruby.png");
     }
     @Override
     public ResourceLocation getAnimationResource(KingRuby kingRuby) {
-        return new ResourceLocation(HiddenYears.MODID,"animations/king_of_ruby.animation.json");
+        return new ResourceLocation(HiddenYears.MODID,"animations/entity/king_of_ruby.animation.json");
     }
 }

@@ -10,20 +10,14 @@ import net.team_occultus.hiddenyears.register.recipe.HYRecipeType;
 import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
 
 public class HammerRecipe implements QuickRecipe {
-    public final ResourceLocation id;
     public final Ingredient ingredient;
     public final ItemStack output;
     public final int max,min;
-    public HammerRecipe(ResourceLocation id,Ingredient ingredient,ItemStack output,int min,int max){
-        this.id=id;
+    public HammerRecipe(Ingredient ingredient,ItemStack output,int min,int max){
         this.ingredient = ingredient;
         this.output =output;
         this.min =min;
         this.max=max;
-    }
-    @Override
-    public ResourceLocation getId() {
-        return this.id;
     }
 
     @Override

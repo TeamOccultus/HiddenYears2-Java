@@ -10,20 +10,14 @@ import net.team_occultus.hiddenyears.register.recipe.HYRecipeType;
 import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
 
 public class SawRecipe implements QuickRecipe {
-    public final ResourceLocation id;
     public final Block block;
     public final ItemStack output;
     public final int max,min;
-    public SawRecipe(ResourceLocation id,Block block,ItemStack output,int min,int max){
-        this.id=id;
+    public SawRecipe(Block block,ItemStack output,int min,int max){
         this.block = block;
         this.output =output;
         this.min =min;
         this.max=max;
-    }
-    @Override
-    public ResourceLocation getId() {
-        return id;
     }
 
     @Override

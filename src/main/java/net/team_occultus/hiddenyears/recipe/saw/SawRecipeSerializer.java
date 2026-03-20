@@ -10,28 +10,28 @@ import net.team_occultus.hiddenyears.util.recipe.QuickRecipeSerializer;
 import net.team_occultus.hiddenyears.util.recipe.RecipeUtil;
 import org.jetbrains.annotations.NotNull;
 
-public class SawRecipeSerializer implements QuickRecipeSerializer<SawRecipe> {
+public class SawRecipeSerializer extends QuickRecipeSerializer<SawRecipe> {
 
     @Override
-    public @NotNull SawRecipe fromJson(@NotNull ResourceLocation id, @NotNull JsonObject jsonObject) {
+    public @NotNull SawRecipe fromJson(@NotNull JsonObject jsonObject) {
         Block ingredient = RecipeUtil.BLOCK.blockFromJson(jsonObject.get("ingredient"));
         JsonObject amount = jsonObject.getAsJsonObject("amount");
         int min = amount.get("min").getAsInt(),max=amount.get("max").getAsInt();
-        return new SawRecipe(id,ingredient, RecipeUtil.itemStackFromString(jsonObject.get("output")),min,max);
+        return new SawRecipe(ingredient, RecipeUtil.itemStackFromString(jsonObject.get("output")),min,max);
     }
 
     @Override
-    public SawRecipe fromNetwork(@NotNull ResourceLocation id, @NotNull FriendlyByteBuf buf) {
+    public SawRecipe fromNetwork( @NotNull FriendlyByteBuf buf) {
         Block block = RecipeUtil.BLOCK.fromNetworkBlock(buf);
-        ItemStack output = buf.readItem();
+        ItemStack output = RecipeUtil.ITEM.fromNet(buf);
         int min = buf.readInt(),max=buf.readInt();
-        return new SawRecipe(id,block,output,min,max);
+        return new SawRecipe(block,output,min,max);
     }
 
     @Override
     public void toNetwork(@NotNull FriendlyByteBuf buf, @NotNull SawRecipe recipe) {
         RecipeUtil.BLOCK.toNetworkBlock(recipe.block,buf);
-        buf.writeItem(recipe.output);
+        RecipeUtil.ITEM.toNet(recipe.output,buf);
         buf.writeInt(recipe.min);
         buf.writeInt(recipe.max);
     }

@@ -8,7 +8,7 @@ import net.team_occultus.hiddenyears.register.recipe.HYRecipeSerializer;
 import net.team_occultus.hiddenyears.register.recipe.HYRecipeType;
 import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
 
-public record MagicSmithingTableRecipe(ResourceLocation id, Type type, String lore, String base, String addition, ItemStack output) implements QuickRecipe {
+public record MagicSmithingTableRecipe(Type type, String lore, String base, String addition, ItemStack output) implements QuickRecipe {
     public enum Type{ADDTIONAL,TRANSFROM;
         public static Type valueOf2(String value){
             return switch (value) {
@@ -18,10 +18,6 @@ public record MagicSmithingTableRecipe(ResourceLocation id, Type type, String lo
             };
         }
 
-    }
-    @Override
-    public ResourceLocation getId() {
-        return this.id;
     }
 
     @Override

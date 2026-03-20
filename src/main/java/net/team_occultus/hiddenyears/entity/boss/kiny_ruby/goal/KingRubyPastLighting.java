@@ -5,7 +5,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.team_occultus.hiddenyears.entity.boss.kiny_ruby.KingRuby;
 import net.team_occultus.hiddenyears.util.CoolingTimer;
@@ -20,17 +19,20 @@ public class KingRubyPastLighting extends Goal {
 
     @Override
     public void start(){
-            timer.reset();
-            Level level = kingRuby.level();
             LivingEntity entity = kingRuby.getTarget();
-            entity.sendSystemMessage(Component.translatable("message.hiddenyears.boss.king_of_ruby.past_lightning"));
-            LightningBolt lightningBolt = new LightningBolt(EntityType.LIGHTNING_BOLT,level);
-            lightningBolt.setPos(entity.position());
-            level.addFreshEntity(lightningBolt);
+            if(entity!=null){
+                timer.reset();
+                Level level = kingRuby.level();
+                entity.sendSystemMessage(Component.translatable("message.hiddenyears.boss.king_of_ruby.past_lightning"));
+                LightningBolt lightningBolt = new LightningBolt(EntityType.LIGHTNING_BOLT, level);
+                lightningBolt.setPos(entity.position());
+                level.addFreshEntity(lightningBolt);
+            }
 
     }
     @Override
     public boolean canUse() {
+        System.out.println(timer.use());
         return timer.use();
     }
 }
