@@ -3,11 +3,8 @@ package net.team_occultus.hiddenyears.block;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -29,8 +26,9 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Optional;
 
-public class CrusherBlock extends     BaseEntityBlock {
+public class CrusherBlock extends BaseEntityBlock {
         @Override
             protected MapCodec<? extends BaseEntityBlock> codec() {
             return  simpleCodec(CrafterBlock::new);
@@ -44,7 +42,7 @@ public class CrusherBlock extends     BaseEntityBlock {
 
     @Override
     public @NotNull RenderShape getRenderShape(BlockState p_49232_){
-        return RenderShape.ENTITYBLOCK_ANIMATED;
+        return RenderShape.MODEL;
     }
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player){
@@ -56,50 +54,47 @@ public class CrusherBlock extends     BaseEntityBlock {
         }
         return state;
     }
-
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack p_316304_, BlockState p_316362_, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult p_316140_) {
-        boolean isServer= player instanceof ServerPlayer;
-        ItemStack handItem = player.getMainHandItem();
-        List<RecipeHolder<CrusherRecipe>> recipes =level.getRecipeManager().getAllRecipesFor(HYRecipeType.CrusherRecipeType.get());
-        CrusherBlockEntity entity= (CrusherBlockEntity) level.getBlockEntity(pos);
-        if (handItem.getItem() instanceof PickaxeItem) {
-            for (RecipeHolder<CrusherRecipe> recipe1 : recipes) {
-                CrusherRecipe recipe = recipe1.value();
-                if (recipe.ingredient().test(entity.getItem())) {
-                    if(isServer){
-                        level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY() + 1, pos.getZ(), new ItemStack(
-                                recipe.output().getItem(), recipe.amount()
-                        )));
-                        entity.setItem(ItemStack.EMPTY);
-                        handItem.setDamageValue(handItem.getDamageValue() - 1);
-                        level.playSound(null,pos,SoundEvents.ANVIL_USE, SoundSource.BLOCKS);
-                    }
-                    return ItemInteractionResult.SUCCESS;
-                }
+    private static Optional<CrusherRecipe> getRecipeIngredient(List<RecipeHolder<CrusherRecipe>> recipes, ItemStack ingredient){
+        for(RecipeHolder<CrusherRecipe> r:recipes){
+            CrusherRecipe recipe =r.value();
+            if(recipe.ingredient()==ingredient.getItem()){
+                return Optional.of(recipe);
             }
         }
+        return Optional.empty();
+    }
+    @Override
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack handItem, @NotNull BlockState p_316362_, Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, BlockHitResult p_316140_) {
+        boolean isServer= !level.isClientSide;
+        CrusherBlockEntity entity= (CrusherBlockEntity) level.getBlockEntity(pos);
+            if (entity.isEmpty()) {
+                List<RecipeHolder<CrusherRecipe>> recipes = level.getRecipeManager().getAllRecipesFor(HYRecipeType.CrusherRecipeType.get());
+                Optional<CrusherRecipe> recipe = getRecipeIngredient(recipes, handItem);
+                if (recipe.isPresent()) {
+                    entity.setRecipe(recipe.get(), true);
+                    handItem.shrink(1);
+                    entity.setItem(new ItemStack(handItem.getItem()),true);
+                    return ItemInteractionResult.sidedSuccess(level.isClientSide);
+                }else {
+                    player.sendSystemMessage(Component.translatable("message.hiddenyears.cant_be_crushed"));
+                    return ItemInteractionResult.CONSUME;
+                }
+            } else if(handItem.getItem() instanceof PickaxeItem ){
+                if(isServer){
+                    handItem.setDamageValue(handItem.getDamageValue() - 1);
+                    CrusherRecipe recipe = entity.getRecipe();
+                    createItemResult(level, new ItemStack(recipe.output(), recipe.amount()), pos);
+                    entity.clean();
+                }
+                player.playSound(SoundEvents.ANVIL_USE,1f,1f);
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
         return ItemInteractionResult.FAIL;
     }
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        boolean isServer= player instanceof ServerPlayer;
-        ItemStack handItem = player.getMainHandItem();
-        List<RecipeHolder<CrusherRecipe>> recipes =level.getRecipeManager().getAllRecipesFor(HYRecipeType.CrusherRecipeType.get());
-        CrusherBlockEntity entity= (CrusherBlockEntity) level.getBlockEntity(pos);
-        for (RecipeHolder<CrusherRecipe> recipe1 : recipes) {
-            CrusherRecipe recipe =recipe1.value();
-            if (recipe.ingredient().test(handItem)) {
-                if(isServer) {
-                    entity.setItem(new ItemStack(handItem.getItem()));
-                    player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(handItem.getItem(), handItem.getCount() - 1));
-                }
-                return InteractionResult.SUCCESS;
-            }
-        }
-        if(isServer) player.sendSystemMessage(Component.translatable("message.hiddenyears.cant_be_crushed"));
-        return InteractionResult.FAIL;
+    private static void createItemResult(Level level,ItemStack result,BlockPos pos){
+            level.addFreshEntity(new ItemEntity(level,pos.getX(),pos.getY()+1,pos.getZ(),result));
     }
+
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos p_153215_, BlockState p_153216_) {
         return new CrusherBlockEntity(p_153215_,p_153216_);

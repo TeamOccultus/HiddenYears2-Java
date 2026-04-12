@@ -1,0 +1,9 @@
+{
+  "ingredient": "minecraft:pale_oak_log",
+  "output": "minecraft:pale_oak_planks",
+  "amount": {
+    "max": 4,
+    "min": 1
+  },
+  "type": "hiddenyears:saw"
+}

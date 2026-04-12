@@ -1,12 +1,11 @@
 package net.team_occultus.hiddenyears;
 
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 
-@Mod.EventBusSubscriber(modid = HiddenYears.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class HYConfig {
-    private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
+    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    public static final ModConfigSpec SPEC = BUILDER.build();
 
-    static final ForgeConfigSpec SPEC = BUILDER.build();
 }

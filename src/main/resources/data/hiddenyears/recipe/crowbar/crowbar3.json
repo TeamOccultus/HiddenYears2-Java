@@ -1,0 +1,9 @@
+{
+  "ingredient": "minecraft:lapis_block",
+  "output": "hiddenyears:lapis_nugget",
+  "amount": {
+    "min": 3,
+    "max": 5
+  },
+  "type": "hiddenyears:crowbar"
+}

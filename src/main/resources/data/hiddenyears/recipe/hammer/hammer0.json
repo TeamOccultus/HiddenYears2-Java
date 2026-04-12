@@ -1,0 +1,9 @@
+{
+  "ingredient": "minecraft:stone",
+  "output": "hiddenyears:cobblestone",
+  "amount": {
+    "max": 4,
+    "min": 2
+  },
+  "type": "hiddenyears:hammer"
+}

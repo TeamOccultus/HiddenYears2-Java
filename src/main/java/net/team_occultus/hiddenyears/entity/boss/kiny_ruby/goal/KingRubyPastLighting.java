@@ -32,7 +32,6 @@ public class KingRubyPastLighting extends Goal {
     }
     @Override
     public boolean canUse() {
-        System.out.println(timer.use());
         return timer.use();
     }
 }

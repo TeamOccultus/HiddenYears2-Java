@@ -1,7 +1,7 @@
 package net.team_occultus.hiddenyears.util;
 
 public class CoolingTimer {
-    private long startTime=0;
+    private long startTime;
     public void reset(){
         this.startTime=System.nanoTime();
     }

@@ -1,8 +1,6 @@
 package net.team_occultus.hiddenyears.recipe.crowbar;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
@@ -27,6 +25,6 @@ public class CrowBarRecipe implements QuickRecipe{
 
     @Override
     public RecipeType<?> getType() {
-        return HYRecipeType.CrowBarRecipeTYPE.get();
+        return HYRecipeType.CrowBarRecipeType.get();
     }
 }

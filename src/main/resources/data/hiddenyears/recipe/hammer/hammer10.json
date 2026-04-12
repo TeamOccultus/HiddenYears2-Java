@@ -1,0 +1,9 @@
+{
+  "ingredient": "minecraft:deepslate_lapis_ore",
+  "output": "minecraft:lapis_lazuli",
+  "amount": {
+    "max": 6,
+    "min": 2
+  },
+  "type": "hiddenyears:hammer"
+}

@@ -1,6 +1,5 @@
 package net.team_occultus.hiddenyears.recipe.magic_smithing_table;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -15,6 +14,13 @@ public record MagicSmithingTableRecipe(Type type, String lore, String base, Stri
                 case "addtional" -> Type.ADDTIONAL;
                 case "transform" -> Type.TRANSFROM;
                 default -> null;
+            };
+        }
+        @Override
+        public String toString(){
+            return switch (this) {
+                case Type.ADDTIONAL -> "addtional";
+                case Type.TRANSFROM -> "transform";
             };
         }
 

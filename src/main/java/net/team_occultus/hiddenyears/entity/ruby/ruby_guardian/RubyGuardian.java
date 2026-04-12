@@ -1,5 +1,6 @@
 package net.team_occultus.hiddenyears.entity.ruby.ruby_guardian;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.*;
@@ -37,8 +38,10 @@ public class RubyGuardian extends AbstractIllager {
     }
 
     @Override
-    public void applyRaidBuffs(int p_37844_, boolean p_37845_) {
+    public void applyRaidBuffs(ServerLevel serverLevel, int i, boolean b) {
+
     }
+
 
     @Override
     public SoundEvent getCelebrateSound() {
@@ -52,8 +55,5 @@ public class RubyGuardian extends AbstractIllager {
                 .add(Attributes.ATTACK_DAMAGE, 5.0);
     }
 
-    @Override
-    public boolean canBreatheUnderwater() {
-        return true;
-    }
+
 }

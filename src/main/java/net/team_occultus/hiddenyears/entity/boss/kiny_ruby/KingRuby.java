@@ -12,8 +12,6 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.common.Mod;
 import net.team_occultus.hiddenyears.HiddenYears;
 import net.team_occultus.hiddenyears.entity.boss.kiny_ruby.goal.KingRubyPastLighting;
 import net.team_occultus.hiddenyears.entity.boss.kiny_ruby.goal.KingRubySpawnGuardian;
@@ -21,15 +19,14 @@ import net.team_occultus.hiddenyears.entity.boss.kiny_ruby.goal.KingRubyStealExp
 import net.team_occultus.hiddenyears.mixin_use.boss_event.ServerBEBuilder;
 import net.team_occultus.hiddenyears.register.entity.HYBossEntityTypes;
 import net.team_occultus.hiddenyears.util.CoolingTimer;
+import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-@Mod.EventBusSubscriber(modid = HiddenYears.MODID,bus= Mod.EventBusSubscriber.Bus.FORGE,value= Dist.CLIENT)
 public class KingRuby extends PathfinderMob implements GeoEntity{
     private final ServerBossEvent bossEvent;
     private CoolingTimer stealExperienceTimer;
@@ -106,7 +103,7 @@ public class KingRuby extends PathfinderMob implements GeoEntity{
     boolean isDance=false;
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar control) {
-        control.add(new AnimationController<GeoAnimatable>(this, "control",1,state ->{
+        control.add(new AnimationController<GeoAnimatable>(this, "control",1, state ->{
             if(this.isAttack){
                 this.isAttack=false;
                 return state.setAndContinue(RawAnimation.begin().thenPlay("animation.king_of_ruby.attack"));
@@ -124,16 +121,9 @@ public class KingRuby extends PathfinderMob implements GeoEntity{
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
     }
-    @Override
-    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return 1.8F;
-    }
 
-    @Override
-    public boolean canBeLeashed(Player player) {
-        return false;
-    }
-    private static final ResourceLocation HealthBarEmpty= new ResourceLocation(HiddenYears.MODID,"textures/ui/ruby_bar_empty.png");
-    private static final ResourceLocation HealthBarFill= new ResourceLocation(HiddenYears.MODID,"textures/ui/ruby_bar_filled.png");
+
+    private static final ResourceLocation HealthBarEmpty= ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID,"textures/ui/ruby_bar_empty.png");
+    private static final ResourceLocation HealthBarFill= ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID,"textures/ui/ruby_bar_filled.png");
 
 }

@@ -1,0 +1,7 @@
+{
+  "ingredient": "minecraft:spider_eye",
+  "effect": "minecraft:poison",
+  "duration": 600,
+  "amplifier": 1,
+  "type": "hiddenyears:complex_potion"
+}

@@ -1,0 +1,6 @@
+{
+  "ingredient": "hiddenyears:refined_rock_ingot",
+  "output": "hiddenyears:refined_rock_nugget",
+  "amount": 15,
+  "type": "hiddenyears:crusher"
+}

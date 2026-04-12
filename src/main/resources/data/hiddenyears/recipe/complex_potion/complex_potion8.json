@@ -1,0 +1,7 @@
+{
+  "ingredient": "minecraft:ghast_tear",
+  "effect": "minecraft:regeneration",
+  "duration": 5,
+  "amplifier": 2,
+  "type": "hiddenyears:complex_potion"
+}

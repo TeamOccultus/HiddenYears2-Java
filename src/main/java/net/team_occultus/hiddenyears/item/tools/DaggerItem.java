@@ -4,7 +4,7 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 
 public class DaggerItem extends SwordItem {
-    public DaggerItem(Tier tier,int attack,float speed, Properties properties) {
+    public DaggerItem(Tier tier, Properties properties) {
         super(tier,properties);
     }
 }

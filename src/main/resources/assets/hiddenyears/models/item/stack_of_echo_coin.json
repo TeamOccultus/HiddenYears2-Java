@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hiddenyears:item/stack_of_echo_coin"
+  }
+}

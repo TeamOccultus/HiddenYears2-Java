@@ -1,0 +1,7 @@
+{
+  "ingredient": "minecraft:golden_carrot",
+  "effect": "minecraft:night_vision",
+  "duration": 600,
+  "amplifier": 1,
+  "type": "hiddenyears:complex_potion"
+}

@@ -1,0 +1,9 @@
+{
+  "ingredient": "minecraft:deepslate_diamond_ore",
+  "output": "minecraft:diamond",
+  "amount": {
+    "max": 4,
+    "min": 2
+  },
+  "type": "hiddenyears:hammer"
+}

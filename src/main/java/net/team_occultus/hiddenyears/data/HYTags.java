@@ -7,5 +7,5 @@ import net.minecraft.world.item.Item;
 import net.team_occultus.hiddenyears.HiddenYears;
 
 public class HYTags {
-    public static final TagKey<Item> CrowBarItem = TagKey.create(Registries.ITEM,new ResourceLocation(HiddenYears.MODID,"crowbars"));
+    public static final TagKey<Item> CrowBarItem = TagKey.create(Registries.ITEM,ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID,"crowbars"));
 }

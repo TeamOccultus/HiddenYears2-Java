@@ -7,15 +7,15 @@ import software.bernie.geckolib.model.GeoModel;
 public class KingRubyModel extends GeoModel<KingRuby> {
     @Override
     public ResourceLocation getModelResource(KingRuby kingRuby) {
-        return new ResourceLocation(HiddenYears.MODID,"geo/entity/king_of_ruby.geo.json");
+        return ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID,"geo/entity/king_of_ruby.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(KingRuby kingRuby) {
-        return new ResourceLocation(HiddenYears.MODID,"textures/entity/king_of_ruby.png");
+        return ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID,"textures/entity/king_of_ruby.png");
     }
     @Override
     public ResourceLocation getAnimationResource(KingRuby kingRuby) {
-        return new ResourceLocation(HiddenYears.MODID,"animations/entity/king_of_ruby.animation.json");
+        return ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID,"animations/entity/king_of_ruby.animation.json");
     }
 }

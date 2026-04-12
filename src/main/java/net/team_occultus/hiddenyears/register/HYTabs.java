@@ -12,7 +12,9 @@ import net.team_occultus.hiddenyears.HiddenYears;
 import net.team_occultus.hiddenyears.register.block.HYBlock;
 import net.team_occultus.hiddenyears.register.block.HYOreBlock;
 import net.team_occultus.hiddenyears.register.item.HYMaterialItems;
-import net.team_occultus.hiddenyears.register.item.HYTooItems;
+import net.team_occultus.hiddenyears.register.item.HYMedicinesItem;
+import net.team_occultus.hiddenyears.register.item.HYToolItems;
+import net.team_occultus.hiddenyears.register.item.HYTreasureItems;
 import net.team_occultus.hiddenyears.util.StringIdConcat;
 
 public class HYTabs {
@@ -23,6 +25,7 @@ public class HYTabs {
     public static final DeferredHolder<CreativeModeTab,CreativeModeTab> BlockTab = REGISTER.register(quick.getId("block"),()->
             CreativeModeTab.builder()
                     .title(Component.translatable(quick.getId("block")))
+                    .icon(()->new ItemStack(HYBlock.MagicSmithingTableItem.get()))
                     .displayItems((i1,output)->{
                         for(DeferredHolder<Item,? extends Item> item: HYBlock.REGISTER2.getEntries()){
                             output.accept(item.get());
@@ -37,11 +40,11 @@ public class HYTabs {
             CreativeModeTab.builder()
                     .title(Component.translatable(quick.getId("equipment")))
                     .displayItems((i,output)->{
-                        for(DeferredHolder<Item,? extends Item> equipment: HYTooItems.REGISTER.getEntries()){
+                        for(DeferredHolder<Item,? extends Item> equipment: HYToolItems.REGISTER.getEntries()){
                             output.accept(equipment.get());
                         }
                     })
-                    .icon(()->new ItemStack(HYTooItems.OriginiteSword.get()))
+                    .icon(()->new ItemStack(HYToolItems.OriginiteSword.get()))
                     .build());
 
     public static final DeferredHolder<CreativeModeTab,CreativeModeTab> FoodTab = REGISTER.register(quick.getId("food"),()->
@@ -58,6 +61,12 @@ public class HYTabs {
                     .icon(()->HYMaterialItems.CoalDust.get().getDefaultInstance())
                     .displayItems((i,output)->{
                        for(DeferredHolder<Item,? extends Item> item:HYMaterialItems.REGISTER.getEntries()){
+                           output.accept(item.get());
+                       }
+                       for(DeferredHolder<Item,? extends Item> item:HYMedicinesItem.REGISTER.getEntries()){
+                           output.accept(item.get());
+                       }
+                       for(DeferredHolder<Item,? extends Item> item: HYTreasureItems.REGISTER.getEntries()){
                            output.accept(item.get());
                        }
                     })

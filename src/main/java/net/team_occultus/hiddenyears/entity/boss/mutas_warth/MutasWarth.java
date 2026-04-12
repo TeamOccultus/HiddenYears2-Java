@@ -62,10 +62,7 @@ public class MutasWarth extends PathfinderMob {
                 .add(Attributes.FOLLOW_RANGE, 64.0D);
     }
 
-    @Override
-    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return 1.7F;
-    }
+
 
     @Override
     public boolean fireImmune() {
@@ -82,10 +79,7 @@ public class MutasWarth extends PathfinderMob {
         return super.hurt(source, amount);
     }
 
-    @Override
-    public boolean canBeLeashed(Player player) {
-        return false;
-    }
+
 
     @Override
     public boolean removeWhenFarAway(double distance) {

@@ -1,0 +1,6 @@
+{
+  "ingredient": "minecraft:netherite_ingot",
+  "output": "hiddenyears:netherite_nugget",
+  "amount": 15,
+  "type": "hiddenyears:crusher"
+}

@@ -1,0 +1,7 @@
+{
+  "ingredient": "minecraft:turtle_helmet",
+  "effect": "minecraft:resistance",
+  "duration": 600,
+  "amplifier": 1,
+  "type": "hiddenyears:complex_potion"
+}

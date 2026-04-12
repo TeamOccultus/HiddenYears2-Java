@@ -1,0 +1,6 @@
+{
+  "ingredient": "minecraft:gold_nugget",
+  "output": "hiddenyears:gold_dust",
+  "amount": 5,
+  "type": "hiddenyears:crusher"
+}

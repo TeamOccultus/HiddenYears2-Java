@@ -37,17 +37,17 @@ public abstract class BossHealthOverlayMixin {
             at= @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lnet/minecraft/resources/ResourceLocation;IIIIIIII)V",
                     ordinal = 0))
     private void drawBarNew(GuiGraphics instance, ResourceLocation texture, int p_283134_, int p_2827782_,int p_2831342_,int p_281478_, int p_282778_,int x , int y,  int i
-    , GuiGraphics graphics, int x1, int y2, BossEvent bossEvent,int p_283619_,ResourceLocation[] p_296156_, ResourceLocation[] p_296292_){
+    , GuiGraphics graphics, int x1, int y1, BossEvent bossEvent,int p_283619_,ResourceLocation[] p_296156_, ResourceLocation[] p_296292_){
         BossEventCustomRenderer renderer=(BossEventCustomRenderer)bossEvent;
         MixinTextureInfo info =renderer.getEmptyInfo$HY();
         MixinTextureInfo info2 =renderer.getEmptyInfo$HY();
         if(renderer.isUse$HY()){
             if(p_296292_== OVERLAY_BACKGROUND_SPRITES)
-                    instance.blit(renderer.getEmpty$HY(), x + info.offestX, y + info.offestY
+                    instance.blit(renderer.getEmpty$HY(), x1 + info.offestX, y1 + info.offestY
                             , info.offestU, info.offestV, info.uWidth, info.vHeight, info.uWidth, info.vHeight);
 
                else if(p_296292_== OVERLAY_PROGRESS_SPRITES)
-                    instance.blit(renderer.getFilled$HY(), x + info2.offestX, y + info2.offestY
+                    instance.blit(renderer.getFilled$HY(), x1 + info2.offestX, y1 + info2.offestY
                             , info2.offestU, info2.offestV,(int)(bossEvent.getProgress()*info2.uWidth), info2.vHeight,info2.uWidth, info2.vHeight);
 
         }else{

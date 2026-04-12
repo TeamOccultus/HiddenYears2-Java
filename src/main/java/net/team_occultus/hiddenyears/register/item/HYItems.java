@@ -5,7 +5,11 @@ import net.neoforged.bus.api.IEventBus;
 
 public class HYItems {
     public static void register(IEventBus bus){
-        HYTooItems.REGISTER.register(bus);
+        HYToolItems.REGISTER.register(bus);
         HYMaterialItems.REGISTER.register(bus);
+        HYMedicinesItem.REGISTER.register(bus);
+        HYWeaponItems.REGISTER.register(bus);
+        HYTreasureItems.REGISTER.register(bus);
     }
+
 }

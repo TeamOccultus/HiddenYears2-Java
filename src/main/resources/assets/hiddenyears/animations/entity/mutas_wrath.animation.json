@@ -1032,10 +1032,16 @@
         }
       },
       "particle_effects": {
-        "0.5833": {
+        "0.5833": [
+          {
             "effect": "aperture",
             "locator": "locator"
-        }
+          },
+          {
+            "effect": "aperture",
+            "locator": "locator"
+          }
+        ]
       }
     },
     "animation.mutas_wrath.muta_skill": {

@@ -1,0 +1,9 @@
+{
+  "ingredient": "minecraft:crimson_stem",
+  "output": "minecraft:crimson_planks",
+  "amount": {
+    "max": 4,
+    "min": 1
+  },
+  "type": "hiddenyears:saw"
+}

@@ -1,0 +1,9 @@
+{
+  "ingredient": "minecraft:deepslate_copper_ore",
+  "output": "minecraft:raw_copper",
+  "amount": {
+    "max": 4,
+    "min": 2
+  },
+  "type": "hiddenyears:hammer"
+}

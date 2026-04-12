@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Block;
 
 public class RecipeUtil {
     public static ItemStack itemStackFromString(JsonElement element){
-        return new ItemStack(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(element.getAsString())));
+        return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(element.getAsString())));
     }
     public static Ingredient ingredientFromString(JsonElement element){
         return Ingredient.of(itemStackFromString(element));

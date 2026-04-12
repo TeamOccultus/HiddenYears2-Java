@@ -1,0 +1,7 @@
+{
+  "type": "hiddenyears:complex_potion",
+  "ingredient": "minecraft:sugar",
+  "effect": "minecraft:speed",
+  "duration": 600,
+  "amplifier": 1
+}

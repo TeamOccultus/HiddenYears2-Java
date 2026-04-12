@@ -1,0 +1,9 @@
+{
+  "ingredient": "minecraft:deepslate_emerald_ore",
+  "output": "minecraft:emerald",
+  "amount": {
+    "max": 4,
+    "min": 2
+  },
+  "type": "hiddenyears:hammer"
+}

@@ -1,0 +1,9 @@
+{
+  "ingredient": "minecraft:deepslate_coal_ore",
+  "output": "minecraft:coal",
+  "amount": {
+    "max": 6,
+    "min": 2
+  },
+  "type": "hiddenyears:hammer"
+}

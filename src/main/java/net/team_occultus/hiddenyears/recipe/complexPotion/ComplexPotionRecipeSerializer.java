@@ -1,41 +1,77 @@
 package net.team_occultus.hiddenyears.recipe.complexPotion;
 
-import com.google.gson.JsonObject;
-import net.minecraft.network.FriendlyByteBuf;
+import com.mojang.serialization.*;
+import static net.minecraft.core.registries.BuiltInRegistries.*;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.team_occultus.hiddenyears.util.recipe.QuickRecipeSerializer;
-import net.team_occultus.hiddenyears.util.recipe.RecipeUtil;
-import org.jetbrains.annotations.NotNull;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 
-public class ComplexPotionRecipeSerializer extends QuickRecipeSerializer<ComplexPotionRecipe> {
+import java.util.stream.Stream;
 
+public class ComplexPotionRecipeSerializer implements RecipeSerializer<ComplexPotionRecipe> {
+    public static final MapCodec<ComplexPotionRecipe> MAP_CODEC = new MapCodec<>() {
+        @Override
+        public <T> Stream<T> keys(DynamicOps<T> dynamicOps) {
+            return Stream.of(dynamicOps.createString("ingredient"),
+                    dynamicOps.createString("effect"),
+                    dynamicOps.createString("amplifier"),
+                    dynamicOps.createString("duraction"),
+                    dynamicOps.createString("can_always_use"));
+        }
+
+        @Override
+        public <T> DataResult<ComplexPotionRecipe> decode(DynamicOps<T> ops, MapLike<T> mapLike) {
+            DataResult<Boolean> canAlwaysUse1= ops.getBooleanValue(mapLike.get("can_always_use"));
+            boolean canAlwaysUse = false;
+            Item ingredient = ITEM.get(ResourceLocation.parse(ops.getStringValue(mapLike.get("ingredient")).getOrThrow()));
+            String effect= ops.getStringValue(mapLike.get("effect")).getOrThrow();
+            int amplifier= ops.getNumberValue(mapLike.get("amplifier")).getOrThrow().intValue();
+            int duration= ops.getNumberValue(mapLike.get("duration")).getOrThrow().intValue();
+            if(canAlwaysUse1.isSuccess()){
+                canAlwaysUse= canAlwaysUse1.getOrThrow();
+            }
+            return DataResult.success(new ComplexPotionRecipe(ingredient,effect,duration,amplifier,canAlwaysUse));
+        }
+
+        @Override
+        public <T> RecordBuilder<T> encode(ComplexPotionRecipe recipe, DynamicOps<T> ops, RecordBuilder<T> recordBuilder) {
+            recordBuilder.add("amplifier",ops.createNumeric(recipe.amplifier));
+            recordBuilder.add("duration",ops.createNumeric(recipe.duration));
+            recordBuilder.add("effect",ops.createString("effect"));
+            recordBuilder.add("can_always_use",ops.createBoolean(recipe.canAlwaysUse));
+            recordBuilder.add("ingredient",ops.createString(ITEM.getKey(recipe.ingredient).toString()));
+            return recordBuilder;
+        }
+    };
+    public static final Codec<ComplexPotionRecipe> CODEC =MAP_CODEC.codec();
     @Override
-    public @NotNull ComplexPotionRecipe fromJson( @NotNull JsonObject jsonObject) {
-        Ingredient ingredient = RecipeUtil.ingredientFromString(jsonObject.get("ingredient"));
-        String effect = jsonObject.get("effect").getAsString();
-        int amplifier = jsonObject.get("amplifier").getAsInt();
-        int duration = jsonObject.get("duration").getAsInt();
-        boolean canAlwaysUse= jsonObject.has("can_always_use") && jsonObject.get("can_always_use").getAsBoolean();
-        return new ComplexPotionRecipe(ingredient,effect,duration,amplifier,canAlwaysUse);
+    public MapCodec<ComplexPotionRecipe> codec() {
+        return MAP_CODEC;
     }
+    public static final StreamCodec<RegistryFriendlyByteBuf,ComplexPotionRecipe> STREAM_CODEC = new StreamCodec<>() {
+        @Override
+        public ComplexPotionRecipe decode(RegistryFriendlyByteBuf buf) {
+            Item ingredient = ITEM.get(ResourceLocation.parse(buf.readUtf()));
+            String effect = buf.readUtf();
+            int amplifier = buf.readInt();
+            int duration = buf.readInt();
+            boolean canAlwaysUse= buf.readBoolean();
+            return new ComplexPotionRecipe(ingredient,effect,duration,amplifier,canAlwaysUse);
+        }
 
+        @Override
+        public void encode(RegistryFriendlyByteBuf buf, ComplexPotionRecipe recipe) {
+            buf.writeUtf(ITEM.getKey(recipe.ingredient).toString());
+            buf.writeUtf(recipe.effect);
+            buf.writeInt(recipe.amplifier);
+            buf.writeInt(recipe.duration);
+            buf.writeBoolean(recipe.canAlwaysUse);
+        }
+    };
     @Override
-    public ComplexPotionRecipe fromNetwork( @NotNull FriendlyByteBuf buf) {
-        Ingredient ingredient = RecipeUtil.INGREDIENT.fromNet(buf);
-        String effect = buf.readUtf();
-        int amplifier = buf.readInt();
-        int duration = buf.readInt();
-        boolean canAlwaysUse= buf.readBoolean();
-        return new ComplexPotionRecipe(ingredient,effect,duration,amplifier,canAlwaysUse);
-    }
-
-    @Override
-    public void toNetwork(@NotNull FriendlyByteBuf buf, @NotNull ComplexPotionRecipe recipe) {
-        RecipeUtil.INGREDIENT.toNet(recipe.ingredient,buf);
-        buf.writeUtf(recipe.effect);
-        buf.writeInt(recipe.amplifier);
-        buf.writeInt(recipe.duration);
-        buf.writeBoolean(recipe.canAlwaysUse);
+    public StreamCodec<RegistryFriendlyByteBuf, ComplexPotionRecipe> streamCodec() {
+        return STREAM_CODEC;
     }
 }

@@ -29,10 +29,10 @@ public abstract class BlockMixin {
     private static final Random randomCrowBar =new Random();
     @Unique
     private static final Random randomSaw =new Random();
-    @Inject(method = "playerWillDestroy",at={@At("RETURN")})
+    @Inject(method = "playerWillDestroy",at=@At("RETURN"))
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player, CallbackInfoReturnable<BlockState> cir) {
         if(player.getMainHandItem().getItem() instanceof CrowbarItem&& randomCrowBar.nextInt(100)%10<7&&state.is(Tags.Blocks.STORAGE_BLOCKS)){
-            for (RecipeHolder<CrowBarRecipe> recipe1:level.getRecipeManager().getAllRecipesFor(HYRecipeType.CrowBarRecipeTYPE.get())) {
+            for (RecipeHolder<CrowBarRecipe> recipe1:level.getRecipeManager().getAllRecipesFor(HYRecipeType.CrowBarRecipeType.get())) {
                 CrowBarRecipe recipe =recipe1.value();
                 if(state.is(recipe.block)) {
                     level.addFreshEntity(new ItemEntity(level,pos.getX(),pos.getY(),pos.getZ()

@@ -1,0 +1,6 @@
+{
+  "ingredient": "minecraft:copper_ingot",
+  "output": "hiddenyears:copper_nugget",
+  "amount": 15,
+  "type": "hiddenyears:crusher"
+}

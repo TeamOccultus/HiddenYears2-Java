@@ -1,0 +1,9 @@
+{
+  "ingredient": "minecraft:jungle_log",
+  "output": "minecraft:jungle_planks",
+  "amount": {
+    "max": 4,
+    "min": 1
+  },
+  "type": "hiddenyears:saw"
+}

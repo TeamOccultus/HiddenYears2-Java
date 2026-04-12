@@ -1,6 +1,107 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "hiddenyears:block/waystone"
-  }
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"texture_size": [64, 64],
+	"textures": {
+		"1": "hiddenyears:block/waystone",
+		"particle": "hiddenyears:block/waystone"
+	},
+	"elements": [
+		{
+			"name": "top",
+			"from": [0, 18, 0],
+			"to": [16, 25, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"color": 1,
+			"faces": {
+				"north": {"uv": [15.75, 0, 16, 16], "texture": "#1"},
+				"east": {"uv": [15.75, 0, 16, 16], "texture": "#1"},
+				"south": {"uv": [15.75, 0, 16, 16], "texture": "#1"},
+				"west": {"uv": [15.75, 0, 16, 16], "texture": "#1"},
+				"up": {"uv": [15.5, 0, 15.75, 0.5], "texture": "#1"},
+				"down": {"uv": [15.5, 0, 15.75, 0.5], "texture": "#1"}
+			}
+		},
+		{
+			"name": "top",
+			"from": [6, 19, 6],
+			"to": [10, 23, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"color": 1,
+			"faces": {
+				"north": {"uv": [10.75, 6.75, 11.75, 7.75], "texture": "#1"},
+				"east": {"uv": [10.75, 8, 11.75, 9], "texture": "#1"},
+				"south": {"uv": [10.75, 9.25, 11.75, 10.25], "texture": "#1"},
+				"west": {"uv": [10.75, 10.5, 11.75, 11.5], "texture": "#1"},
+				"up": {"uv": [1, 12.75, 0, 11.75], "texture": "#1"},
+				"down": {"uv": [12.75, 0, 11.75, 1], "texture": "#1"}
+			}
+		},
+		{
+			"name": "top",
+			"from": [0, 16, 0],
+			"to": [16, 18, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"color": 1,
+			"faces": {
+				"north": {"uv": [8.5, 3.25, 12.5, 3.75], "texture": "#1"},
+				"east": {"uv": [10.75, 4, 14.75, 4.5], "texture": "#1"},
+				"south": {"uv": [10.75, 4.75, 14.75, 5.25], "texture": "#1"},
+				"west": {"uv": [10.75, 5.5, 14.75, 6], "texture": "#1"},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#1"},
+				"down": {"uv": [4.25, 0, 8.25, 4], "texture": "#1"}
+			}
+		},
+		{
+			"name": "di",
+			"from": [2, 2, 2],
+			"to": [14, 16, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"color": 2,
+			"faces": {
+				"north": {"uv": [4.25, 4.25, 7.25, 7.75], "texture": "#1"},
+				"east": {"uv": [7.5, 4.25, 10.5, 7.75], "texture": "#1"},
+				"south": {"uv": [4.25, 8, 7.25, 11.5], "texture": "#1"},
+				"west": {"uv": [7.5, 8, 10.5, 11.5], "texture": "#1"},
+				"up": {"uv": [3, 11.5, 0, 8.5], "texture": "#1"},
+				"down": {"uv": [11.5, 0, 8.5, 3], "texture": "#1"}
+			}
+		},
+		{
+			"name": "di",
+			"from": [0, 0, 0],
+			"to": [16, 2, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 8]},
+			"color": 2,
+			"faces": {
+				"north": {"uv": [8.5, 3.25, 12.5, 3.75], "texture": "#1"},
+				"east": {"uv": [10.75, 4, 14.75, 4.5], "texture": "#1"},
+				"south": {"uv": [10.75, 4.75, 14.75, 5.25], "texture": "#1"},
+				"west": {"uv": [10.75, 5.5, 14.75, 6], "texture": "#1"},
+				"up": {"uv": [4, 8.25, 0, 4.25], "texture": "#1"},
+				"down": {"uv": [8.25, 0, 4.25, 4], "texture": "#1"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "HY",
+			"origin": [8, -3, 8],
+			"color": 0,
+			"children": [
+				{
+					"name": "top",
+					"origin": [8, 20, 8],
+					"color": 1,
+					"children": [0, 1, 2]
+				},
+				{
+					"name": "di",
+					"origin": [8, -3, 8],
+					"color": 2,
+					"children": [3, 4]
+				}
+			]
+		}
+	]
 }

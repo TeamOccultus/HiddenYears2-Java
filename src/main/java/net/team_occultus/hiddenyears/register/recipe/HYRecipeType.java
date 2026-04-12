@@ -18,7 +18,7 @@ public class HYRecipeType {
 
     public static final DeferredHolder<RecipeType<?>,RecipeType<ComplexPotionRecipe>> ComplexPotionRecipeType = REGISTER.register("complex_potion",()->
             RecipeType.simple(ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID,"complex_potion")));
-    public static final DeferredHolder<RecipeType<?>,RecipeType<CrowBarRecipe>> CrowBarRecipeTYPE = REGISTER.register("crowbar",()->
+    public static final DeferredHolder<RecipeType<?>,RecipeType<CrowBarRecipe>> CrowBarRecipeType = REGISTER.register("crowbar",()->
             RecipeType.simple(ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID,"crowbar")));
     public static final DeferredHolder<RecipeType<?>,RecipeType<CrusherRecipe>> CrusherRecipeType = REGISTER.register("crusher",()->
             RecipeType.simple(ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID,"crusher")));

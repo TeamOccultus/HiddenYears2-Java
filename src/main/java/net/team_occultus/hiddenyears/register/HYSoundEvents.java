@@ -10,7 +10,6 @@ import net.team_occultus.hiddenyears.HiddenYears;
 public class HYSoundEvents {
     public static final DeferredRegister<SoundEvent> REGISTER= DeferredRegister.create(Registries.SOUND_EVENT, HiddenYears.MODID);
 
-    // 声音事件注册 - 变量名每个单词大写
     public static final DeferredHolder<SoundEvent,SoundEvent> MusicBossRuby = REGISTER.register("music.boss.ruby", () ->
             SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID, "music.boss.ruby")));
 

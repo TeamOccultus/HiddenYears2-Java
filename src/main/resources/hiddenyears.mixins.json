@@ -1,16 +1,24 @@
 {
   "required": true,
-  "minVersion": "0.8.5",
+  "minVersion": "0.8.7",
   "package": "net.team_occultus.hiddenyears.mixin",
   "compatibilityLevel": "JAVA_21",
   "refmap": "hiddenyears.refmap.json",
   "mixins": [
+    "AbstractArrowMixin",
     "BlockMixin",
+    "EntityMixin",
+    "LivingEntityMixin",
+    "RecipeManagerMixin",
+    "ServerPlayerMixin",
     "boss_event.AddOperationMixin",
-    "boss_event.BossEventMixin"
+    "boss_event.BossEventMixin",
+    "entity.WitherBossMixin",
+    "screen.AbstractContainerScreenMixin"
   ],
   "client": [
-    "boss_event.BossHealthOverlayMixin"
+    "boss_event.BossHealthOverlayMixin",
+    "screen.ScreenMixin"
   ],
   "server": [
   ],
