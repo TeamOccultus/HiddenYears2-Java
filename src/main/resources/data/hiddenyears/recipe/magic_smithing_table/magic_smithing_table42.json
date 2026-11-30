@@ -1,6 +1,6 @@
 {
   "type": "hiddenyears:magic_smithing_table",
-  "base": "minecraft:originite_dagger",
+  "base": "hiddenyears:originite_dagger",
   "addition": "hiddenyears:erosion_totem",
   "output": "erosion",
   "lore": "§fTOTEM§r",

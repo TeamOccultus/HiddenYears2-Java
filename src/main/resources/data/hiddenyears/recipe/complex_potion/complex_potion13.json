@@ -1,5 +1,5 @@
 {
-  "ingredient": "hiddenyears:slime_ball",
+  "ingredient": "minecraft:slime_ball",
   "effect": "minecraft:oozing",
   "duration": 600,
   "amplifier": 1,

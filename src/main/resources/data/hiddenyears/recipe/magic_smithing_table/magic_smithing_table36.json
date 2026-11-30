@@ -1,6 +1,6 @@
 {
   "type": "hiddenyears:magic_smithing_table",
-  "base": "minecraft:netherite_sledgehammer",
+  "base": "hiddenyears:netherite_sledgehammer",
   "addition": "hiddenyears:erosion_totem",
   "output": "erosion",
   "lore": "§fTOTEM§r",

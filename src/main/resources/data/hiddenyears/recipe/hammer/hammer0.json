@@ -1,6 +1,6 @@
 {
   "ingredient": "minecraft:stone",
-  "output": "hiddenyears:cobblestone",
+  "output": "minecraft:cobblestone",
   "amount": {
     "max": 4,
     "min": 2

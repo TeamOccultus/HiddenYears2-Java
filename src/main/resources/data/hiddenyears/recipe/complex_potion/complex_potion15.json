@@ -1,5 +1,5 @@
 {
-  "ingredient": "hiddenyears:breeze_rod",
+  "ingredient": "minecraft:breeze_rod",
   "effect": "minecraft:wind_charged",
   "duration": 600,
   "amplifier": 1,

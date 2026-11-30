@@ -13,11 +13,11 @@
     "ServerPlayerMixin",
     "boss_event.AddOperationMixin",
     "boss_event.BossEventMixin",
-    "entity.WitherBossMixin",
-    "screen.AbstractContainerScreenMixin"
+    "entity.WitherBossMixin"
   ],
   "client": [
     "boss_event.BossHealthOverlayMixin",
+    "screen.AbstractContainerScreenMixin",
     "screen.ScreenMixin"
   ],
   "server": [

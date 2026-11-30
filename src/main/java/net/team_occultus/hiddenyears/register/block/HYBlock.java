@@ -24,7 +24,7 @@ public class HYBlock {
     public static final DeferredHolder<Item,BlockItem> StoneOfFearItem = REGISTER2.register("stone_of_fear",()->new BlockItem(StoneOfFear.get(),new Item.Properties()));
     public static final DeferredHolder<Block,Block> Waystone = REGISTER.register("waystone",()->new Block(BlockBehaviour.Properties.of()));
     public static final DeferredHolder<Item,BlockItem> WaystoneItem = REGISTER2.register("waystone",()->new BlockItem(Waystone.get(),new Item.Properties()));
-    public static final DeferredHolder<Block,Block> Crusher = REGISTER.register("crusher",CrusherBlock::new);
+    public static final DeferredHolder<Block,Block> Crusher = REGISTER.register("crusher",()->new CrusherBlock(BlockBehaviour.Properties.of()));
     public static final DeferredHolder<Item,BlockItem> CrusherItem = REGISTER2.register("crusher",()->new BlockItem(Crusher.get(),new Item.Properties()));
     //ancient_trial_stone
     public static final DeferredHolder<Block,Block> AncientTrialStone = REGISTER.register("ancient_trial_stone",()->new Block(BlockBehaviour.Properties.of()));
@@ -81,8 +81,8 @@ public class HYBlock {
     public static final DeferredHolder<Item,BlockItem> FrigidSteelBlockItem = REGISTER2.register("frigid_steel_block",()->new BlockItem(FrigidSteelBlock.get(),new Item.Properties()));
     public static final DeferredHolder<Block,Block> OriginiteBlock = REGISTER.register("originite_block",()->new Block(BlockBehaviour.Properties.of()));
     public static final DeferredHolder<Item,BlockItem> OriginiteBlockItem = REGISTER2.register("originite_block",()->new BlockItem(OriginiteBlock.get(),new Item.Properties()));
-    public static final DeferredHolder<Block,Block> RefinedRock = REGISTER.register("refined_rock",()->new Block(BlockBehaviour.Properties.of()));
-    public static final DeferredHolder<Item,BlockItem> RefinedRockItem = REGISTER2.register("refined_rock",()->new BlockItem(RefinedRock.get(),new Item.Properties()));
+    public static final DeferredHolder<Block,Block> RefinedRock = REGISTER.register("refined_rock_block",()->new Block(BlockBehaviour.Properties.of()));
+    public static final DeferredHolder<Item,BlockItem> RefinedRockItem = REGISTER2.register("refined_rock_block",()->new BlockItem(RefinedRock.get(),new Item.Properties()));
     public static final DeferredHolder<Block,Block> RubyBlock = REGISTER.register("ruby_block",()->new Block(BlockBehaviour.Properties.of()));
     public static final DeferredHolder<Item,BlockItem> RubyBlockItem = REGISTER2.register("ruby_block",()->new BlockItem(RubyBlock.get(),new Item.Properties()));
     public static final DeferredHolder<Block,Block> SilverBlock = REGISTER.register("silver_block",()->new Block(BlockBehaviour.Properties.of()));

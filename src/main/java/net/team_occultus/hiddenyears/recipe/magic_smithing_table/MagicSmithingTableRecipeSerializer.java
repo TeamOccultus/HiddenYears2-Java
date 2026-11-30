@@ -27,7 +27,7 @@ public class MagicSmithingTableRecipeSerializer implements RecipeSerializer<Magi
         public <T> DataResult<MagicSmithingTableRecipe> decode(DynamicOps<T> ops, MapLike<T> input) {
             MagicSmithingTableRecipe.Type type = MagicSmithingTableRecipe.Type.valueOf2(ops.getStringValue(input.get("model_type")).getOrThrow());
             DataResult<String> lore1 = ops.getStringValue(input.get("lore"));
-            String lore = "addition";
+            String lore = "";
             if(lore1.isSuccess()){
                 lore = lore1.getOrThrow();
             }

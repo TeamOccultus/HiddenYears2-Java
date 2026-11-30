@@ -55,7 +55,7 @@ public class HYMaterialItems {
     //sand_herb
     public static final DeferredHolder<Item,Item> RabbitPaw = REGISTER.register("rabbit_paw",()->new Item(new Item.Properties()));
     public static final DeferredHolder<Item,Item> SandBone = REGISTER.register("sand_bone",()->new Item(new Item.Properties()));
-    public static final DeferredHolder<Item,Item> SandSpiderEye = REGISTER.register("sand_spider_eye",()->new Item(new Item.Properties()));
+    public static final DeferredHolder<Item,Item> SandSpiderEye = REGISTER.register("sandcaust_spider_eye",()->new Item(new Item.Properties()));
     public static final DeferredHolder<Item,Item> ScorpionPincers = REGISTER.register("scorpion_pincers",()->new Item(new Item.Properties()));
     //silver
     public static final DeferredHolder<Item,Item> RawSilver = REGISTER.register("raw_silver",()->new Item(new Item.Properties()));

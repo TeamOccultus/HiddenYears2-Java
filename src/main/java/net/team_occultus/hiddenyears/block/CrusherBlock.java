@@ -13,7 +13,6 @@ import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.block.CrafterBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -29,13 +28,13 @@ import java.util.List;
 import java.util.Optional;
 
 public class CrusherBlock extends BaseEntityBlock {
-        @Override
-            protected MapCodec<? extends BaseEntityBlock> codec() {
-            return  simpleCodec(CrafterBlock::new);
-        }
-    
-    public CrusherBlock() {
-        super(BlockBehaviour.Properties.of());
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() {
+        return simpleCodec(CrusherBlock::new);
+    }
+
+    public CrusherBlock(BlockBehaviour.Properties properties) {
+        super(properties);
     }
 
 

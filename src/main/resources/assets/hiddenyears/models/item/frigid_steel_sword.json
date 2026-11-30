@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "hiddenyears:item/steel_saw"
+    "layer0": "hiddenyears:item/frigid_steel_sword"
   }
 }

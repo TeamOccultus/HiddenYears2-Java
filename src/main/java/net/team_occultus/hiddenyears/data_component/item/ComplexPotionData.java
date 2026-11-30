@@ -21,12 +21,10 @@ public class ComplexPotionData {
     }
     @Override
     public boolean equals(Object object){
-        if(object!=null){
-            ComplexPotionData data = (ComplexPotionData) object;
+        if(object instanceof ComplexPotionData data){
             return this.effects.equals(data.effects);
-        }else{
-            return false;
         }
+        return false;
     }
     @Override
     public int hashCode(){

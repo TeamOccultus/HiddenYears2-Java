@@ -2,8 +2,8 @@
 	"format_version": "1.9.0",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"1": "hiddenyears:block/simple_flower",
-		"particle": "hiddenyears:block/simple_flower"
+		"1": "hiddenyears:block/darkish_red_flower",
+		"particle": "hiddenyears:block/darkish_red_flower"
 	},
 	"elements": [
 		{

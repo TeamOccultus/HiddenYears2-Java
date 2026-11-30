@@ -18,6 +18,7 @@ public class PastorSkill1 extends HYJobSkill {
     private int tick =0;
     public void useSkill(ServerPlayer player,int lv){
         timer.reset();
+        this.tick = 0;
         this.use=true;
     }
     @Override

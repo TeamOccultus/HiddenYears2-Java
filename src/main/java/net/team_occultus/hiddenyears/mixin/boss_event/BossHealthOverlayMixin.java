@@ -40,7 +40,7 @@ public abstract class BossHealthOverlayMixin {
     , GuiGraphics graphics, int x1, int y1, BossEvent bossEvent,int p_283619_,ResourceLocation[] p_296156_, ResourceLocation[] p_296292_){
         BossEventCustomRenderer renderer=(BossEventCustomRenderer)bossEvent;
         MixinTextureInfo info =renderer.getEmptyInfo$HY();
-        MixinTextureInfo info2 =renderer.getEmptyInfo$HY();
+        MixinTextureInfo info2 =renderer.getFilledInfo$HY();
         if(renderer.isUse$HY()){
             if(p_296292_== OVERLAY_BACKGROUND_SPRITES)
                     instance.blit(renderer.getEmpty$HY(), x1 + info.offestX, y1 + info.offestY

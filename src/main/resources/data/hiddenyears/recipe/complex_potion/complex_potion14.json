@@ -1,5 +1,5 @@
 {
-  "ingredient": "hiddenyears:web",
+  "ingredient": "minecraft:cobweb",
   "effect": "minecraft:weaving",
   "duration": 600,
   "amplifier": 1,

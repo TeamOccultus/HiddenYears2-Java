@@ -95,7 +95,7 @@ public class HYCommands {
                         return 1;
                     }))
             )
-            .then(Commands.literal("up_gradle")
+            .then(Commands.literal("upgrade")
                     .then(Commands.argument("count",IntegerArgumentType.integer()).executes((context -> {
                         ServerPlayer player = context.getSource().getPlayer();
                         HYServerPlayer hyPlayer = (HYServerPlayer) player;
