@@ -23,6 +23,7 @@ public class HYMaterialItems {
     public static final DeferredHolder<Item,Item> LapisDust = REGISTER.register("lapis_dust",()->new Item(new Item.Properties()));
     public static final DeferredHolder<Item,Item> LapisNugget = REGISTER.register("lapis_nugget",()->new Item(new Item.Properties()));
     public static final DeferredHolder<Item,Item> MagicDust = REGISTER.register("magic_dust",()->new Item(new Item.Properties()));
+    public static final DeferredHolder<Item,Item> MagicFire = REGISTER.register("magic_fire",()->new Item(new Item.Properties()));
     public static final DeferredHolder<Item,Item> MagicOrigin = REGISTER.register("magic_origin",()->new Item(new Item.Properties()));
     public static final DeferredHolder<Item,Item> NetheriteDust = REGISTER.register("netherite_dust",()->new Item(new Item.Properties()));
     public static final DeferredHolder<Item,Item> NetheriteNugget = REGISTER.register("netherite_nugget",()->new Item(new Item.Properties()));

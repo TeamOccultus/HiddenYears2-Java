@@ -11,6 +11,7 @@ import net.team_occultus.hiddenyears.event.HYFirstPlayerLoginEvent;
 import net.team_occultus.hiddenyears.item.treasures.CoinItem;
 import net.team_occultus.hiddenyears.item.treasures.DecisionGemVItem;
 import net.team_occultus.hiddenyears.item.treasures.OblivionGemItem;
+import net.team_occultus.hiddenyears.item.treasures.RecordItem;
 import net.team_occultus.hiddenyears.item.treasures.TravelGemItem;
 import net.team_occultus.hiddenyears.job_system.HYJobType;
 
@@ -51,9 +52,12 @@ public class HYTreasureItems {
     public static final DeferredHolder<Item,Item> WizardGemItem = REGISTER.register("wizard_gem",()->new Item(new Item.Properties()));
     public static final DeferredHolder<Item,Item> WarriorGemItem = REGISTER.register("warrior_gem",()->new Item(new Item.Properties()));
     //records
-    public static final DeferredHolder<Item,Item> RecordPharaohsItem = REGISTER.register("record_pharaohs",()->new Item(new Item.Properties()));
-    public static final DeferredHolder<Item,Item> RecordPlainsItem = REGISTER.register("record_plains",()->new Item(new Item.Properties()));
-    public static final DeferredHolder<Item,Item> RecordRubyItem = REGISTER.register("record_ruby",()->new Item(new Item.Properties()));
+    public static final DeferredHolder<Item,Item> RecordPharaohsItem = REGISTER.register("record_pharaohs",()->new RecordItem(new Item.Properties()));
+    public static final DeferredHolder<Item,Item> RecordPlainsItem = REGISTER.register("record_plains",()->new RecordItem(new Item.Properties()));
+    public static final DeferredHolder<Item,Item> RecordRubyItem = REGISTER.register("record_ruby",()->new RecordItem(new Item.Properties()));
+    public static final DeferredHolder<Item,Item> RecordSandBreathItem = REGISTER.register("record_sand_breath",()->new RecordItem(new Item.Properties()));
+    public static final DeferredHolder<Item,Item> RecordGloomOfTheWoodsItem = REGISTER.register("record_gloom_of_the_woods",()->new RecordItem(new Item.Properties()));
+    public static final DeferredHolder<Item,Item> RecordSilentSnowItem = REGISTER.register("record_silent_snow",()->new RecordItem(new Item.Properties()));
     //start
     public static final DeferredHolder<Item,Item> OccultusWatchItem = REGISTER.register("occultus_watch",()->new Item(new Item.Properties()));
     @SubscribeEvent
