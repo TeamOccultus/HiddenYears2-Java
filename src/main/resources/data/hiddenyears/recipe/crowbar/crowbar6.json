@@ -1,6 +1,6 @@
 {
   "ingredient": "minecraft:iron_block",
-  "output": "minecraft:iron_nugget",
+  "output": {"id": "minecraft:iron_nugget"},
   "amount": {
     "min": 3,
     "max": 5

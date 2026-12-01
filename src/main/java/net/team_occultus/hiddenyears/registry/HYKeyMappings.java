@@ -9,7 +9,7 @@ import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.team_occultus.hiddenyears.main.HYMainHubScreen;
-import net.team_occultus.hiddenyears.network.packet.SkillUseClientboundPacket;
+import net.team_occultus.hiddenyears.network.packet.SkillUseC2SPayload;
 import org.lwjgl.glfw.GLFW;
 
 
@@ -31,11 +31,11 @@ public final class HYKeyMappings {
     public static void skillPress(InputEvent.Key event) {
         if (event.getKey() == SKILL_1.getKey().getValue()) {
             if (Minecraft.getInstance().screen == null) {
-                PacketDistributor.sendToServer(new SkillUseClientboundPacket(0));
+                PacketDistributor.sendToServer(new SkillUseC2SPayload(0));
             }
         } else if (event.getKey() == SKILL_2.getKey().getValue()) {
             if (Minecraft.getInstance().screen == null) {
-                PacketDistributor.sendToServer(new SkillUseClientboundPacket(1));
+                PacketDistributor.sendToServer(new SkillUseC2SPayload(1));
             }
         } else if (event.getKey() == MAIN_MENU_KEY.getKey().getValue()) {
             if (Minecraft.getInstance().screen == null) {

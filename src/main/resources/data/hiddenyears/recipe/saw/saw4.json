@@ -1,6 +1,6 @@
 {
   "ingredient": "minecraft:acacia_log",
-  "output": "minecraft:acacia_planks",
+  "output": {"id": "minecraft:acacia_planks"},
   "amount": {
     "max": 4,
     "min": 1

@@ -2,6 +2,6 @@
   "type": "hiddenyears:magic_smithing_table",
   "base": "hiddenyears:originite_axe",
   "addition": "hiddenyears:frigid_steel_ingot",
-  "output": "hiddenyears:frigid_steel_axe",
+  "output": {"id": "hiddenyears:frigid_steel_axe"},
   "model_type": "transform"
 }

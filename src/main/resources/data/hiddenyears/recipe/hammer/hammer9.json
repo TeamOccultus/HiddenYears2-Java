@@ -1,6 +1,6 @@
 {
-  "ingredient": "minecraft:lapis_ore",
-  "output": "minecraft:lapis_lazuli",
+  "ingredient": {"item": "minecraft:lapis_ore"},
+  "output": {"id": "minecraft:lapis_lazuli"},
   "amount": {
     "max": 6,
     "min": 2

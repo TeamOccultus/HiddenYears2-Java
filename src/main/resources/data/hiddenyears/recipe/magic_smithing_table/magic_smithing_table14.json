@@ -2,6 +2,6 @@
   "type": "hiddenyears:magic_smithing_table",
   "base": "hiddenyears:originite_pickaxe",
   "addition": "hiddenyears:sparkling_gold_ingot",
-  "output": "hiddenyears:sparkling_gold_pickaxe",
+  "output": {"id": "hiddenyears:sparkling_gold_pickaxe"},
   "model_type": "transform"
 }

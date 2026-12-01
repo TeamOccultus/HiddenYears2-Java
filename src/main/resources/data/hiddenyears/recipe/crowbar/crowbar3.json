@@ -1,6 +1,6 @@
 {
   "ingredient": "minecraft:lapis_block",
-  "output": "hiddenyears:lapis_nugget",
+  "output": {"id": "hiddenyears:lapis_nugget"},
   "amount": {
     "min": 3,
     "max": 5

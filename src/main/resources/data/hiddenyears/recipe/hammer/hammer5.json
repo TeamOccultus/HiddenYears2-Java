@@ -1,6 +1,6 @@
 {
-  "ingredient": "minecraft:copper_ore",
-  "output": "minecraft:raw_copper",
+  "ingredient": {"item": "minecraft:copper_ore"},
+  "output": {"id": "minecraft:raw_copper"},
   "amount": {
     "max": 4,
     "min": 2

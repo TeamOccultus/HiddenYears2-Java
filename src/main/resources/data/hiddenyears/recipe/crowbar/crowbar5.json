@@ -1,6 +1,6 @@
 {
   "ingredient": "minecraft:gold_block",
-  "output": "minecraft:gold_nugget",
+  "output": {"id": "minecraft:gold_nugget"},
   "amount": {
     "min": 3,
     "max": 5

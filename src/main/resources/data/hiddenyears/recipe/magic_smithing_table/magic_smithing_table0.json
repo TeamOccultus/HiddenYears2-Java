@@ -2,6 +2,6 @@
   "type": "hiddenyears:magic_smithing_table",
   "base": "minecraft:copper_ingot",
   "addition": "hiddenyears:sparkling_stone",
-  "output": "hiddenyears:sparkling_copper_ingot",
+  "output": {"id": "hiddenyears:sparkling_copper_ingot"},
   "model_type": "transform"
 }

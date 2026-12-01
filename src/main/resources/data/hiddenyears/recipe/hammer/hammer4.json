@@ -1,6 +1,6 @@
 {
-  "ingredient": "minecraft:deepslate_coal_ore",
-  "output": "minecraft:coal",
+  "ingredient": {"item": "minecraft:deepslate_coal_ore"},
+  "output": {"id": "minecraft:coal"},
   "amount": {
     "max": 6,
     "min": 2

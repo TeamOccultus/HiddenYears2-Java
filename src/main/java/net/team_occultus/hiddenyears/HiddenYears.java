@@ -8,7 +8,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.team_occultus.hiddenyears.registry.*;
 
@@ -18,6 +17,7 @@ public class HiddenYears {
     public static final String MOD_ID = "hiddenyears";
 
     public HiddenYears(ModContainer container, IEventBus bus) {
+        HYAttachments.REGISTRY.register(bus);
         HYBlockEntities.REGISTRY.register(bus);
         HYBlocks.REGISTRY.register(bus);
         HYCreativeModeTabs.REGISTER.register(bus);

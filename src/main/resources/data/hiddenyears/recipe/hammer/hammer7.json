@@ -1,6 +1,6 @@
 {
-  "ingredient": "minecraft:emerald_ore",
-  "output": "minecraft:emerald",
+  "ingredient": {"item": "minecraft:emerald_ore"},
+  "output": {"id": "minecraft:emerald"},
   "amount": {
     "max": 4,
     "min": 2

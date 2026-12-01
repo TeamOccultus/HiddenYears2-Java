@@ -1,6 +1,6 @@
 {
   "ingredient": "minecraft:copper_block",
-  "output": "hiddenyears:copper_nugget",
+  "output": {"id": "hiddenyears:copper_nugget"},
   "amount": {
     "min": 3,
     "max": 5

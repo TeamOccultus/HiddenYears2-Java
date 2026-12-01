@@ -6,10 +6,10 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.team_occultus.hiddenyears.job_system.HYJob;
-import net.team_occultus.hiddenyears.job_system.HYJobTalent;
+import net.team_occultus.hiddenyears.job.HYJob;
+import net.team_occultus.hiddenyears.job.HYJobTalent;
 import net.team_occultus.hiddenyears.mixin_use.HYLivingEntity;
-import net.team_occultus.hiddenyears.mixin_use.job.HYJobOcc;
+import net.team_occultus.hiddenyears.attachment.JobAttachment;
 import net.team_occultus.hiddenyears.util.setter_getter.FloatSetGetter;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
@@ -46,8 +46,7 @@ public abstract class LivingEntityMixin extends EntityMixin {
             if (source.is(DamageTypes.PLAYER_ATTACK) && !this.level().isClientSide) {
                 ServerPlayer player = (ServerPlayer) source.getEntity();
                 this.hy$healthAccessor.set(health);
-                HYJobOcc occ = (HYJobOcc) player;
-                HYJob job = occ.getJob();
+                HYJob job = JobAttachment.get(player).getJob();
                 HYJobTalent talent = job.getTalent();
                 if (talent != null) {
                     talent.damage(player, (LivingEntity) (Object) this, source, this.hy$healthAccessor, job.getLevel(), job.skills);

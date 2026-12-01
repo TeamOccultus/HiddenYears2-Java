@@ -1,6 +1,6 @@
 {
   "ingredient": "minecraft:dark_oak_log",
-  "output": "minecraft:dark_oak_planks",
+  "output": {"id": "minecraft:dark_oak_planks"},
   "amount": {
     "max": 4,
     "min": 1

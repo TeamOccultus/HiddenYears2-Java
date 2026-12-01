@@ -1,6 +1,6 @@
 {
   "ingredient": "minecraft:emerald_block",
-  "output": "hiddenyears:emerald_nugget",
+  "output": {"id": "hiddenyears:emerald_nugget"},
   "amount": {
     "min": 3,
     "max": 5

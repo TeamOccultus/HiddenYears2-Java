@@ -1,6 +1,6 @@
 {
-  "ingredient": "minecraft:deepslate_diamond_ore",
-  "output": "minecraft:diamond",
+  "ingredient": {"item": "minecraft:deepslate_diamond_ore"},
+  "output": {"id": "minecraft:diamond"},
   "amount": {
     "max": 4,
     "min": 2

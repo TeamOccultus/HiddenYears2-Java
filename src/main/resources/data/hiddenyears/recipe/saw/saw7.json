@@ -1,6 +1,6 @@
 {
   "ingredient": "minecraft:warped_stem",
-  "output": "minecraft:warped_planks",
+  "output": {"id": "minecraft:warped_planks"},
   "amount": {
     "max": 4,
     "min": 1

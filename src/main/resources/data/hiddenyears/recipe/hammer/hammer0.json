@@ -1,6 +1,6 @@
 {
-  "ingredient": "minecraft:stone",
-  "output": "minecraft:cobblestone",
+  "ingredient": {"item": "minecraft:stone"},
+  "output": {"id": "minecraft:cobblestone"},
   "amount": {
     "max": 4,
     "min": 2

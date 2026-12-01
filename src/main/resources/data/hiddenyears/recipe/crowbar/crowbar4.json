@@ -1,6 +1,6 @@
 {
   "ingredient": "minecraft:netherite_block",
-  "output": "hiddenyears:netherite_nugget",
+  "output": {"id": "hiddenyears:netherite_nugget"},
   "amount": {
     "min": 3,
     "max": 5

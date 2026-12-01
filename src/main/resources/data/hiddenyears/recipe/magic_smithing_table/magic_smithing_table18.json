@@ -2,6 +2,6 @@
   "type": "hiddenyears:magic_smithing_table",
   "base": "hiddenyears:originite_sword",
   "addition": "hiddenyears:sparkling_gold_ingot",
-  "output": "hiddenyears:sparkling_gold_sword",
+  "output": {"id": "hiddenyears:sparkling_gold_sword"},
   "model_type": "transform"
 }

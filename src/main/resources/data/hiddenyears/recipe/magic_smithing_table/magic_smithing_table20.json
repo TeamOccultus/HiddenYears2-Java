@@ -2,7 +2,6 @@
   "type": "hiddenyears:magic_smithing_table",
   "base": "minecraft:netherite_sword",
   "addition": "hiddenyears:erosion_totem",
-  "output": "erosion",
   "lore": "§fTOTEM§r",
-  "model_type": "addtional"
+  "model_type": "additional"
 }

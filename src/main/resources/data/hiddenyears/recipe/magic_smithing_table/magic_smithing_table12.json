@@ -2,6 +2,6 @@
   "type": "hiddenyears:magic_smithing_table",
   "base": "hiddenyears:originite_hammer",
   "addition": "hiddenyears:sparkling_gold_ingot",
-  "output": "hiddenyears:sparkling_gold_hammer",
+  "output": {"id": "hiddenyears:sparkling_gold_hammer"},
   "model_type": "transform"
 }

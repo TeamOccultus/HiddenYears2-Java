@@ -1,6 +1,6 @@
 {
-  "ingredient": "minecraft:diamond_ore",
-  "output": "minecraft:diamond",
+  "ingredient": {"item": "minecraft:diamond_ore"},
+  "output": {"id": "minecraft:diamond"},
   "amount": {
     "max": 4,
     "min": 2

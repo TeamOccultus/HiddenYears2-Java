@@ -2,6 +2,6 @@
   "type": "hiddenyears:magic_smithing_table",
   "base": "hiddenyears:originite_hammer",
   "addition": "hiddenyears:frigid_steel_ingot",
-  "output": "hiddenyears:frigid_steel_hammer",
+  "output": {"id": "hiddenyears:frigid_steel_hammer"},
   "model_type": "transform"
 }

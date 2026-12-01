@@ -1,6 +1,6 @@
 {
   "ingredient": "minecraft:jungle_log",
-  "output": "minecraft:jungle_planks",
+  "output": {"id": "minecraft:jungle_planks"},
   "amount": {
     "max": 4,
     "min": 1

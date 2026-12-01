@@ -10,9 +10,9 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.team_occultus.hiddenyears.HiddenYears;
-import net.team_occultus.hiddenyears.entity.arrows.DayLightArrow;
-import net.team_occultus.hiddenyears.entity.boss.kiny_ruby.KingRuby;
-import net.team_occultus.hiddenyears.entity.ruby.ruby_guardian.RubyGuardian;
+import net.team_occultus.hiddenyears.entity.DayLightArrow;
+import net.team_occultus.hiddenyears.entity.KingRuby;
+import net.team_occultus.hiddenyears.entity.RubyGuardian;
 
 @EventBusSubscriber
 public final class HYEntities {
