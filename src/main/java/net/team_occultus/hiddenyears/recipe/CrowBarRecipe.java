@@ -16,7 +16,7 @@ import net.team_occultus.hiddenyears.util.recipe.AmountData;
 import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
 import org.jetbrains.annotations.NotNull;
 
-public record CrowBarRecipe(Block block, ItemStack output, int min, int max) implements QuickRecipe {
+public record CrowBarRecipe(Block block, ItemStack output, AmountData amount) implements QuickRecipe {
     @Override
     public @NotNull RecipeSerializer<?> getSerializer() {
         return CrowBarRecipeSerializer.INSTANCE;
@@ -32,13 +32,12 @@ public record CrowBarRecipe(Block block, ItemStack output, int min, int max) imp
         public static final MapCodec<CrowBarRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 BuiltInRegistries.BLOCK.byNameCodec().fieldOf("ingredient").forGetter(CrowBarRecipe::block),
                 ItemStack.CODEC.fieldOf("output").forGetter(CrowBarRecipe::output),
-                AmountData.CODEC.fieldOf("amount").forGetter(recipe -> new AmountData(recipe.min(), recipe.max()))
-        ).apply(instance, (block, output, amount) -> new CrowBarRecipe(block, output, amount.mix(), amount.max())));
+                AmountData.CODEC.fieldOf("amount").forGetter(CrowBarRecipe::amount)
+        ).apply(instance, CrowBarRecipe::new));
         public static final StreamCodec<RegistryFriendlyByteBuf, CrowBarRecipe> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.registry(Registries.BLOCK), CrowBarRecipe::block,
                 ItemStack.OPTIONAL_STREAM_CODEC, CrowBarRecipe::output,
-                ByteBufCodecs.INT, CrowBarRecipe::min,
-                ByteBufCodecs.INT, CrowBarRecipe::max,
+                AmountData.STREAM_CODEC, CrowBarRecipe::amount,
                 CrowBarRecipe::new);
 
         @Override

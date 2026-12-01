@@ -8,6 +8,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
+import net.team_occultus.hiddenyears.HiddenYears;
 import net.team_occultus.hiddenyears.job.job.basic.archer.ArcherNeed;
 import net.team_occultus.hiddenyears.job.job.basic.archer.ArcherSkill1;
 import net.team_occultus.hiddenyears.job.job.basic.archer.ArcherSkill2;
@@ -201,39 +202,39 @@ public class HYJobType {
         };
     }
 
-    public static final HYJobType EMPTY_JOB = new Builder(ResourceLocation.parse("hiddenyears:empty"), 0)
+    public static final HYJobType EMPTY_JOB = new Builder(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "empty"), 0)
             .setMaxLevel(0)
             .build();
 
-    public static final HYJobType WARRIOR_JOB = new Builder(ResourceLocation.parse("hiddenyears:warrior"))
-            .setSkill(new HYSkillType(ResourceLocation.parse("hiddenyears:warrior1"), WarriorSkill1::new, 0))
-            .setSkill(new HYSkillType(ResourceLocation.parse("hiddenyears:warrior2"), WarriorSkill2::new, 1))
-            .setTalent(new HYTalentType(ResourceLocation.parse("hiddenyears:warrior_talent"), WarriorTalent::new))
+    public static final HYJobType WARRIOR_JOB = new Builder(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "warrior"))
+            .setSkill(new HYSkillType(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "warrior1"), WarriorSkill1::new, 0))
+            .setSkill(new HYSkillType(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "warrior2"), WarriorSkill2::new, 1))
+            .setTalent(new HYTalentType(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "warrior_talent"), WarriorTalent::new))
             .setUpgradeNeed(new WarriorNeed())
             .setMaxLevel(10)
             .build();
-    public static final HYJobType WIZARD_JOB = new Builder(ResourceLocation.parse("hiddenyears:wizard"))
-            .setSkill(new HYSkillType(ResourceLocation.parse("hiddenyears:wizard1"), WizardSkill1::new, 0))
-            .setSkill(new HYSkillType(ResourceLocation.parse("hiddenyears:wizard2"), WizardSkill2::new, 1))
-            .setTalent(new HYTalentType(ResourceLocation.parse("hiddenyears:wizard_talent"), WizardTalent::new))
+    public static final HYJobType WIZARD_JOB = new Builder(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "wizard"))
+            .setSkill(new HYSkillType(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "wizard1"), WizardSkill1::new, 0))
+            .setSkill(new HYSkillType(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "wizard2"), WizardSkill2::new, 1))
+            .setTalent(new HYTalentType(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "wizard_talent"), WizardTalent::new))
             .setUpgradeNeed(new WizardNeed())
             .setMaxLevel(10)
             .build();
-    public static final HYJobType ARCHER_JOB = new Builder(ResourceLocation.parse("hiddenyears:archer"))
-            .setSkill(new HYSkillType(ResourceLocation.parse("hiddenyears:archer1"), ArcherSkill1::new, 0))
-            .setSkill(new HYSkillType(ResourceLocation.parse("hiddenyears:archer2"), ArcherSkill2::new, 1))
-            .setTalent(new HYTalentType(ResourceLocation.parse("hiddenyears:archer_talent"), ArcherTalent::new))
+    public static final HYJobType ARCHER_JOB = new Builder(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "archer"))
+            .setSkill(new HYSkillType(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "archer1"), ArcherSkill1::new, 0))
+            .setSkill(new HYSkillType(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "archer2"), ArcherSkill2::new, 1))
+            .setTalent(new HYTalentType(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "archer_talent"), ArcherTalent::new))
             .setUpgradeNeed(new ArcherNeed())
             .setMaxLevel(10)
             .build();
-    public static final HYJobType PASTOR_JOB = new Builder(ResourceLocation.parse("hiddenyears:pastor"))
-            .setSkill(new HYSkillType(ResourceLocation.parse("hiddenyears:pastor1"), PastorSkill1::new, 0))
-            .setSkill(new HYSkillType(ResourceLocation.parse("hiddenyears:pastor2"), PastorSkill2::new, 1))
-            .setTalent(new HYTalentType(ResourceLocation.parse("hiddenyears:pastor_talent"), PastorTalent::new))
+    public static final HYJobType PASTOR_JOB = new Builder(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "pastor"))
+            .setSkill(new HYSkillType(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "pastor1"), PastorSkill1::new, 0))
+            .setSkill(new HYSkillType(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "pastor2"), PastorSkill2::new, 1))
+            .setTalent(new HYTalentType(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "pastor_talent"), PastorTalent::new))
             .setUpgradeNeed(new PastorNeed())
             .setMaxLevel(10)
             .build();
-    public static final HYJobType TRAVELER_JOB = new Builder(ResourceLocation.parse("hiddenyears:traveler"), 0)
+    public static final HYJobType TRAVELER_JOB = new Builder(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "traveler"), 0)
             .setUpgradeNeed(new HYTravelerUpgradeNeed())
             .setMaxLevel(5)
             .willChooseJob(WARRIOR_JOB, 0)

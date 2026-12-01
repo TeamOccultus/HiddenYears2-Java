@@ -1,16 +1,16 @@
 package net.team_occultus.hiddenyears.mixin;
 
+import com.google.common.util.concurrent.AtomicDouble;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.team_occultus.hiddenyears.attachment.JobAttachment;
 import net.team_occultus.hiddenyears.job.HYJob;
 import net.team_occultus.hiddenyears.job.HYJobTalent;
 import net.team_occultus.hiddenyears.mixin_use.HYLivingEntity;
-import net.team_occultus.hiddenyears.attachment.JobAttachment;
-import net.team_occultus.hiddenyears.util.setter_getter.FloatSetGetter;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -33,11 +33,11 @@ public abstract class LivingEntityMixin extends EntityMixin {
     }
 
     @Unique
-    private FloatSetGetter hy$healthAccessor;
+    private AtomicDouble hy$healthAccessor;
 
     @Inject(method = "<init>", at = @At("RETURN"))
     public void init(EntityType<? extends LivingEntity> p_20966_, Level p_20967_, CallbackInfo ci) {
-        this.hy$healthAccessor = new FloatSetGetter();
+        this.hy$healthAccessor = new AtomicDouble();
     }
 
     @ModifyVariable(method = "hurt", at = @At("HEAD"), argsOnly = true, index = 2)
@@ -52,7 +52,7 @@ public abstract class LivingEntityMixin extends EntityMixin {
                     talent.damage(player, (LivingEntity) (Object) this, source, this.hy$healthAccessor, job.getLevel(), job.skills);
                 }
                 job.damageEvent(player, (LivingEntity) (Object) this, source, this.hy$healthAccessor, job.getLevel());
-                return this.hy$healthAccessor.get();
+                return (float) this.hy$healthAccessor.get();
             }
         } else {
             this.hy$isDefaultHurt = false;

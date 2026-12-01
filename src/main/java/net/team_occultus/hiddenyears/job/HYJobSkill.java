@@ -1,10 +1,10 @@
 package net.team_occultus.hiddenyears.job;
 
+import com.google.common.util.concurrent.AtomicDouble;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.team_occultus.hiddenyears.util.SetGetter;
 
 public abstract class HYJobSkill {
     public void useSkill(ServerPlayer player, int level) {
@@ -21,11 +21,11 @@ public abstract class HYJobSkill {
 
     }
 
-    public void hurt(ServerPlayer player, DamageSource source, SetGetter<Float> health, int level) {
+    public void hurt(ServerPlayer player, DamageSource source, AtomicDouble health, int level) {
 
     }
 
-    public void damage(ServerPlayer player, LivingEntity entity, DamageSource source, SetGetter<Float> health, int level) {
+    public void damage(ServerPlayer player, LivingEntity entity, DamageSource source, AtomicDouble health, int level) {
 
     }
 

@@ -3,7 +3,6 @@ package net.team_occultus.hiddenyears.network;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.team_occultus.hiddenyears.HiddenYears;
 import net.team_occultus.hiddenyears.network.packet.SkillUseC2SPayload;
 
 

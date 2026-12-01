@@ -1,5 +1,6 @@
 package net.team_occultus.hiddenyears.job.job.basic.pastor;
 
+import com.google.common.util.concurrent.AtomicDouble;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -9,7 +10,6 @@ import net.minecraft.world.phys.AABB;
 import net.team_occultus.hiddenyears.job.HYJobSkill;
 import net.team_occultus.hiddenyears.job.HYJobTalent;
 import net.team_occultus.hiddenyears.util.CoolingTimer;
-import net.team_occultus.hiddenyears.util.SetGetter;
 
 import java.util.List;
 
@@ -47,10 +47,6 @@ public class PastorSkill2 extends HYJobSkill {
             talent.timer.reset();
             this.use = false;
         }
-    }
-
-    @Override
-    public void damage(ServerPlayer player, LivingEntity livingEntity, DamageSource source, SetGetter<Float> health, int lv) {
     }
 
 

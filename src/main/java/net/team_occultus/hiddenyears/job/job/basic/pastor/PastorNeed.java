@@ -2,8 +2,8 @@ package net.team_occultus.hiddenyears.job.job.basic.pastor;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.team_occultus.hiddenyears.job.HYUpgradeNeed;
 import net.team_occultus.hiddenyears.attachment.JobAttachment;
+import net.team_occultus.hiddenyears.job.HYUpgradeNeed;
 import net.team_occultus.hiddenyears.registry.HYItems;
 
 public class PastorNeed implements HYUpgradeNeed {

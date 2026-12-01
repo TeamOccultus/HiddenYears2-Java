@@ -9,8 +9,8 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.team_occultus.hiddenyears.job.HYJobType;
 import net.team_occultus.hiddenyears.attachment.JobAttachment;
+import net.team_occultus.hiddenyears.job.HYJobType;
 
 public final class JobCommand {
     public static final SimpleCommandExceptionType ERROR_CANNOT_CHANGE_JOB = new SimpleCommandExceptionType(Component.translatable("message.hiddenyears.cannot_change_the_job"));

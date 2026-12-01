@@ -1,5 +1,6 @@
 package net.team_occultus.hiddenyears.job.job.basic.wizard;
 
+import com.google.common.util.concurrent.AtomicDouble;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -9,7 +10,6 @@ import net.minecraft.world.phys.AABB;
 import net.team_occultus.hiddenyears.job.HYJobSkill;
 import net.team_occultus.hiddenyears.mixin_use.HYLivingEntity;
 import net.team_occultus.hiddenyears.util.CoolingTimer;
-import net.team_occultus.hiddenyears.util.SetGetter;
 
 import java.util.List;
 
@@ -23,7 +23,7 @@ public class WizardSkill2 extends HYJobSkill {
     }
 
     @Override
-    public void damage(ServerPlayer player, LivingEntity livingEntity, DamageSource source, SetGetter<Float> health, int lv) {
+    public void damage(ServerPlayer player, LivingEntity livingEntity, DamageSource source, AtomicDouble health, int lv) {
         if (!this.timerUse.use() && source.is(DamageTypes.MAGIC)) {
             ServerLevel level = player.serverLevel();
             List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(player.position(), 8, 1, 8));

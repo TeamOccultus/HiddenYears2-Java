@@ -13,7 +13,6 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.team_occultus.hiddenyears.HiddenYears;
 import net.team_occultus.hiddenyears.item.*;
-import net.team_occultus.hiddenyears.item.ComplexPotionItem;
 
 import java.util.LinkedList;
 import java.util.List;

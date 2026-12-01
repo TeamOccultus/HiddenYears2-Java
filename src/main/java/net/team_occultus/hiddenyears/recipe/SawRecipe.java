@@ -16,7 +16,7 @@ import net.team_occultus.hiddenyears.util.recipe.AmountData;
 import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
 import org.jetbrains.annotations.NotNull;
 
-public record SawRecipe(Block block, ItemStack output, int min, int max) implements QuickRecipe {
+public record SawRecipe(Block block, ItemStack output, AmountData amount) implements QuickRecipe {
     @Override
     public @NotNull RecipeSerializer<?> getSerializer() {
         return SawRecipeSerializer.INSTANCE;
@@ -32,13 +32,12 @@ public record SawRecipe(Block block, ItemStack output, int min, int max) impleme
         public static final MapCodec<SawRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 BuiltInRegistries.BLOCK.byNameCodec().fieldOf("ingredient").forGetter(SawRecipe::block),
                 ItemStack.CODEC.fieldOf("output").forGetter(SawRecipe::output),
-                AmountData.CODEC.fieldOf("amount").forGetter(recipe -> new AmountData(recipe.min(), recipe.max()))
-        ).apply(instance, (block, output, amount) -> new SawRecipe(block, output, amount.mix(), amount.max())));
+                AmountData.CODEC.fieldOf("amount").forGetter(SawRecipe::amount)
+        ).apply(instance, SawRecipe::new));
         public static final StreamCodec<RegistryFriendlyByteBuf, SawRecipe> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.registry(Registries.BLOCK), SawRecipe::block,
                 ItemStack.OPTIONAL_STREAM_CODEC, SawRecipe::output,
-                ByteBufCodecs.INT, SawRecipe::min,
-                ByteBufCodecs.INT, SawRecipe::max,
+                AmountData.STREAM_CODEC, SawRecipe::amount,
                 SawRecipe::new);
 
         @Override

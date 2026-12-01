@@ -5,12 +5,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.team_occultus.hiddenyears.HiddenYears;
-import net.team_occultus.hiddenyears.recipe.ComplexPotionRecipe;
-import net.team_occultus.hiddenyears.recipe.CrowBarRecipe;
-import net.team_occultus.hiddenyears.recipe.CrusherRecipe;
-import net.team_occultus.hiddenyears.recipe.HammerRecipe;
-import net.team_occultus.hiddenyears.recipe.MagicSmithingTableRecipe;
-import net.team_occultus.hiddenyears.recipe.SawRecipe;
+import net.team_occultus.hiddenyears.recipe.*;
 
 public final class HYRecipeSerializers {
     public static final DeferredRegister<RecipeSerializer<?>> REGISTRY = DeferredRegister.create(Registries.RECIPE_SERIALIZER, HiddenYears.MOD_ID);

@@ -1,10 +1,10 @@
 package net.team_occultus.hiddenyears.job;
 
+import com.google.common.util.concurrent.AtomicDouble;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.team_occultus.hiddenyears.attachment.JobAttachment;
-import net.team_occultus.hiddenyears.util.SetGetter;
 
 /**
  * A player's job (type, level, skills, talent). Holds no reference to the player: every method that
@@ -31,12 +31,12 @@ public class HYJob {
         this(type, 0);
     }
 
-    public void hurtEvent(ServerPlayer player, DamageSource source, SetGetter<Float> health, int level) {
+    public void hurtEvent(ServerPlayer player, DamageSource source, AtomicDouble health, int level) {
         if (this.skills.length >= 1) this.skills[0].hurt(player, source, health, level);
         if (this.skills.length == 2) this.skills[1].hurt(player, source, health, level);
     }
 
-    public void damageEvent(ServerPlayer player, LivingEntity entity, DamageSource source, SetGetter<Float> health, int level) {
+    public void damageEvent(ServerPlayer player, LivingEntity entity, DamageSource source, AtomicDouble health, int level) {
         if (this.skills.length >= 1) this.skills[0].damage(player, entity, source, health, level);
         if (this.skills.length == 2) this.skills[1].damage(player, entity, source, health, level);
     }

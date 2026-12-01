@@ -8,8 +8,8 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.team_occultus.hiddenyears.job.HYJob;
 import net.team_occultus.hiddenyears.attachment.JobAttachment;
+import net.team_occultus.hiddenyears.job.HYJob;
 
 public final class JobLevelCommand {
     public static final SimpleCommandExceptionType ERROR_OVER_MAX_LEVEL = new SimpleCommandExceptionType(Component.translatable("message.hiddenyears.error_over_max_level"));

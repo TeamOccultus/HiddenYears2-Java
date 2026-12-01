@@ -7,8 +7,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.team_occultus.hiddenyears.job.HYJobType;
 import net.team_occultus.hiddenyears.attachment.JobAttachment;
+import net.team_occultus.hiddenyears.job.HYJobType;
 import org.jetbrains.annotations.NotNull;
 
 public class DecisionGemVItem extends Item {

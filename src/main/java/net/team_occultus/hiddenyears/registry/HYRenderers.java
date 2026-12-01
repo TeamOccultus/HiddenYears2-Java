@@ -5,8 +5,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.team_occultus.hiddenyears.entity.DayLightArrow;
-import net.team_occultus.hiddenyears.render.entity.KingRubyRender;
 import net.team_occultus.hiddenyears.entity.RubyGuardianRenderer;
+import net.team_occultus.hiddenyears.render.entity.KingRubyRender;
 
 @EventBusSubscriber(Dist.CLIENT)
 public final class HYRenderers {
