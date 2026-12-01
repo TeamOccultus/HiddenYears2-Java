@@ -2,6 +2,7 @@ package net.team_occultus.hiddenyears.registry;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -23,6 +24,6 @@ public final class HYCreativeModeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ITEMS = REGISTER.register(quick.getId("item"), () -> CreativeModeTab.builder()
             .title(Component.translatable(quick.getId("item")))
             .icon(HYItems.COAL_DUST::toStack)
-            .displayItems((parameters, output) -> HYItems.REGISTRY.getEntries().stream().map(Supplier::get).forEach(output::accept))
+            .displayItems((parameters, output) -> HYItems.REGISTRY.getEntries().stream().map(Supplier::get).filter(x -> !(x instanceof BlockItem)).forEach(output::accept))
             .build());
 }

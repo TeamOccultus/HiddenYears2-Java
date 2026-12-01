@@ -13,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.team_occultus.hiddenyears.registry.HYRecipeTypes;
-import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;

@@ -143,7 +143,7 @@ Java 侧无 `data/hiddenyears/worldgen`、无结构文件 → 矿石不生成、
 | 村民交易 | `trading/economy_trades/` 18 个（4 个自定义商人 + 原版村民经济表） | 无 |
 | NPC 对话 | `dialogue/lunamutatio_suffering.json`、`test.json` | 无（`lunamutatio_*` 实体也未移植） |
 | 脚本 | `scripts/main.js` 555 KB / 18,391 行，13 个 `blockComponentRegistry` + 42 个 `itemComponentRegistry` 自定义组件 | `job_system/`（职业/天赋/技能 4 职业）+ `CoinItem` 货币，约为脚本的一小部分 |
-| UI | `ui/` 8 个定义（`boss.json`、`hud_screen.json`、`article.json`、`toast.json`、`server_form.json`、`article_collection.json`、`ui_common.json`、`_ui_defs.json`） | `HYMainHubScreen` 等 5 个类，且当前实现会 NPE（tabs 未填充） |
+| UI | `ui/` 8 个定义（`boss.json`、`hud_screen.json`、`article.json`、`toast.json`、`server_form.json`、`article_collection.json`、`ui_common.json`、`_ui_defs.json`） | 无。原 `main/` 包 5 个 GUI 类（`HYMainHubScreen`/`HYMainHubTab`/`HYTabButton`/`HYTabManager`/`HYMainPage`）从未能运行（`tabs` 未填充 → 按 Backspace 打开即 NPE），连同 `MAIN_MENU_KEY`、`textures/screen/` 5 张无引用贴图已一并删除 |
 
 ### 2.8 表现层与本地化
 

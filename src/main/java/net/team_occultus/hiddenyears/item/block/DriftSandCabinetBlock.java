@@ -52,6 +52,7 @@ public class DriftSandCabinetBlock extends Block {
         return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
     }
 
+    @Deprecated
     @Override
     protected @NotNull BlockState mirror(BlockState state, Mirror mirror) {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));

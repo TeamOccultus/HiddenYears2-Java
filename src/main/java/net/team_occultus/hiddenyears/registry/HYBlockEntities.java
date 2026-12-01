@@ -19,6 +19,7 @@ public final class HYBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrusherBlockEntity>> CRUSHER = register("crusher", CrusherBlockEntity::new, HYBlocks.CRUSHER);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MagicBrewingStandBlockEntity>> MAGIC_BREWING_STAND = register("magic_brewing_stand", MagicBrewingStandBlockEntity::new, HYBlocks.MAGIC_BREWING_STAND);
 
+    @SuppressWarnings("DataFlowIssue")
     @SafeVarargs
     private static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> register(String id, BlockEntityType.BlockEntitySupplier<T> factory, Supplier<Block>... validBlocks) {
         return REGISTRY.register(id, () -> BlockEntityType.Builder.of(factory, Arrays.stream(validBlocks).map(Supplier::get).toArray(Block[]::new)).build(null));

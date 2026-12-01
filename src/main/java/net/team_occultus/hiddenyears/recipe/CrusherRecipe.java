@@ -12,7 +12,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.team_occultus.hiddenyears.registry.HYRecipeTypes;
-import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
 import org.jetbrains.annotations.NotNull;
 
 public record CrusherRecipe(Item ingredient, Item output, int amount) implements QuickRecipe {

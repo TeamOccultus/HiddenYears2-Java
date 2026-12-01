@@ -1,3 +1,6 @@
 {
-  "parent": "hiddenyears:block/darkish_red_flower"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hiddenyears:item/darkish_red_flower"
+  }
 }

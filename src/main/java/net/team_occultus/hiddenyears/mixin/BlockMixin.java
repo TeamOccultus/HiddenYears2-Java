@@ -36,8 +36,7 @@ public abstract class BlockMixin {
             for (RecipeHolder<CrowBarRecipe> recipe1 : level.getRecipeManager().getAllRecipesFor(HYRecipeTypes.CROWBAR.get())) {
                 CrowBarRecipe recipe = recipe1.value();
                 if (state.is(recipe.block())) {
-                    level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ()
-                            , new ItemStack(recipe.output().getItem(), randomCrowBar.nextInt(recipe.min(), recipe.max()))));
+                    level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(recipe.output().getItem(), recipe.amount().nextInt(randomCrowBar))));
                     break;
                 }
             }
@@ -45,8 +44,7 @@ public abstract class BlockMixin {
             for (RecipeHolder<SawRecipe> recipe1 : level.getRecipeManager().getAllRecipesFor(HYRecipeTypes.SAW.get())) {
                 SawRecipe recipe = recipe1.value();
                 if (state.is(recipe.block())) {
-                    level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ()
-                            , new ItemStack(recipe.output().getItem(), randomSaw.nextInt(recipe.min(), recipe.max()))));
+                    level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(recipe.output().getItem(), recipe.amount().nextInt(randomSaw))));
                     break;
                 }
             }

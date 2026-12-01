@@ -14,8 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(WitherBoss.class)
 public abstract class WitherBossMixin {
-
-
     @Mutable
     @Shadow
     @Final

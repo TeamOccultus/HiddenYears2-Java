@@ -8,15 +8,20 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.team_occultus.hiddenyears.registry.HYRecipeTypes;
-import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
 import org.jetbrains.annotations.NotNull;
 
-public record ComplexPotionRecipe(Item ingredient, String effect, int duration, int amplifier,
+public record ComplexPotionRecipe(Item ingredient, MobEffectInstance effect,
                                   boolean canAlwaysUse) implements QuickRecipe {
+    @Override
+    public MobEffectInstance effect() {
+        return new MobEffectInstance(this.effect);
+    }
+
     @Override
     public @NotNull RecipeSerializer<?> getSerializer() {
         return ComplexPotionRecipeSerializer.INSTANCE;
@@ -31,17 +36,13 @@ public record ComplexPotionRecipe(Item ingredient, String effect, int duration, 
         INSTANCE;
         public static final MapCodec<ComplexPotionRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 BuiltInRegistries.ITEM.byNameCodec().fieldOf("ingredient").forGetter(ComplexPotionRecipe::ingredient),
-                Codec.STRING.fieldOf("effect").forGetter(ComplexPotionRecipe::effect),
-                Codec.INT.fieldOf("duration").forGetter(ComplexPotionRecipe::duration),
-                Codec.INT.fieldOf("amplifier").forGetter(ComplexPotionRecipe::amplifier),
+                MobEffectInstance.CODEC.fieldOf("effect").forGetter(ComplexPotionRecipe::effect),
                 Codec.BOOL.optionalFieldOf("can_always_use", false).forGetter(ComplexPotionRecipe::canAlwaysUse)
         ).apply(instance, ComplexPotionRecipe::new));
         public static final Codec<ComplexPotionRecipe> CODEC = MAP_CODEC.codec();
         public static final StreamCodec<RegistryFriendlyByteBuf, ComplexPotionRecipe> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.registry(Registries.ITEM), ComplexPotionRecipe::ingredient,
-                ByteBufCodecs.STRING_UTF8, ComplexPotionRecipe::effect,
-                ByteBufCodecs.INT, ComplexPotionRecipe::duration,
-                ByteBufCodecs.INT, ComplexPotionRecipe::amplifier,
+                MobEffectInstance.STREAM_CODEC, ComplexPotionRecipe::effect,
                 ByteBufCodecs.BOOL, ComplexPotionRecipe::canAlwaysUse,
                 ComplexPotionRecipe::new);
 

@@ -1,14 +1,9 @@
 package net.team_occultus.hiddenyears.item.block.entity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,8 +15,8 @@ import net.team_occultus.hiddenyears.registry.HYDataComponents;
 import org.jetbrains.annotations.NotNull;
 
 public class MagicBrewingStandBlockEntity extends BlockEntity {
-    public MagicBrewingStandBlockEntity(BlockPos pos, BlockState blockState) {
-        super(HYBlockEntities.MAGIC_BREWING_STAND.get(), pos, blockState);
+    public MagicBrewingStandBlockEntity(BlockPos pos, BlockState state) {
+        super(HYBlockEntities.MAGIC_BREWING_STAND.get(), pos, state);
         this.item = new ItemStackHandler(1);
         this.item.setStackInSlot(0, ItemStack.EMPTY);
     }
@@ -59,34 +54,29 @@ public class MagicBrewingStandBlockEntity extends BlockEntity {
     public void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider provider) {
         super.loadAdditional(tag, provider);
         this.item.deserializeNBT(provider, tag.getCompound("item"));
-        if (tag.contains("recipe")) {
+        if (tag.contains("recipe"))
             this.recipe = ComplexPotionRecipe.ComplexPotionRecipeSerializer.CODEC.decode(NbtOps.INSTANCE, tag.get("recipe")).getOrThrow().getFirst();
-        }
     }
 
     public ItemStack getResult(ComplexPotionRecipe recipe, ItemStack potion) {
-        ItemStack result = potion;
-        ComplexPotionData data = result.get(HYDataComponents.COMPLEX_POTION_DATA.get());
+        ComplexPotionData data = potion.get(HYDataComponents.COMPLEX_POTION_DATA.get());
         if (data == null) {
             data = new ComplexPotionData();
-            result.set(HYDataComponents.COMPLEX_POTION_DATA.get(), data);
+            potion.set(HYDataComponents.COMPLEX_POTION_DATA.get(), data);
         }
-        MobEffect effect = BuiltInRegistries.MOB_EFFECT.get(ResourceLocation.parse(recipe.effect()));
-        MobEffectInstance instance = new MobEffectInstance(Holder.direct(effect), recipe.duration(), recipe.amplifier());
-        data.effects().add(instance);
-        result.set(HYDataComponents.COMPLEX_POTION_DATA.get(), data);
-        return result;
+        data.effects().add(recipe.effect());
+        potion.set(HYDataComponents.COMPLEX_POTION_DATA.get(), data);
+        return potion;
 
     }
 
     @Override
     public void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider provider) {
         super.saveAdditional(tag, provider);
-        if (this.recipe != null) {
+        if (this.recipe != null)
             tag.put("recipe", ComplexPotionRecipe.ComplexPotionRecipeSerializer.CODEC.encodeStart(NbtOps.INSTANCE, this.recipe).getOrThrow());
-        } else {
+        else
             tag.remove("recipe");
-        }
         tag.put("item", this.item.serializeNBT(provider));
     }
 

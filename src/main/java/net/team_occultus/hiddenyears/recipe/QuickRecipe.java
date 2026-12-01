@@ -1,4 +1,4 @@
-package net.team_occultus.hiddenyears.util.recipe;
+package net.team_occultus.hiddenyears.recipe;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;

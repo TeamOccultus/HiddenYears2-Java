@@ -1,4 +1,4 @@
-package net.team_occultus.hiddenyears.util.recipe;
+package net.team_occultus.hiddenyears.recipe;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -6,6 +6,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+
+import java.util.Random;
 
 public record AmountData(int min, int max) {
     public static final Codec<AmountData> CODEC = RecordCodecBuilder.<AmountData>create(i -> i.group(
@@ -17,4 +19,8 @@ public record AmountData(int min, int max) {
             ByteBufCodecs.INT, AmountData::max,
             AmountData::new
     );
+
+    public int nextInt(Random random) {
+        return random.nextInt(this.min, this.max);
+    }
 }

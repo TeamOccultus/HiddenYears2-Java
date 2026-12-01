@@ -22,7 +22,7 @@ public final class JobAttachment {
     private HYJob job;
     private int coin;
 
-    public JobAttachment(){
+    public JobAttachment() {
         this(HYJobType.EMPTY_JOB, 0, 0);
     }
 

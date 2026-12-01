@@ -13,8 +13,8 @@ import net.team_occultus.hiddenyears.registry.HYBlockEntities;
 import org.jetbrains.annotations.NotNull;
 
 public class CrusherBlockEntity extends BlockEntity {
-    public CrusherBlockEntity(BlockPos p_155229_, BlockState p_155230_) {
-        super(HYBlockEntities.CRUSHER.get(), p_155229_, p_155230_);
+    public CrusherBlockEntity(BlockPos pos, BlockState state) {
+        super(HYBlockEntities.CRUSHER.get(), pos, state);
         this.item = new ItemStackHandler(1);
     }
 

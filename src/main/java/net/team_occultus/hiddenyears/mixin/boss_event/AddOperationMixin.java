@@ -20,8 +20,6 @@ import java.util.UUID;
 
 @Mixin(targets = "net.minecraft.network.protocol.game.ClientboundBossEventPacket$AddOperation")
 public abstract class AddOperationMixin {
-
-
     @Unique
     private BossEventCustomRenderer hy$renderer;
 

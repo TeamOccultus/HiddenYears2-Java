@@ -9,8 +9,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.team_occultus.hiddenyears.registry.HYRecipeTypes;
-import net.team_occultus.hiddenyears.util.recipe.AmountData;
-import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
 import org.jetbrains.annotations.NotNull;
 
 public record HammerRecipe(Ingredient ingredient, ItemStack output, AmountData amount) implements QuickRecipe {

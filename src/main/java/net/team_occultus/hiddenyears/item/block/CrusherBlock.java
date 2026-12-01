@@ -46,8 +46,8 @@ public class CrusherBlock extends BaseEntityBlock {
     @Override
     public @NotNull BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
         super.playerWillDestroy(level, pos, state, player);
-        CrusherBlockEntity entity = (CrusherBlockEntity) level.getBlockEntity(pos);
-        level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), entity.getItem()));
+        if (!(level.getBlockEntity(pos) instanceof CrusherBlockEntity blockEntity)) return state;
+        level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), blockEntity.getItem()));
         if (!player.isCreative()) {
             level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(state.getBlock().asItem())));
         }
@@ -65,27 +65,27 @@ public class CrusherBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack handItem, @NotNull BlockState p_316362_, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult p_316140_) {
-        boolean isServer = !level.isClientSide;
-        CrusherBlockEntity entity = (CrusherBlockEntity) level.getBlockEntity(pos);
-        if (entity.isEmpty()) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack handItem, @NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
+        if (!(level.getBlockEntity(pos) instanceof CrusherBlockEntity blockEntity))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (blockEntity.isEmpty()) {
             List<RecipeHolder<CrusherRecipe>> recipes = level.getRecipeManager().getAllRecipesFor(HYRecipeTypes.CRUSHER.get());
             Optional<CrusherRecipe> recipe = getRecipeIngredient(recipes, handItem);
             if (recipe.isPresent()) {
-                entity.setRecipe(recipe.get(), true);
+                blockEntity.setRecipe(recipe.get(), true);
                 handItem.shrink(1);
-                entity.setItem(new ItemStack(handItem.getItem()), true);
+                blockEntity.setItem(new ItemStack(handItem.getItem()), true);
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             } else {
                 player.sendSystemMessage(Component.translatable("message.hiddenyears.cant_be_crushed"));
                 return ItemInteractionResult.CONSUME;
             }
         } else if (handItem.getItem() instanceof PickaxeItem) {
-            if (isServer) {
+            if (!level.isClientSide()) {
                 handItem.setDamageValue(handItem.getDamageValue() - 1);
-                CrusherRecipe recipe = entity.getRecipe();
+                CrusherRecipe recipe = blockEntity.getRecipe();
                 createItemResult(level, new ItemStack(recipe.output(), recipe.amount()), pos);
-                entity.clean();
+                blockEntity.clean();
             }
             player.playSound(SoundEvents.ANVIL_USE, 1f, 1f);
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
