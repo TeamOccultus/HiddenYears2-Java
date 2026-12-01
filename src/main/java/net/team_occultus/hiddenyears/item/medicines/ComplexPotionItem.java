@@ -20,7 +20,7 @@ public class ComplexPotionItem extends Item {
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack p_41452_) {
+    public @NotNull UseAnim getUseAnimation(@NotNull ItemStack p_41452_) {
         return UseAnim.DRINK;
     }
 

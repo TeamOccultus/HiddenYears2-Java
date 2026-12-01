@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.team_occultus.hiddenyears.item.block.entity.MagicBrewingStandBlockEntity;
-import net.team_occultus.hiddenyears.recipe.complexPotion.ComplexPotionRecipe;
+import net.team_occultus.hiddenyears.recipe.ComplexPotionRecipe;
 import net.team_occultus.hiddenyears.registry.HYItems;
 import net.team_occultus.hiddenyears.registry.HYRecipeTypes;
 import org.jetbrains.annotations.NotNull;
@@ -33,17 +33,17 @@ public class MagicBrewingStandBlock extends BaseEntityBlock {
     }
 
     @Override
-    public RenderShape getRenderShape(BlockState state) {
+    public @NotNull RenderShape getRenderShape(@NotNull BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
+    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
         return simpleCodec(MagicBrewingStandBlock::new);
     }
 
     @Override
-    public @NotNull BlockState playerWillDestroy(@NotNull Level level, BlockPos pos, BlockState state, Player player) {
+    public @NotNull BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
         super.playerWillDestroy(level, pos, state, player);
         MagicBrewingStandBlockEntity entity = (MagicBrewingStandBlockEntity) level.getBlockEntity(pos);
         level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), entity.getItem()));
@@ -65,7 +65,7 @@ public class MagicBrewingStandBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack item, BlockState p_316362_, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult p_316140_) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack item, @NotNull BlockState p_316362_, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult p_316140_) {
         boolean isClientSide = level.isClientSide;
         MagicBrewingStandBlockEntity entity = (MagicBrewingStandBlockEntity) level.getBlockEntity(pos);
         if (!entity.hasItem()) {
@@ -97,7 +97,7 @@ public class MagicBrewingStandBlock extends BaseEntityBlock {
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
+    public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos blockPos, @NotNull BlockState blockState) {
         return new MagicBrewingStandBlockEntity(blockPos, blockState);
     }
 }

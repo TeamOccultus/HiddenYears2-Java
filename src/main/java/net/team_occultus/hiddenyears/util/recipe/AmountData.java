@@ -1,6 +1,5 @@
 package net.team_occultus.hiddenyears.util.recipe;
 
-
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -9,7 +8,7 @@ import com.mojang.serialization.MapLike;
 
 import java.util.Map;
 
-
+//FIXME::
 public record AmountData(int mix, int max) {
     public static final Codec<AmountData> CODEC = new Codec<>() {
 

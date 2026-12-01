@@ -3,6 +3,7 @@ package net.team_occultus.hiddenyears;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
@@ -26,11 +27,11 @@ public class HiddenYears {
         HYRecipeSerializers.REGISTRY.register(bus);
         HYRecipeTypes.REGISTRY.register(bus);
         HYSoundEvents.REGISTRY.register(bus);
-        NeoForge.EVENT_BUS.addListener(HiddenYears::playerLoadEvent);
 
         container.registerConfig(ModConfig.Type.CLIENT, HYConfig.SPEC);
     }
 
+    @SubscribeEvent
     public static void playerLoadEvent(PlayerEvent.PlayerLoggedInEvent event) {
         Player player = event.getEntity();
         CompoundTag tag = player.getPersistentData();
@@ -38,6 +39,5 @@ public class HiddenYears {
             tag.putBoolean("not_first_login", true);
             player.addItem(HYItems.TRAVEL_GEM_ITEM.toStack());
         }
-
     }
 }

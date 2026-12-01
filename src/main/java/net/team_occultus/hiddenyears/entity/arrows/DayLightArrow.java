@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.team_occultus.hiddenyears.mixin_use.HYArrowControl;
 import net.team_occultus.hiddenyears.registry.HYItems;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Random;
 
@@ -32,7 +33,7 @@ public class DayLightArrow extends AbstractArrow {
     }
 
     @Override
-    protected void doPostHurtEffects(LivingEntity entity) {
+    protected void doPostHurtEffects(@NotNull LivingEntity entity) {
         super.doPostHurtEffects(entity);
         if (!entity.fireImmune()) {
             entity.igniteForSeconds(5f);
@@ -40,7 +41,7 @@ public class DayLightArrow extends AbstractArrow {
     }
 
     @Override
-    protected ItemStack getDefaultPickupItem() {
+    protected @NotNull ItemStack getDefaultPickupItem() {
         return HYItems.DAY_LIGHT_ARROW.get().getDefaultInstance();
     }
 
@@ -53,7 +54,7 @@ public class DayLightArrow extends AbstractArrow {
         private static final ResourceLocation TEXTURE_LOCATION = ResourceLocation.parse("hiddenyears:textures/entity/daylight_arrow.png");
 
         @Override
-        public ResourceLocation getTextureLocation(DayLightArrow dayLightArrow) {
+        public @NotNull ResourceLocation getTextureLocation(@NotNull DayLightArrow dayLightArrow) {
             return TEXTURE_LOCATION;
         }
     }

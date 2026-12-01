@@ -8,8 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
-import net.team_occultus.hiddenyears.recipe.crusher.CrusherRecipe;
-import net.team_occultus.hiddenyears.recipe.crusher.CrusherRecipeSerializer;
+import net.team_occultus.hiddenyears.recipe.CrusherRecipe;
 import net.team_occultus.hiddenyears.registry.HYBlockEntities;
 import org.jetbrains.annotations.NotNull;
 
@@ -59,7 +58,7 @@ public class CrusherBlockEntity extends BlockEntity {
         super.loadAdditional(tag, provider);
         this.item.deserializeNBT(provider, tag.getCompound("item"));
         if (tag.contains("recipe")) {
-            this.nowRecipe = CrusherRecipeSerializer.CODEC.decode(NbtOps.INSTANCE, tag.get("recipe")).getOrThrow().getFirst();
+            this.nowRecipe = CrusherRecipe.CrusherRecipeSerializer.CODEC.decode(NbtOps.INSTANCE, tag.get("recipe")).getOrThrow().getFirst();
         }
     }
 
@@ -68,7 +67,7 @@ public class CrusherBlockEntity extends BlockEntity {
         super.saveAdditional(tag, provider);
         tag.put("item", this.item.serializeNBT(provider));
         if (this.nowRecipe != null) {
-            tag.put("recipe", CrusherRecipeSerializer.CODEC.encodeStart(NbtOps.INSTANCE, this.nowRecipe).getOrThrow());
+            tag.put("recipe", CrusherRecipe.CrusherRecipeSerializer.CODEC.encodeStart(NbtOps.INSTANCE, this.nowRecipe).getOrThrow());
         } else {
             tag.remove("recipe");
         }

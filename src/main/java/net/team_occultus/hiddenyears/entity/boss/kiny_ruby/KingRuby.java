@@ -25,6 +25,7 @@ import net.team_occultus.hiddenyears.entity.boss.kiny_ruby.goal.KingRubyStealExp
 import net.team_occultus.hiddenyears.mixin_use.boss_event.ServerBEBuilder;
 import net.team_occultus.hiddenyears.registry.HYEntities;
 import net.team_occultus.hiddenyears.util.CoolingTimer;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -87,7 +88,7 @@ public class KingRuby extends PathfinderMob implements GeoEntity {
     private boolean isAttack = false;
 
     @Override
-    public boolean doHurtTarget(Entity entity) {
+    public boolean doHurtTarget(@NotNull Entity entity) {
         boolean isHurt = super.doHurtTarget(entity);
         if (isHurt) {
             this.isAttack = true;
@@ -96,13 +97,13 @@ public class KingRuby extends PathfinderMob implements GeoEntity {
     }
 
     @Override
-    public void startSeenByPlayer(ServerPlayer player) {
+    public void startSeenByPlayer(@NotNull ServerPlayer player) {
         super.startSeenByPlayer(player);
         this.bossEvent.addPlayer(player);
     }
 
     @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
+    public void stopSeenByPlayer(@NotNull ServerPlayer player) {
         super.stopSeenByPlayer(player);
         this.bossEvent.removePlayer(player);
     }

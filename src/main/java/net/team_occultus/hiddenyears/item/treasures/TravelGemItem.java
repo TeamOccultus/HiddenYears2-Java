@@ -8,6 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.team_occultus.hiddenyears.job_system.HYJobType;
 import net.team_occultus.hiddenyears.mixin_use.job.HYJobOcc;
+import org.jetbrains.annotations.NotNull;
 
 public class TravelGemItem extends Item {
     public TravelGemItem(Properties properties) {
@@ -15,7 +16,7 @@ public class TravelGemItem extends Item {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player1, InteractionHand hand) {
+    public @NotNull InteractionResultHolder<ItemStack> use(Level level, @NotNull Player player1, @NotNull InteractionHand hand) {
         if (!level.isClientSide) {
 
             HYJobOcc player = (HYJobOcc) player1;

@@ -10,6 +10,7 @@ import net.minecraft.world.level.Level;
 import net.team_occultus.hiddenyears.job_system.HYJobType;
 import net.team_occultus.hiddenyears.mixin_use.HYServerPlayer;
 import net.team_occultus.hiddenyears.registry.HYItems;
+import org.jetbrains.annotations.NotNull;
 
 public class OblivionGemItem extends Item {
     public OblivionGemItem(Item.Properties properties) {
@@ -17,7 +18,7 @@ public class OblivionGemItem extends Item {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand result) {
+    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand result) {
         if (player instanceof ServerPlayer serverPlayer) {
             HYServerPlayer hyPlayer = (HYServerPlayer) serverPlayer;
             hyPlayer.setJobType(HYJobType.EMPTY_JOB, false);

@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.team_occultus.hiddenyears.job_system.HYJobType;
 import net.team_occultus.hiddenyears.mixin_use.HYServerPlayer;
+import org.jetbrains.annotations.NotNull;
 
 public class DecisionGemVItem extends Item {
     private final HYJobType jobType;
@@ -19,7 +20,7 @@ public class DecisionGemVItem extends Item {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand result) {
+    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand result) {
         if (player instanceof ServerPlayer serverPlayer) {
             HYServerPlayer hyPlayer = (HYServerPlayer) serverPlayer;
             hyPlayer.setJobType(this.jobType, true);

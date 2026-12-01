@@ -16,6 +16,7 @@ import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.team_occultus.hiddenyears.registry.HYEntities;
+import org.jetbrains.annotations.NotNull;
 
 public class RubyGuardian extends AbstractIllager {
 
@@ -43,13 +44,13 @@ public class RubyGuardian extends AbstractIllager {
     }
 
     @Override
-    public void applyRaidBuffs(ServerLevel serverLevel, int i, boolean b) {
+    public void applyRaidBuffs(@NotNull ServerLevel serverLevel, int i, boolean b) {
 
     }
 
 
     @Override
-    public SoundEvent getCelebrateSound() {
+    public @NotNull SoundEvent getCelebrateSound() {
         return SoundEvents.EMPTY;
     }
 

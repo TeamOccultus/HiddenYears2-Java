@@ -25,6 +25,7 @@ import net.team_occultus.hiddenyears.job_system.job.basic.wizard.WizardSkill1;
 import net.team_occultus.hiddenyears.job_system.job.basic.wizard.WizardSkill2;
 import net.team_occultus.hiddenyears.job_system.job.basic.wizard.WizardTalent;
 import net.team_occultus.hiddenyears.job_system.job.travller.HYTravelerUpgradeNeed;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -176,12 +177,12 @@ public class HYJobType {
         TYPES = new HashMap<>(5);
         STREAM_CODEC = new StreamCodec<>() {
             @Override
-            public HYJobType decode(FriendlyByteBuf buf) {
+            public @NotNull HYJobType decode(@NotNull FriendlyByteBuf buf) {
                 return TYPES.get(buf.readResourceLocation());
             }
 
             @Override
-            public void encode(FriendlyByteBuf buf, HYJobType hyJobType) {
+            public void encode(@NotNull FriendlyByteBuf buf, @NotNull HYJobType hyJobType) {
                 buf.writeResourceLocation(hyJobType.id);
             }
         };

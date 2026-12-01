@@ -5,21 +5,22 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 
 public interface QuickRecipe extends Recipe<RecipeInput> {
 
     @Override
-    default boolean matches(RecipeInput recipeInput, Level level) {
+    default boolean matches(@NotNull RecipeInput recipeInput, @NotNull Level level) {
         return false;
     }
 
     @Override
-    default ItemStack assemble(RecipeInput recipeInput, HolderLookup.Provider provider) {
+    default @NotNull ItemStack assemble(@NotNull RecipeInput recipeInput, HolderLookup.@NotNull Provider provider) {
         return null;
     }
 
     @Override
-    default ItemStack getResultItem(HolderLookup.Provider provider) {
+    default @NotNull ItemStack getResultItem(HolderLookup.@NotNull Provider provider) {
         return null;
     }
 

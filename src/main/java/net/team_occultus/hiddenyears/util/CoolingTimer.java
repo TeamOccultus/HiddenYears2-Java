@@ -18,11 +18,8 @@ public class CoolingTimer {
     }
 
     public CoolingTimer(long time, Type type, long initTime) {
-        switch (type) {
-            case NANA -> this.time = time;
-            case TICK -> this.time = time * 50000000L;
-            default -> this.time = time;
-        }
+        if (type == Type.TICK) this.time = time * 50000000L;
+        else this.time = time;
         this.startTime = System.nanoTime() - time + initTime;
     }
 

@@ -14,10 +14,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.team_occultus.hiddenyears.data.ComplexPotionData;
-import net.team_occultus.hiddenyears.recipe.complexPotion.ComplexPotionRecipe;
-import net.team_occultus.hiddenyears.recipe.complexPotion.ComplexPotionRecipeSerializer;
+import net.team_occultus.hiddenyears.recipe.ComplexPotionRecipe;
 import net.team_occultus.hiddenyears.registry.HYBlockEntities;
 import net.team_occultus.hiddenyears.registry.HYDataComponents;
+import org.jetbrains.annotations.NotNull;
 
 public class MagicBrewingStandBlockEntity extends BlockEntity {
     public MagicBrewingStandBlockEntity(BlockPos pos, BlockState blockState) {
@@ -56,11 +56,11 @@ public class MagicBrewingStandBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+    public void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider provider) {
         super.loadAdditional(tag, provider);
         this.item.deserializeNBT(provider, tag.getCompound("item"));
         if (tag.contains("recipe")) {
-            this.recipe = ComplexPotionRecipeSerializer.CODEC.decode(NbtOps.INSTANCE, tag.get("recipe")).getOrThrow().getFirst();
+            this.recipe = ComplexPotionRecipe.ComplexPotionRecipeSerializer.CODEC.decode(NbtOps.INSTANCE, tag.get("recipe")).getOrThrow().getFirst();
         }
     }
 
@@ -80,10 +80,10 @@ public class MagicBrewingStandBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider provider) {
+    public void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider provider) {
         super.saveAdditional(tag, provider);
         if (this.recipe != null) {
-            tag.put("recipe", ComplexPotionRecipeSerializer.CODEC.encodeStart(NbtOps.INSTANCE, this.recipe).getOrThrow());
+            tag.put("recipe", ComplexPotionRecipe.ComplexPotionRecipeSerializer.CODEC.encodeStart(NbtOps.INSTANCE, this.recipe).getOrThrow());
         } else {
             tag.remove("recipe");
         }

@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.team_occultus.hiddenyears.item.block.entity.CrusherBlockEntity;
-import net.team_occultus.hiddenyears.recipe.crusher.CrusherRecipe;
+import net.team_occultus.hiddenyears.recipe.CrusherRecipe;
 import net.team_occultus.hiddenyears.registry.HYRecipeTypes;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -29,7 +29,7 @@ import java.util.Optional;
 
 public class CrusherBlock extends BaseEntityBlock {
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
+    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
         return simpleCodec(CrusherBlock::new);
     }
 
@@ -39,12 +39,12 @@ public class CrusherBlock extends BaseEntityBlock {
 
 
     @Override
-    public @NotNull RenderShape getRenderShape(BlockState p_49232_) {
+    public @NotNull RenderShape getRenderShape(@NotNull BlockState p_49232_) {
         return RenderShape.MODEL;
     }
 
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    public @NotNull BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
         super.playerWillDestroy(level, pos, state, player);
         CrusherBlockEntity entity = (CrusherBlockEntity) level.getBlockEntity(pos);
         level.addFreshEntity(new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), entity.getItem()));
@@ -65,7 +65,7 @@ public class CrusherBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack handItem, @NotNull BlockState p_316362_, Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand hand, BlockHitResult p_316140_) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack handItem, @NotNull BlockState p_316362_, Level level, @NotNull BlockPos pos, @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult p_316140_) {
         boolean isServer = !level.isClientSide;
         CrusherBlockEntity entity = (CrusherBlockEntity) level.getBlockEntity(pos);
         if (entity.isEmpty()) {
@@ -98,7 +98,7 @@ public class CrusherBlock extends BaseEntityBlock {
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(BlockPos p_153215_, BlockState p_153216_) {
+    public @Nullable BlockEntity newBlockEntity(@NotNull BlockPos p_153215_, @NotNull BlockState p_153216_) {
         return new CrusherBlockEntity(p_153215_, p_153216_);
     }
 }

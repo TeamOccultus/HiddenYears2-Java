@@ -7,6 +7,7 @@ import com.mojang.serialization.DynamicOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.effect.MobEffectInstance;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,7 +51,7 @@ public record ComplexPotionData(List<MobEffectInstance> effects) {
     };
     public static final StreamCodec<RegistryFriendlyByteBuf, ComplexPotionData> STREAM_CODEC = new StreamCodec<>() {
         @Override
-        public ComplexPotionData decode(RegistryFriendlyByteBuf buf) {
+        public @NotNull ComplexPotionData decode(RegistryFriendlyByteBuf buf) {
             List<MobEffectInstance> instances = new ArrayList<>();
             int size = buf.readInt();
             for (int i = 0; i < size; ++i) {

@@ -8,6 +8,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
 import net.team_occultus.hiddenyears.mixin_use.job.HYJobOcc;
 import net.team_occultus.hiddenyears.network.HYPacketTypes;
+import org.jetbrains.annotations.NotNull;
 
 public record SkillUseClientboundPacket(int index) implements CustomPacketPayload {
 
@@ -17,18 +18,16 @@ public record SkillUseClientboundPacket(int index) implements CustomPacketPayloa
     static {
         STREAM_CODEC = new StreamCodec<>() {
             @Override
-            public SkillUseClientboundPacket decode(FriendlyByteBuf byteBuf) {
+            public @NotNull SkillUseClientboundPacket decode(@NotNull FriendlyByteBuf byteBuf) {
                 return new SkillUseClientboundPacket(byteBuf.readInt());
             }
 
             @Override
-            public void encode(FriendlyByteBuf buf, SkillUseClientboundPacket packet) {
+            public void encode(@NotNull FriendlyByteBuf buf, @NotNull SkillUseClientboundPacket packet) {
                 buf.writeInt(packet.index);
             }
         };
-        HANDLER = (packet, iPayloadContext) -> {
-            handle(iPayloadContext, packet);
-        };
+        HANDLER = (packet, iPayloadContext) -> handle(iPayloadContext, packet);
     }
 
     public static void handle(IPayloadContext context, SkillUseClientboundPacket packet) {
@@ -40,7 +39,7 @@ public record SkillUseClientboundPacket(int index) implements CustomPacketPayloa
     }
 
     @Override
-    public Type<? extends CustomPacketPayload> type() {
+    public @NotNull Type<? extends CustomPacketPayload> type() {
         return HYPacketTypes.SKILL_USE_CLIENTBOUND_PACKET_PACKET_TYPE;
     }
 }
