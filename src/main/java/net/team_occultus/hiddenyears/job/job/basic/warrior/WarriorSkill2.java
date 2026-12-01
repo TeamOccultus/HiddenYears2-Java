@@ -30,7 +30,7 @@ public class WarriorSkill2 extends HYJobSkill {
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(player.position(), 5, 1, 5));
         entities.remove(player);
         for (LivingEntity entity : entities) {
-            ((HYLivingEntity) entity).defaultHurt(player.damageSources().playerAttack(player), 6f);
+            ((HYLivingEntity) entity).hy$defaultHurt(player.damageSources().playerAttack(player), 6f);
         }
     }
 
@@ -46,7 +46,7 @@ public class WarriorSkill2 extends HYJobSkill {
             List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(player.position(), 8, 1, 8));
             entities.remove(player);
             for (LivingEntity entity : entities) {
-                ((HYLivingEntity) entity).defaultHurt(player.damageSources().playerAttack(player), lv * 0.8f);
+                ((HYLivingEntity) entity).hy$defaultHurt(player.damageSources().playerAttack(player), lv * 0.8f);
             }
         }
     }

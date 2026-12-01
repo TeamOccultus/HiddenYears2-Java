@@ -36,9 +36,12 @@ public record ComplexPotionRecipe(Item ingredient, MobEffectInstance effect,
         INSTANCE;
         public static final MapCodec<ComplexPotionRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 BuiltInRegistries.ITEM.byNameCodec().fieldOf("ingredient").forGetter(ComplexPotionRecipe::ingredient),
-                MobEffectInstance.CODEC.fieldOf("effect").forGetter(ComplexPotionRecipe::effect),
+                BuiltInRegistries.MOB_EFFECT.holderByNameCodec().fieldOf("effect").forGetter(recipe -> recipe.effect().getEffect()),
+                Codec.INT.optionalFieldOf("duration", 200).forGetter(recipe -> recipe.effect().getDuration()),
+                Codec.INT.optionalFieldOf("amplifier", 0).forGetter(recipe -> recipe.effect().getAmplifier()),
                 Codec.BOOL.optionalFieldOf("can_always_use", false).forGetter(ComplexPotionRecipe::canAlwaysUse)
-        ).apply(instance, ComplexPotionRecipe::new));
+        ).apply(instance, (ingredient, effect, duration, amplifier, canAlwaysUse) ->
+                new ComplexPotionRecipe(ingredient, new MobEffectInstance(effect, duration, amplifier), canAlwaysUse)));
         public static final Codec<ComplexPotionRecipe> CODEC = MAP_CODEC.codec();
         public static final StreamCodec<RegistryFriendlyByteBuf, ComplexPotionRecipe> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.registry(Registries.ITEM), ComplexPotionRecipe::ingredient,

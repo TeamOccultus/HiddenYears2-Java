@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:silver_block"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:silver_ingot",
+    "count": 9
+  }
+}

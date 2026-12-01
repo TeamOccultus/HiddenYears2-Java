@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:actived_ruby_altar"
+    },
+    {
+      "item": "hiddenyears:magic_origin"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:ruby_altar"
+  }
+}

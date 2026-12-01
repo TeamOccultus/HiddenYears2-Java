@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:erosion_totem"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:bleak_totem"
+        }
+      ]
+    }
+  ]
+}

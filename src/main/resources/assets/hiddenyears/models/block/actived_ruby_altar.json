@@ -2,7 +2,7 @@
   "parent": "minecraft:block/cube",
   "textures": {
     "up": "hiddenyears:block/ruby_frame_side",
-    "particle": "hiddenyears:ruby_frame_top_filled",
+    "particle": "hiddenyears:block/ruby_frame_top_filled",
     "down": "hiddenyears:block/ruby_frame_side",
     "east": "hiddenyears:block/ruby_frame_side",
     "west": "hiddenyears:block/ruby_frame_side",

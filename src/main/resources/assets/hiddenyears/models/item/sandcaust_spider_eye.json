@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "hiddenyears:item/sand_spider_eye"
+    "layer0": "hiddenyears:item/sandcaust_spider_eye"
   }
 }

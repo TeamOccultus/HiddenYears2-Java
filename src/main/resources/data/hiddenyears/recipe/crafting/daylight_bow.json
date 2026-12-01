@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bow"
+    },
+    {
+      "item": "hiddenyears:sparkling_stone"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:daylight_bow"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:lapis_nugget"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:lapis_dust",
+    "count": 9
+  }
+}

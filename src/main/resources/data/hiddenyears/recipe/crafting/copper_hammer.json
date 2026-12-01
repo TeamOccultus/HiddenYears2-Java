@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SXS",
+    " # ",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "item": "minecraft:copper_block"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:copper_hammer"
+  }
+}

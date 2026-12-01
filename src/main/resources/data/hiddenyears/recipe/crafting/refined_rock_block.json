@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:refined_rock_ingot"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:refined_rock_block"
+  }
+}

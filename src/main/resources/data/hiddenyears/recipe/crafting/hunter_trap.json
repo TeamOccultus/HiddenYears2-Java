@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X#X",
+    "XAX",
+    "X#X"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:stone_bricks"
+    },
+    "A": {
+      "item": "minecraft:iron_ingot"
+    },
+    "#": {
+      "item": "hiddenyears:magic_fuel"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:hunter_trap"
+  }
+}

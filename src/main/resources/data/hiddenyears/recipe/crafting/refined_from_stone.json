@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:stone"
+    },
+    {
+      "item": "hiddenyears:magic_origin"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:refined_rock_ingot",
+    "count": 3
+  }
+}

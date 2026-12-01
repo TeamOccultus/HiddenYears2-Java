@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X#X",
+    "XAX",
+    "X#X"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:stone_bricks"
+    },
+    "A": {
+      "item": "hiddenyears:wooden_dagger"
+    },
+    "#": {
+      "item": "hiddenyears:magic_fuel"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:caltrop_trap"
+  }
+}

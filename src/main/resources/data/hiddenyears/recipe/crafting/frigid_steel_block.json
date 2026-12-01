@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:frigid_steel_ingot"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:frigid_steel_block"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:camellia"
+    }
+  ],
+  "result": {
+    "id": "minecraft:white_dye"
+  }
+}

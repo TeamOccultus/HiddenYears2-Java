@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:sparkling_copper_ingot"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:sparkling_copper_nugget",
+    "count": 9
+  }
+}

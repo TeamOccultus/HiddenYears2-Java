@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "hiddenyears:ruby"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:ruby_helmet"
+  }
+}

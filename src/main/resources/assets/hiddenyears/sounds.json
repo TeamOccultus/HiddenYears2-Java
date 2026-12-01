@@ -103,5 +103,94 @@
       "hiddenyears:mob/lunamutatio_say_2",
       "hiddenyears:mob/lunamutatio_say_3"
     ]
+  },
+  "trap.step": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "minecraft:block.trial_spawner.close_shutter",
+        "type": "event",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "trap.charge": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "minecraft:block.trial_spawner.detect_player1",
+        "type": "event",
+        "pitch": 0.95,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block.trial_spawner.detect_player2",
+        "type": "event",
+        "pitch": 0.95,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block.trial_spawner.detect_player3",
+        "type": "event",
+        "pitch": 0.95,
+        "volume": 1.0
+      }
+    ]
+  },
+  "music.boss.isis": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "hiddenyears:music/boss/hymn_of_the_exiled",
+        "stream": true
+      }
+    ]
+  },
+  "music.biome.gloom_of_the_woods": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "hiddenyears:music/biome/gloom_of_the_woods",
+        "stream": true
+      }
+    ]
+  },
+  "music.biome.sand_breath": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "hiddenyears:music/biome/sand_breath",
+        "stream": true
+      }
+    ]
+  },
+  "music.biome.silent_snow": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "hiddenyears:music/biome/silent_snow",
+        "stream": true
+      }
+    ]
+  },
+  "mob.ruby_griffin.say": {
+    "category": "hostile",
+    "sounds": [
+      "hiddenyears:mob/ruby_griffin_say_1",
+      "hiddenyears:mob/ruby_griffin_say_2"
+    ]
+  },
+  "mob.ruby_griffin.hit": {
+    "category": "hostile",
+    "sounds": [
+      "hiddenyears:mob/ruby_griffin_hit_1"
+    ]
+  },
+  "mob.ruby_griffin.death": {
+    "category": "hostile",
+    "sounds": [
+      "hiddenyears:mob/ruby_griffin_death"
+    ]
   }
 }

@@ -2,7 +2,7 @@
   "parent": "minecraft:block/cube",
   "textures": {
     "up": "hiddenyears:block/alchemy_table_top",
-    "particle": "hiddenyears:alchemy_table_top",
+    "particle": "hiddenyears:block/alchemy_table_top",
     "down": "hiddenyears:block/alchemy_table_bottom",
     "north": "hiddenyears:block/alchemy_table_side_a",
     "south": "hiddenyears:block/alchemy_table_side_b",

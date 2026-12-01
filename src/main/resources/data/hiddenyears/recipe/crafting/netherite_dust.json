@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:netherite_nugget"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:netherite_dust",
+    "count": 9
+  }
+}

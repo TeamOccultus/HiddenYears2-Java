@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:enchanted_amethyst_shard"
+    },
+    {
+      "item": "hiddenyears:magic_origin"
+    }
+  ],
+  "result": {
+    "id": "minecraft:netherite_scrap"
+  }
+}

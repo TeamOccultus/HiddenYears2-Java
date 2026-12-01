@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:pink_hydrangea"
+    }
+  ],
+  "result": {
+    "id": "minecraft:pink_dye"
+  }
+}

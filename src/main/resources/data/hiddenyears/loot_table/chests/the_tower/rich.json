@@ -1,0 +1,286 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_13",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_cat",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:name_tag",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 5,
+                "max": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_golden_apple",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_sword",
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:refined_rock_sword",
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bread",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 8,
+                "max": 16
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:copper_badge",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:golden_badge",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:diamond_badge",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:mask_of_the_sea"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:farmers_hat"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:herders_hat"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:soldiers_helmet"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:sparkling_mask"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:sparkling_mask"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:crucifix_runes"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:invisible_cape"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:thorns_cape"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:fire_cape"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:magic_feather_cape"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:fire_cape"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:miners_glove"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:fighters_glove"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:ruby_ring"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:speed_boots"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:hare_boots"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:gluttonous_runes"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hiddenyears:engulf_glove"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_horse_armor",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_horse_armor"
+        }
+      ]
+    }
+  ]
+}

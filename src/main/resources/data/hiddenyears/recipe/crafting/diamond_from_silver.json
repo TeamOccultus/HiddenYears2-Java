@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:silver_ingot"
+    },
+    {
+      "item": "hiddenyears:magic_origin"
+    }
+  ],
+  "result": {
+    "id": "minecraft:diamond"
+  }
+}

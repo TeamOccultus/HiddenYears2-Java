@@ -34,7 +34,7 @@ public abstract class LivingEntityMixin extends Entity implements HYLivingEntity
     }
 
     @Override
-    public boolean defaultHurt(DamageSource source, float health) {
+    public boolean hy$defaultHurt(DamageSource source, float health) {
         this.hy$isDefaultHurt = true;
         return this.hurt(source, health);
     }

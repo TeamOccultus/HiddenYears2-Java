@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hiddenyears:diamond_coin"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:stack_of_diamond_coin"
+  }
+}

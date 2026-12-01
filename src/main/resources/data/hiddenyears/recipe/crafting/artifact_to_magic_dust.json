@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "hiddenyears:is_artifact"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:magic_dust",
+    "count": 3
+  }
+}

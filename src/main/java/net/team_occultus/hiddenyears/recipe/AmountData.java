@@ -21,6 +21,6 @@ public record AmountData(int min, int max) {
     );
 
     public int nextInt(Random random) {
-        return random.nextInt(this.min, this.max);
+        return random.nextInt(this.min, this.max + 1);
     }
 }

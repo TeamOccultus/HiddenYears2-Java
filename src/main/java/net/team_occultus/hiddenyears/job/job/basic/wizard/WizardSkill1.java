@@ -29,7 +29,7 @@ public class WizardSkill1 extends HYJobSkill {
             List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(player.position(), 5, 1, 5));
             entities.remove(player);
             for (LivingEntity entity : entities) {
-                ((HYLivingEntity) entity).defaultHurt(player.damageSources().playerAttack(player), lv * 1.2f);
+                ((HYLivingEntity) entity).hy$defaultHurt(player.damageSources().playerAttack(player), lv * 1.2f);
             }
         }
     }

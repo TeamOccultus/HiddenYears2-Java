@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:stack_of_diamond_coin"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:diamond_coin",
+    "count": 9
+  }
+}

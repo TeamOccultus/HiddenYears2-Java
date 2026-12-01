@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:lapis_nugget"
+    }
+  ],
+  "result": {
+    "id": "minecraft:lapis_lazuli"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:actived_lightning_grave"
+    },
+    {
+      "item": "hiddenyears:magic_origin"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:lightning_grave"
+  }
+}

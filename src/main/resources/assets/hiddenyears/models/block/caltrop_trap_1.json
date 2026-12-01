@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "hiddenyears:block/trap_top_1",
+    "bottom": "hiddenyears:block/trap_empty",
+    "side": "hiddenyears:block/caltrop_trap"
+  }
+}

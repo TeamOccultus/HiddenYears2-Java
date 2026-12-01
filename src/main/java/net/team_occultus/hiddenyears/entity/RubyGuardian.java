@@ -21,6 +21,7 @@ import org.jetbrains.annotations.NotNull;
 public class RubyGuardian extends AbstractIllager {
     public RubyGuardian(EntityType<? extends AbstractIllager> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
+        this.xpReward = 15;
     }
 
     public RubyGuardian(Level Level) {

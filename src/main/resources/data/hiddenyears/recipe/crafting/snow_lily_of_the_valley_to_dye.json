@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:snow_lily_of_the_valley"
+    }
+  ],
+  "result": {
+    "id": "minecraft:white_dye"
+  }
+}

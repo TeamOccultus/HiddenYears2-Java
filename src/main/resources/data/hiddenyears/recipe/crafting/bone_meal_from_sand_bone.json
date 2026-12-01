@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:sand_bone"
+    }
+  ],
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 5
+  },
+  "group": "bonemeal"
+}

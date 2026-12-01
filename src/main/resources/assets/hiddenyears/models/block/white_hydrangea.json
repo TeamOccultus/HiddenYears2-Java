@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "hiddenyears:block/white_blue_hydrangea"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:soul_of_fear"
+    },
+    {
+      "item": "hiddenyears:ancient_scrap"
+    },
+    {
+      "item": "hiddenyears:ancient_extracts"
+    },
+    {
+      "item": "hiddenyears:magic_dust"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:originite_ingot"
+  }
+}

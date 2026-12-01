@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X#X",
+    "XAX",
+    "X#X"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:stone_bricks"
+    },
+    "A": {
+      "item": "minecraft:blaze_powder"
+    },
+    "#": {
+      "item": "hiddenyears:magic_fuel"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:fire_trap"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:blue_hydrangea"
+    }
+  ],
+  "result": {
+    "id": "minecraft:blue_dye"
+  }
+}

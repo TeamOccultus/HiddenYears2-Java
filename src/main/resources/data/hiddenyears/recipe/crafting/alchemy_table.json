@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XX",
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "X": {
+      "item": "hiddenyears:ruby"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:alchemy_table"
+  }
+}

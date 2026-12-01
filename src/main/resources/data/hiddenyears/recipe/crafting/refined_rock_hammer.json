@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SXS",
+    " # ",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "hiddenyears:refined_rock_ingot"
+    },
+    "S": {
+      "item": "hiddenyears:refined_rock_block"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:refined_rock_hammer"
+  }
+}

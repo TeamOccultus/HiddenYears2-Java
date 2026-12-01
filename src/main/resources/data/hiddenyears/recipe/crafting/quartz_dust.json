@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:quartz_nugget"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:quartz_dust",
+    "count": 9
+  }
+}

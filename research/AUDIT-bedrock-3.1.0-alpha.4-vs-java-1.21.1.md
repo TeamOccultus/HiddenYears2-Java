@@ -8,6 +8,8 @@
 - Java 侧输入：分支 `1.21.1` @ `dd3602f`（NeoForge 21.1.220，`mod_version 3.0.0`）
 - 目的：区分「**还没做**」与「**做错了**」，为后续排期提供清单。
 
+> 后续：本轮（2026-12-01）的补齐进度与剩余缺口见 `research/COMPLETION-1.21.1-vs-bedrock-3.1.0-alpha.4.md`。
+
 ---
 
 ## 0. 结论摘要
@@ -26,6 +28,8 @@
 | 粒子 / attachable | 30 / 63 | 0 / 0 | 全部 | — |
 | UI 定义 | 8 | 1 个未完成的 Hub 界面 | 基本为 0 | — |
 | 语言 | 6 种（en/ja/lzh/ru/zh_CN/zh_TW，各 ~2200 键） | 2 种（en_us/zh_cn，各 ~1657 键） | 4 种语言 + 缺口键 | — |
+
+> ⚠ 本节的计数是 2026-11-30 的初版快照，已经过期；**最新实测数字见 §8.2**（物品 185 / 方块 65 / 缺失 207 / 30 / 62）。
 
 **一句话**：Java 侧目前只完成了「矿石方块 + 材料/工具物品 + 3 个实体 + 自定义配方」这一层骨架；内容主体（59 个实体、220 个物品、315 条原版配方、145 张战利品表、全部世界生成与结构、交易/对话/UI/粒子）尚未移植，另外 §4 列出 20 条实现错误（其中配方数据坏引用 70 处，见 §4.7）。
 
@@ -486,3 +490,180 @@ warrior_skill_2, waystone_clock, wizard_skill_1, wizard_skill_2
 | 矿石（2） | `magic_fuel_ore`, `deepslate_magic_fuel_ore` |
 | 其它（1） | `empty_drift_sand_cabinet` |
 | 改名（1） | 基岩 `refined_rock_block` ↔ Java 写成 `refined_rock`（见 §4.3） |
+---
+
+## 8. 2026-12-01 复核（基岩 3.1.0-alpha.4 ↔ 当前 1.21.1 工作区）
+
+> **本节数字为最新实测，§0–§3 的历史数字以本节为准。**
+
+### 8.1 口径
+
+- 基岩：`%TEMP%\hy-bedrock\{HiddenYears(BP),HiddenYears(RP)}`，manifest `3.1.0-alpha.4` / `min_engine_version 1.26.60`（与 §1 同一份包）
+- Java：当前工作区（`gradlew build` 通过，`runVerifyServer` 起服成功）
+- id 提取：基岩按 `"identifier"\s*:\s*"hiddenyears:..."` 正则，`items/block_items/**` 单独计入方块物品；Java 按 `HYItems` / `HYBlocks` / `HYEntities` 里的 `register("id")`
+- 贴图/模型一致性：解析每个 `models/**/*.json` 的 `textures` 值，按 `namespace:path → assets/<ns>/textures/<path>.png` 判定存在性
+
+### 8.2 现状对比
+
+| 类别 | 基岩 | Java 现在 | 缺口 |
+|---|---:|---:|---|
+| 物品（不含方块物品） | 391 | 185 | 207（Java 多 1：`magic_fire`） |
+| 方块 | 94 | 65 | 30（Java 多 1：`ruby_bricks`） |
+| 实体 | 65 | 3 | 62（含 3 个基岩「假方块实体」，实际缺 59） |
+| 方块实体 | — | 2（crusher / magic_brewing_stand） | magic_smithing_table 无交互层 |
+| 原版类型配方 | 315（shaped 136 / shapeless 158 / brewing_container 10 / furnace 7 / smithing_transform 4） | 0 | 315 |
+| 自定义配方 | —（脚本实现） | 124 | 其中 66 条无人消费 |
+| 战利品表 | 145（blocks 53 / chests 41 / entities 36 / gameplay 11 / dolls 3 / equipments 1） | 0 | 145 |
+| 世界生成 | feature 55 / rule 39 / structure 28 / pool 42 / structure_set 23 / processor 10 | 0 | 全部，另有 102 个 `.mcstructure` |
+| 交易 / 对话 / spawn_rules / 群系 | 18 / 2 / 13 / 3 | 0 | 全部 |
+| 粒子 / attachable / UI / fog / font | 30 / 63 / 8 / 1 / 1 | 0 | 全部 |
+| 音效 ogg | 16 | 10 | 6 |
+| 声音事件 | ~45（`sound_definitions` + `sounds.json`） | 13 | 其余 |
+| 语言 | 6 种（en_US 2287 键） | 2 种（en_us 1668 / zh_cn 1704） | 4 种语言 |
+| 贴图 | 675 | 601 | 74 |
+| 模型 | 40（RP entity/attachable 定义） | geo 12 / 资源模型 321 | — |
+| 动画 | 13 | 8 | — |
+| 创造标签页 | — | 4（block / item / food / equipment） | — |
+| 标签 | — | 1（`item/crowbars`） | — |
+
+### 8.3 相对 §0 / §2 的增量（上次审计之后补齐的）
+
+**物品 171 → 185（+14）**：`frigid_steel_{axe,dagger,hammer,hoe,pickaxe,saw,shovel,sledgehammer,sword}`（§4.2 的 id 修正）、`sandcaust_spider_eye`（§4.1）、`record_{gloom_of_the_woods,sand_breath,silent_snow}`、`magic_fire`（新增占位物品，基岩无对应）。
+
+**§4 的 17 条实现错误全部修完**（§7 已记录，本轮抽检仍然成立）。
+
+**仍然未达成**：
+- §4.18 实体数值（KingRuby 攻击 5 / 移速 0.6，基岩 8–12 / 0.32；RubyGuardian 无 `xpReward`，基岩 15）——数值属平衡，待定
+- §4.19 `record_mutas` 仍缺（7 张唱片只做了 6 张）
+- §4.20 `actived_*` ×4、`empty_lightning_treasure`、`ruby_bricks` 仍无语言键
+
+### 8.4 缺失明细
+
+**物品 207 个（按基岩目录）**
+
+| 目录 | 数 | 内容 |
+|---|---:|---|
+| weapons | 45 | 12 种箭 + 弓/弩（含 `_loaded`）+ 7 种长矛 + 法杖/剑/大锤/电话 |
+| armors | 35 | 8 套护甲 ×4 + `ruby_crown` / `isis_crown` / `drift_sand_coronet` |
+| articles | 26 | 图鉴 `article_1..26` |
+| artifacts | 26 | 饰品 / 披风 / 符石 / 手套 / 面具 |
+| jobs | 24 | `*_skill_1/2` × 12 职业（Java 改为按键触发，道具本身缺失） |
+| medicines | 23 | `medicine_1..14` + `desert_herbpot*` ×8 + `cooling_herbtea` |
+| foods | 9 | 苹果 / 鱼 / 肉 / 樱桃系列 |
+| treasures | 7 | `home_compass`、`magic_compass`、`ruby_heart`、`ruby_skull`、两把钥匙、`record_mutas` |
+| boss_spawner | 4 | `crimson_eyes`、`desert_heart`、`past_statue`、`rebirth_statue` |
+| deprecated | 4 | `adventurer_note`、`encyclopedia`、`task_book`、`trophy_bundle` |
+| 单件 | 4 | `echo_dust`、`magic_fuel`、`money_bundle`、`waystone_clock` |
+
+> 其中 **130 个在仓库里已经有 `textures/item/*.png`**（有美术没代码）。
+
+**方块 30 个**：花 13（`blue_hyacinth`、`blue_hydrangea`、`camellia`、`daylight_rose`、`endless_summer`、`flower_of_lunamutatio`、`iris`、`pink_hydrangea`、`purple_hyacinth`、`snow_lily_of_the_valley`、`thistle`、`white_hyacinth`、`white_hydrangea`）、陷阱 9（`caltrop`/`catch`/`explode`/`fire`/`hunter`/`lightning`/`monster`/`sheep`/`summon_trap`）、玩偶 3、格里芬蛋 2（`ruby_griffin_egg` / `crying_ruby_griffin_egg`）、魔法燃料矿 2、`empty_drift_sand_cabinet`。**这 30 个没有一个有贴图。**
+
+**实体 62 个**：boss 2、desert 11、lunamutatio 8、projectile 11、ruby 4、sprite 3、trader 4、throwable 14、trial 2、假方块实体 3（其中 2 个已用 BlockEntity 实现，只差 magic_smithing_table 的交互层）。
+
+### 8.5 本轮新发现（尚未修）
+
+1. **12 个方块模型的 `particle` 贴图少 `block/` 前缀**——原版写法见 `assets/minecraft/models/block/lever_on.json`：`"particle": "block/cobblestone"`。这些写成 `"hiddenyears:crusher_top"`，会解析到 `textures/crusher_top.png`（不存在）→ 破坏方块时的碎屑粒子丢贴图。涉及：`crusher`、`alchemy_table`、`magic_brewing_stand`、`ancient_trial_stone`、`ancient_trial_stone_active`、`ancient_trial_stone_done`、`rebirth_frame`、`actived_rebirth_frame`、`ruby_altar`、`actived_ruby_altar`、`lightning_treasure`、`empty_lightning_treasure`
+2. **`ruby_bricks` 三无**：无 blockstate、无 item model、无 lang，且基岩没有这个方块
+3. **3 个孤儿物品模型**：`daylight_crossbar`、`empty_drift_sand_cabinet`、`sandstone_ruby_ore`（后者 parent 指向不存在的 `block/sandstone_ruby_ore`）
+4. **2 个物品缺贴图**：`aaru_dream`、`enchanted_amethyst_shard`
+5. **6 个方块缺语言键**：`actived_{lightning_grave,rebirth_frame,ruby_altar,sand_grave}`、`empty_lightning_treasure`、`ruby_bricks`
+6. **`sandcaust_spider_eye` 模型仍引用旧贴图名** `item/sand_spider_eye.png`
+7. **三条工具配方的实际行为与基岩版不一致**（`main.js` 9416–9470 与 10620–10655）：
+   - 基岩：`saw` 破坏原木时同时生成**木棍 + 木板**，并让原木本身照常掉落；`hammer` 有 **85% 概率**额外产出矿石产物，并给玩家 **3 秒 Weakness + Slowness**；`crowbar` 额外产出粒。
+   - Java `BlockMixin.playerWillDestroy` 只做了「按配方额外产出一份」，缺木棍/自身掉落，缺 hammer 分支（**`hammer` 的 11 条配方完全没有消费者**），也没有 debuff。
+   - `magic_smithing_table` 的 55 条配方同样没有交互层：注册的是裸 `Block`，没有 GUI/Menu；其中 36 条 `additional` 型连 `output` 都没有（`ItemStack.EMPTY`）。
+8. ~~`saw` 只覆盖 9 条，缺 mangrove/bamboo~~ —— **本条此前判断有误，撤回**：基岩 `saw_default` 本身就是 9 条，第 9 条是 `pale_oak_log`（1.21.1 没有该方块，Java 用 `cherry_log` 顶替）。当前已与基岩一致。
+9. **65 个方块全部只用 `BlockBehaviour.Properties.of()`**：无硬度、抗爆、工具要求、声音、光照 → 徒手瞬破、无掉落
+10. **数值**：见 §4.18
+
+### 8.6 排期
+
+| 优先级 | 内容 |
+|---|---|
+| P0 | 战利品表 145 → 原版配方 315 → 方块属性 65 |
+| P1 | 8.5 的 10 条小问题 |
+| P2 | 方块 30 → 实体 59 → 物品 207 |
+| P3 | 世界生成 / 交易 / 对话 / UI / 粒子 / attachable |
+| P4 | 语言 4 种、音效缺口 |
+### 8.7 本轮改动记录（2026-12-01）
+
+#### 8.7.1 8.5 的十条小问题
+
+| 编号 | 处理 |
+|---|---|
+| 1 | 12 个方块模型的 `"particle"` 补上 `block/` 前缀 |
+| 2 | 基岩 `blocks/construction/ruby_bricks.json` 其实是 `ruby_stone_bricks` 的**重复文件**（`identifier` 相同），基岩没有独立的 `ruby_bricks` → 删除 Java 的 `ruby_bricks` 注册（方块 + 方块物品） |
+| 3 | 删除孤儿模型 `daylight_crossbar.json`（基岩叫 `daylight_crossbow`）与 `sandstone_ruby_ore.json`（无方块、parent 也不存在）；`empty_drift_sand_cabinet.json` 保留（基岩有此方块，待注册） |
+| 4 | `aaru_dream` 改指 `item/desert_heart`（基岩 `minecraft:icon` 就是 `hiddenyears:desert_heart`）；`enchanted_amethyst_shard` 改指原版 `minecraft:item/amethyst_shard`（基岩 icon = `amethyst_shard`） |
+| 5 | 补 `actived_{lightning_grave,rebirth_frame,ruby_altar,sand_grave}`、`empty_lightning_treasure` 的语言键（中英 + 4 语言） |
+| 6 | 贴图改名 `sand_spider_eye.png` → `sandcaust_spider_eye.png`，模型同步 |
+| 7 | **未修**（属功能移植，见 8.5-7 的准确描述）：saw 缺木棍/自身掉落、hammer 无消费者、magic_smithing_table 无 GUI |
+| 8 | **撤回**（原判断有误） |
+| 9 | 已修，见 8.7.2 |
+| 10 | `RubyGuardian.xpReward = 15` 已补；KingRuby 攻击/移速仍待定（属平衡） |
+
+附带：补齐 `record_mutas`（物品 + 贴图 + 模型 + 语言）。
+
+#### 8.7.2 方块属性（对应 8.5-9 / §2.2）
+
+- 64 个方块全部从 `Properties.of()` 改为带属性
+- **硬度映射**：`hardness = minecraft:destructible_by_mining.seconds_to_destroy / 5`。依据：基岩 `loose_coal_ore` = 15 → 3.0，与 `Blocks.COAL_ORE` 的 `strength(3.0F, 3.0F)` 一致；`deepslate_*` = 22.5 → 4.5，与原版深板岩矿 4.5 一致
+- **抗爆**：直接取 `minecraft:destructible_by_explosion.explosion_resistance`（`extracts_ore` = 1000、`deepslate_extracts_ore` = 1200）
+- **声音**：`stone/metal/grass/deepslate/iron(→METAL)/cloth(→WOOL)/turtle_egg(→METAL，与原版 `Blocks.TURTLE_EGG` 一致)/amethyst_block(→AMETHYST)/ancient_debris/bamboo_wood/suspicious_sand`
+- **工具要求**：基岩 `minecraft:is_pickaxe_item_destructible` → Java `requiresCorrectToolForDrops()` + 生成 `data/minecraft/tags/block/mineable/pickaxe.json`（53 个）；`stone_tier_destructible` → `needs_stone_tool.json`（4 个 `desert_casket_*`）；`iron_tier_destructible` → `needs_iron_tool.json`（10 个）
+- 硬度为 0 的花草改为 `.instabreak().noCollission()`（与基岩 `collision_box:false` 一致）
+
+#### 8.7.3 战利品表（对应审计 §2.5）
+
+- 生成 156 张：`blocks/` 64（按各基岩方块的 `minecraft:loot` 指向转换，无指向的掉落自身）、`chests/` 41、`entities/` 36、`dolls/` 3、`gameplay/` 11、`equipments/` 1
+- 转换规则：Bedrock → 1.21.1 的 `type`/`function`/`condition` 命名空间化；`looting_enchant` → `minecraft:enchanted_count_increase`（补 `enchantment: minecraft:looting`）；`random_chance_with_looting` → `minecraft:table_bonus`（按 looting 等级展开 chances）；`match_tool.enchantments` 转成 Java 的 `predicate.enchantments`
+- 因 Java 侧物品尚未实现而**丢弃**的条目：73 个引用（`sand_meat`、`sand_fish`、`sandcaust_apple`、`article_14`、`ruby_boots` 等）。等物品补齐后重跑转换脚本即可
+- 丢弃的 Bedrock 专有构造：函数 `set_data`(12)、`enchant_random_gear`(1)、`specific_enchants`(1)；条件 `is_baby`(7)、`passenger_of_entity`(7)、`killed_by_entity`(9)
+- 修正 3 个 Bedrock 专有物品 id：`appleEnchanted` → `enchanted_golden_apple`、`copper_nugget` → `hiddenyears:copper_nugget`；丢弃 `music_disc_lava_chicken`、`dye`、`golden_dandelion`
+
+#### 8.7.4 语言（对应审计 §2.8 / §3-9）
+
+- 从基岩 `texts/{ja_JP,lzh,ru_RU,zh_TW}.lang` 转换出 `ja_jp.json`（1647 键）、`lzh.json`（1641）、`ru_ru.json`（1641）、`zh_tw.json`（1647），覆盖 `en_us` 1675 键的 97–98%
+- 键名映射：`hiddenyears:x` → `hiddenyears.x`、`tile.*` → `block.*`、`item.x.desc` → `item.hiddenyears.x.desc`、`hiddenyears:itemGroup.name.x` → `hiddenyears.itemGroup.x`、去掉 `block/item/entity.*.name` 的 `.name` 后缀；其余键（`tutorial`、`howtoplay`、`story` 等 Java 不使用的）在转换时丢弃
+- 剩余 3% 是 Java 独有键（职业/货币命令、按键、创造标签页），基岩版没有对应条目，回退英文
+- `pack.mcmeta` 增加 `language` 段，声明 6 种语言（格式来自 1.21.1 的 `LanguageMetadataSection` / `LanguageInfo` 源码）
+
+#### 8.7.5 顺带修的 Bug
+
+- **`ComplexPotionRecipe` 的 16 条 `complex_potion` 配方此前全部解析失败**（`Not a JSON object: "minecraft:water_breathing"`）：数据是扁平的 `effect`(字符串)/`duration`/`amplifier`，而 codec 用的是 `MobEffectInstance.CODEC`（嵌套对象）。已把 codec 改成读取三个扁平字段
+
+#### 8.7.6 验证
+
+- `gradlew build` 通过
+- `gradlew runVerifyServer` 起服：**配方解析错误 0、战利品表解析错误 0**，`Loaded 1617 recipes`（1414 + 新增 203）
+- RCON 实测 `loot spawn`：
+  - `hiddenyears:blocks/loose_coal_ore` → `Dropped 3 [Coal Nugget]`
+  - `hiddenyears:blocks/ruby_ore` → `Dropped 1 [Ruby]`
+  - `hiddenyears:blocks/crusher` → `Dropped 1 [Crusher]`
+  - `hiddenyears:chests/desert_pyramid` → `Dropped 7 items`
+  - `hiddenyears:entities/scorpion` → `Dropped 3 [Scorpion Pincers]`
+  - `hiddenyears:blocks/darkish_red_flower` → `Dropped 1 [Darkish Red Flower]`
+
+#### 8.7.7 更新后的数字
+
+| 项 | 8.2 时 | 现在 |
+|---|---:|---:|
+| Java 物品 | 185 | 186（+`record_mutas`） |
+| Java 方块 | 65 | 64（−`ruby_bricks`） |
+| 战利品表 | 0 | 156 |
+| 原版类型配方 | 0 | 203（另有 112 条被未实现物品/酿造流程挡住） |
+| 语言 | 2 | 6 |
+| 方块属性 | 全裸 | 64 个全覆盖 |
+#### 8.7.8 原版类型配方（对应审计 §2.4 / §3-2）
+
+- 基岩 315 条 → **移植 203 条**：`crafting_shaped` 与 `crafting_shapeless` 共 193 条（`data/hiddenyears/recipe/crafting/`）、`smelting` 6 条（`recipe/smelting/`）、`smithing_transform` 4 条（`recipe/smithing/`）
+- **丢弃 112 条**，分两类：
+  - **102 条**引用了 Java 尚未实现的物品（`magic_fuel`×7、`medicine_*`×9、`desert_herbpot*`、`*_spear`、`*_crossbow`、`*_arrow`、护甲等）。等对应物品补齐后重跑转换脚本即可
+  - **10 条** `recipe_brewing_container`：Java 的酿造表不是数据驱动的，要用 `RegisterBrewingRecipesEvent` 写代码。其中 9 条依赖 `desert_herbpot*`（物品未实现），1 条（`potion + magic_origin → complex_potion`）与 Java 现有的 `MagicBrewingStandBlock` 流程重叠，需先定语义
+- 转换中处理掉的差异：
+  - 无命名空间的 id 补 `minecraft:`（`"item":"stick"` → `minecraft:stick`）
+  - 不平整的 pattern 右侧补空格到等宽（基岩允许 `["XXX"," #"," #"]`，Java 要求等宽）
+  - 遗留 id：`minecraft:planks/log/wool` → 对应 `#minecraft:*` 标签；`minecraft:dye`+data 15 → `minecraft:bone_meal`；`minecraft:bed` → `#minecraft:beds`；`minecraft:copper_nugget` → `hiddenyears:copper_nugget`
+  - `recipe_furnace` 的 `tags` 里含 smoker/campfire，Java 只生成了 `minecraft:smelting`（烟熏/营火版未生成）；经验/时间固定 0.1 / 200（基岩数据里没有）
+  - 文件名取 identifier 的 path 段并清洗非法字符（`hr:netherite_to_gold`、`minecraft:copper_nugget_from_dust` 这类外部命名空间会导致 Windows 上出现 ADS 文件）

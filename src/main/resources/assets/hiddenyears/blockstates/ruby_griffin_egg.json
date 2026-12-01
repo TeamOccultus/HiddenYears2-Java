@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "growth=0": {
+      "model": "hiddenyears:block/ruby_griffin_egg"
+    },
+    "growth=1": {
+      "model": "hiddenyears:block/ruby_griffin_egg"
+    },
+    "growth=2": {
+      "model": "hiddenyears:block/ruby_griffin_egg"
+    }
+  }
+}

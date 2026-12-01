@@ -2,7 +2,7 @@
   "parent": "minecraft:block/cube",
   "textures": {
     "up": "hiddenyears:block/magic_brewing_stand_top",
-    "particle": "hiddenyears:magic_brewing_stand_top",
+    "particle": "hiddenyears:block/magic_brewing_stand_top",
     "down": "hiddenyears:block/alchemy_table_bottom",
     "north": "hiddenyears:block/magic_brewing_stand_side",
     "south": "hiddenyears:block/magic_brewing_stand_side",

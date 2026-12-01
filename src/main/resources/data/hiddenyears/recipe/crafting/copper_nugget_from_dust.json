@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:copper_dust"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:copper_nugget"
+  }
+}

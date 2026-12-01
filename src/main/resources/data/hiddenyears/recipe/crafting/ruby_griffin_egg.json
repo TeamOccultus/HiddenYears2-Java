@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XSX",
+    "X#X",
+    "XSX"
+  ],
+  "key": {
+    "#": {
+      "item": "hiddenyears:ruby_heart"
+    },
+    "X": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "item": "hiddenyears:ruby_skull"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:ruby_griffin_egg"
+  }
+}

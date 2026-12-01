@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X#X",
+    "XAX",
+    "OOO"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:diamond"
+    },
+    "A": {
+      "item": "hiddenyears:desert_heart"
+    },
+    "O": {
+      "item": "minecraft:gold_ingot"
+    },
+    "#": {
+      "item": "hiddenyears:past_statue"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:rebirth_statue"
+  }
+}

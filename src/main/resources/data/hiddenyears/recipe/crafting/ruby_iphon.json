@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X",
+    "# ",
+    "Y "
+  ],
+  "key": {
+    "#": {
+      "item": "hiddenyears:magic_origin"
+    },
+    "X": {
+      "item": "hiddenyears:ruby_skull"
+    },
+    "Y": {
+      "item": "hiddenyears:ruby_heart"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:ruby_iphon"
+  }
+}

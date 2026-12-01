@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "item": "hiddenyears:crystal_ingot"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:crystal_enhanced_arrow"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:ruby_block"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:ruby",
+    "count": 9
+  }
+}

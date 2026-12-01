@@ -24,6 +24,8 @@ public final class HYSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> MOB_LUNAMUTATIO_DEATH = register("mob.lunamutatio.death");
     public static final DeferredHolder<SoundEvent, SoundEvent> MOB_LUNAMUTATIO_HURT = register("mob.lunamutatio.hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> MOB_LUNAMUTATIO_SAY = register("mob.lunamutatio.say");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TRAP_STEP = register("trap.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TRAP_CHARGE = register("trap.charge");
 
     private static DeferredHolder<SoundEvent, SoundEvent> register(String id) {
         return REGISTRY.register(id, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, id)));

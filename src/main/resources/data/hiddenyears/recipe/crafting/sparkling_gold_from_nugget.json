@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:sparkling_gold_nugget"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:sparkling_gold_ingot"
+  }
+}

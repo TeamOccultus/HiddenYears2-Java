@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "energy=0": {
+      "model": "hiddenyears:block/monster_trap_0"
+    },
+    "energy=1": {
+      "model": "hiddenyears:block/monster_trap_1"
+    },
+    "energy=2": {
+      "model": "hiddenyears:block/monster_trap_2"
+    },
+    "energy=3": {
+      "model": "hiddenyears:block/monster_trap_3"
+    },
+    "energy=4": {
+      "model": "hiddenyears:block/monster_trap_4"
+    },
+    "energy=5": {
+      "model": "hiddenyears:block/monster_trap_5"
+    },
+    "energy=6": {
+      "model": "hiddenyears:block/monster_trap_6"
+    }
+  }
+}

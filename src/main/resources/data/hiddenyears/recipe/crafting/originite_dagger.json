@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "hiddenyears:originite_ingot"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:originite_dagger"
+  }
+}

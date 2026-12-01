@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XX",
+    " #",
+    " #"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "hiddenyears:refined_rock_ingot"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:refined_rock_hoe"
+  }
+}

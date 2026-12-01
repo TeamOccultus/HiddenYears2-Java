@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "hiddenyears:block/flower_of_lunamutatio"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X#X"
+  ],
+  "key": {
+    "X": {
+      "item": "minecraft:emerald"
+    },
+    "#": {
+      "item": "hiddenyears:bleak_totem"
+    }
+  },
+  "result": {
+    "id": "minecraft:totem_of_undying"
+  }
+}

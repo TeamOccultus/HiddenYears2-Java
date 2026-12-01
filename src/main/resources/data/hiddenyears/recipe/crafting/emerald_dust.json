@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:emerald_nugget"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:emerald_dust",
+    "count": 9
+  }
+}

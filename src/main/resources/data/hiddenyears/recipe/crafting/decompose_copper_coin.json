@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:stack_of_copper_coin"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:copper_coin",
+    "count": 9
+  }
+}

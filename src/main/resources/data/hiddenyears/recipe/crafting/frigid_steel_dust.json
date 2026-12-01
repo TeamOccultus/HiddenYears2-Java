@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:frigid_steel_nugget"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:frigid_steel_dust",
+    "count": 9
+  }
+}

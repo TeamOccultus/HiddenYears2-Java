@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:coal_nugget"
+    }
+  ],
+  "result": {
+    "id": "minecraft:coal"
+  }
+}

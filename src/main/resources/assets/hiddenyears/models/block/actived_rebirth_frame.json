@@ -2,7 +2,7 @@
   "parent": "minecraft:block/cube",
   "textures": {
     "up": "hiddenyears:block/rebirth_frame_side",
-    "particle": "hiddenyears:rebirth_frame_top_filled",
+    "particle": "hiddenyears:block/rebirth_frame_top_filled",
     "down": "hiddenyears:block/rebirth_frame_side",
     "east": "hiddenyears:block/rebirth_frame_side",
     "west": "hiddenyears:block/rebirth_frame_side",

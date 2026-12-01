@@ -17,6 +17,7 @@ public class HiddenYears {
     public static final String MOD_ID = "hiddenyears";
 
     public HiddenYears(ModContainer container, IEventBus bus) {
+        HYArmorMaterials.REGISTRY.register(bus);
         HYAttachments.REGISTRY.register(bus);
         HYBlockEntities.REGISTRY.register(bus);
         HYBlocks.REGISTRY.register(bus);
@@ -24,6 +25,7 @@ public class HiddenYears {
         HYDataComponents.REGISTRY.register(bus);
         HYEntities.REGISTRY.register(bus);
         HYItems.REGISTRY.register(bus);
+        HYMobEffects.REGISTRY.register(bus);
         HYRecipeSerializers.REGISTRY.register(bus);
         HYRecipeTypes.REGISTRY.register(bus);
         HYSoundEvents.REGISTRY.register(bus);

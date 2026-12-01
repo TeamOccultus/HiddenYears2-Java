@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bow"
+    },
+    {
+      "item": "hiddenyears:originite_ingot"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:originite_enhanced_bow"
+  }
+}

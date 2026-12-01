@@ -2,7 +2,7 @@
   "parent": "minecraft:block/cube",
   "textures": {
     "up": "hiddenyears:block/ancient_trial_stone_side",
-    "particle": "hiddenyears:ancient_trial_stone_top_active",
+    "particle": "hiddenyears:block/ancient_trial_stone_top_active",
     "down": "hiddenyears:block/ancient_trial_stone_side",
     "east": "hiddenyears:block/ancient_trial_stone_side",
     "west": "hiddenyears:block/ancient_trial_stone_side",

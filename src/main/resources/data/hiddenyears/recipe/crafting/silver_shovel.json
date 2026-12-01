@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    " # ",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "hiddenyears:silver_ingot"
+    }
+  },
+  "result": {
+    "id": "hiddenyears:silver_shovel"
+  }
+}

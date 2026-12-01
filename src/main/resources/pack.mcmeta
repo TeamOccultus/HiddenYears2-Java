@@ -2,5 +2,31 @@
     "pack": {
         "description": "hiddenyears resources",
         "pack_format": 15
+    },
+    "language": {
+        "en_us": {
+            "region": "US",
+            "name": "English"
+        },
+        "zh_cn": {
+            "region": "中国",
+            "name": "简体中文"
+        },
+        "zh_tw": {
+            "region": "台灣",
+            "name": "繁體中文"
+        },
+        "lzh": {
+            "region": "華夏",
+            "name": "文言"
+        },
+        "ja_jp": {
+            "region": "日本",
+            "name": "日本語"
+        },
+        "ru_ru": {
+            "region": "Россия",
+            "name": "Русский"
+        }
     }
 }

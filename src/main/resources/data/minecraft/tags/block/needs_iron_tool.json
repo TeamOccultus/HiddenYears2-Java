@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "hiddenyears:deepslate_ruby_ore",
+    "hiddenyears:ruby_ore",
+    "hiddenyears:crystal_block",
+    "hiddenyears:frigid_steel_block",
+    "hiddenyears:originite_block",
+    "hiddenyears:refined_rock_block",
+    "hiddenyears:ruby_block",
+    "hiddenyears:silver_block",
+    "hiddenyears:sparkling_copper_block",
+    "hiddenyears:sparkling_gold_block",
+    "hiddenyears:ruby_griffin_egg",
+    "hiddenyears:crying_ruby_griffin_egg"
+  ]
+}

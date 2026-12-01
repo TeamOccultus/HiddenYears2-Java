@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:crystal_ingot"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:crystal_nugget",
+    "count": 9
+  }
+}

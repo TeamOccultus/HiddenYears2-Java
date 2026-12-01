@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hiddenyears:originite_nugget"
+    }
+  ],
+  "result": {
+    "id": "hiddenyears:originite_ingot"
+  }
+}
