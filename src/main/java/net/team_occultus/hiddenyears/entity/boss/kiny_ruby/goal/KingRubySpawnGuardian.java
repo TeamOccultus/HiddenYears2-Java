@@ -10,18 +10,21 @@ import net.team_occultus.hiddenyears.util.CoolingTimer;
 public class KingRubySpawnGuardian extends Goal {
     private final KingRuby kingRuby;
     private final CoolingTimer timer;
-    public KingRubySpawnGuardian(KingRuby kingRuby, CoolingTimer timer){
+
+    public KingRubySpawnGuardian(KingRuby kingRuby, CoolingTimer timer) {
         this.kingRuby = kingRuby;
-        this.timer=timer;
+        this.timer = timer;
     }
-    private static final int[] offest1 =new int[]{2,-2,0,0};
-    private static final int[] offest2 =new int[]{0,0,2,-2};
+
+    private static final int[] offest1 = new int[]{2, -2, 0, 0};
+    private static final int[] offest2 = new int[]{0, 0, 2, -2};
+
     @Override
-    public void start(){
-        if(kingRuby.getTarget()!=null){
-            timer.reset();
-            BlockPos pos = kingRuby.getOnPos();
-            Level level = kingRuby.level();
+    public void start() {
+        if (this.kingRuby.getTarget() != null) {
+            this.timer.reset();
+            BlockPos pos = this.kingRuby.getOnPos();
+            Level level = this.kingRuby.level();
             for (int i = 0; i < 4; ++i) {
                 RubyGuardian guardian = new RubyGuardian(level);
                 guardian.setPos(pos.offset(offest2[i], 1, offest1[i]).getCenter());
@@ -29,8 +32,9 @@ public class KingRubySpawnGuardian extends Goal {
             }
         }
     }
+
     @Override
     public boolean canUse() {
-        return timer.use();
+        return this.timer.use();
     }
 }

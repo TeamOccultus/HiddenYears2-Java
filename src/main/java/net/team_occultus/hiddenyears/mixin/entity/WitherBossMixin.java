@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(WitherBoss.class)
-public abstract class WitherBossMixin{
+public abstract class WitherBossMixin {
 
 
     @Mutable
@@ -21,15 +21,16 @@ public abstract class WitherBossMixin{
     @Final
     private ServerBossEvent bossEvent;
     @Unique
-    private static final ResourceLocation EMPTY_PROGRESS = ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID,"textures/ui/wither_bar_empty.png");
+    private static final ResourceLocation EMPTY_PROGRESS = ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "textures/ui/wither_bar_empty.png");
     @Unique
-    private static final ResourceLocation FILLED_PROGRESS = ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID,"textures/ui/wither_bar_filled.png");
-    @Inject(method = "<init>",at= @At("RETURN"))
-    public void initBoss(EntityType<? extends WitherBoss> p_31437_, Level p_31438_, CallbackInfo ci){
-        this.bossEvent= (ServerBossEvent) ServerBEBuilder.of(this.bossEvent.getName())
-                .setSizeUV(268,15, ServerBEBuilder.Type.FILLED)
-                .setSizeUV(268,15, ServerBEBuilder.Type.EMPTY)
-                .setTexture(EMPTY_PROGRESS,FILLED_PROGRESS)
+    private static final ResourceLocation FILLED_PROGRESS = ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "textures/ui/wither_bar_filled.png");
+
+    @Inject(method = "<init>", at = @At("RETURN"))
+    public void initBoss(EntityType<? extends WitherBoss> p_31437_, Level p_31438_, CallbackInfo ci) {
+        this.bossEvent = (ServerBossEvent) ServerBEBuilder.of(this.bossEvent.getName())
+                .setSizeUV(268, 15, ServerBEBuilder.Type.FILLED)
+                .setSizeUV(268, 15, ServerBEBuilder.Type.EMPTY)
+                .setTexture(EMPTY_PROGRESS, FILLED_PROGRESS)
                 .offestAuto()
                 .build()
                 .setDarkenScreen(true);

@@ -1,6 +1,5 @@
 package net.team_occultus.hiddenyears;
 
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 

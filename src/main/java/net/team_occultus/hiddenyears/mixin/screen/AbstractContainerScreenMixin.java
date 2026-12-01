@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(AbstractContainerScreen.class)
-public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> extends ScreenMixin{
+public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> extends ScreenMixin {
     @Shadow
     protected int imageHeight;
     @Shadow
@@ -17,7 +17,8 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     @Final
     protected T menu;
 
-    @Shadow public abstract void onClose();
+    @Shadow
+    public abstract void onClose();
 
     @Shadow
     public abstract void renderBackground(GuiGraphics p_295206_, int p_295457_, int p_294596_, float p_296351_);

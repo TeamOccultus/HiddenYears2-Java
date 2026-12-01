@@ -3,24 +3,26 @@ package net.team_occultus.hiddenyears.entity.boss.mutas_warth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 public class MutasWarth extends PathfinderMob {
     public MutasWarth(EntityType<? extends PathfinderMob> type, Level level) {
-        super(type,level);
+        super(type, level);
     }
+
     @Override
     protected void registerGoals() {
         // 优先级0：浮水
@@ -44,7 +46,6 @@ public class MutasWarth extends PathfinderMob {
     }
 
 
-
     @Override
     public void aiStep() {
         super.aiStep();
@@ -63,7 +64,6 @@ public class MutasWarth extends PathfinderMob {
     }
 
 
-
     @Override
     public boolean fireImmune() {
         return true;
@@ -78,7 +78,6 @@ public class MutasWarth extends PathfinderMob {
         }
         return super.hurt(source, amount);
     }
-
 
 
     @Override

@@ -13,15 +13,16 @@ import java.util.Random;
 
 public class WarriorTalent extends HYJobTalent {
     private static final Random random = new Random();
+
     @Override
-    public void hurt(ServerPlayer player, DamageSource source, SetGetter<Float> health, int level,HYJobSkill[] skills) {
+    public void hurt(ServerPlayer player, DamageSource source, SetGetter<Float> health, int level, HYJobSkill[] skills) {
 
     }
 
     @Override
     public void damage(ServerPlayer player, LivingEntity entity, DamageSource source, SetGetter<Float> health, int level, HYJobSkill[] skills) {
-        if(source.getDirectEntity()==source.getEntity() && random.nextInt(10)==5){
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,60,3));
+        if (source.getDirectEntity() == source.getEntity() && random.nextInt(10) == 5) {
+            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 3));
         }
     }
 

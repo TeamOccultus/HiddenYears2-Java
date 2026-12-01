@@ -3,22 +3,27 @@ package net.team_occultus.hiddenyears.mixin_use.boss_event;
 import net.minecraft.resources.ResourceLocation;
 import org.spongepowered.asm.mixin.Unique;
 
-public final class SimpleCustomRenderer implements BossEventCustomRenderer{
+public final class SimpleCustomRenderer implements BossEventCustomRenderer {
     @Unique
-    private ResourceLocation empty$HY =null,filled$HY=null;
+    private ResourceLocation empty$HY = null, filled$HY = null;
+
     @Override
     public ResourceLocation getEmpty$HY() {
         return this.empty$HY;
     }
+
     @Unique
-    private MixinTextureInfo empty1$HY=null,filled1$HY=null;
-    @Unique private boolean isUse$HY =false;
+    private MixinTextureInfo empty1$HY = null, filled1$HY = null;
+    @Unique
+    private boolean isUse$HY = false;
+
     @Override
     public void setUse$HY(boolean isUse) {
-        this.isUse$HY=isUse;
+        this.isUse$HY = isUse;
     }
+
     @Override
-    public boolean isUse$HY(){
+    public boolean isUse$HY() {
         return this.isUse$HY;
     }
 
@@ -29,7 +34,7 @@ public final class SimpleCustomRenderer implements BossEventCustomRenderer{
 
     @Override
     public void setEmptyInfo$HY(MixinTextureInfo info) {
-        this.empty1$HY=info;
+        this.empty1$HY = info;
     }
 
     @Override
@@ -50,7 +55,7 @@ public final class SimpleCustomRenderer implements BossEventCustomRenderer{
 
     @Override
     public void setEmpty$HY(ResourceLocation texture) {
-        this.empty$HY=texture;
+        this.empty$HY = texture;
     }
 
     @Override

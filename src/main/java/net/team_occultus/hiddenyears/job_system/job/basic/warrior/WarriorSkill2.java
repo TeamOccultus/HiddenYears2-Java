@@ -21,30 +21,32 @@ public class WarriorSkill2 extends HYJobSkill {
         this.timer = new CoolingTimer(900);
         this.timerUse = new CoolingTimer(600);
     }
+
     @Override
-    public void useSkill(ServerPlayer player,int lv){
-        timer.reset();
-        timerUse.reset();
+    public void useSkill(ServerPlayer player, int lv) {
+        this.timer.reset();
+        this.timerUse.reset();
         ServerLevel level = player.serverLevel();
-        List<LivingEntity> entities= level.getEntitiesOfClass(LivingEntity.class,AABB.ofSize(player.position(),5,1,5));
+        List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(player.position(), 5, 1, 5));
         entities.remove(player);
-        for(LivingEntity entity:entities){
-            ((HYLivingEntity)entity).defaultHurt(player.damageSources().playerAttack(player),6f);
+        for (LivingEntity entity : entities) {
+            ((HYLivingEntity) entity).defaultHurt(player.damageSources().playerAttack(player), 6f);
         }
-    }
-    @Override
-    public boolean canUse() {
-        return timer.use();
     }
 
     @Override
-    public void damage(ServerPlayer player,LivingEntity livingEntity, DamageSource source, SetGetter<Float> health, int lv) {
-        if(!timerUse.use()){
+    public boolean canUse() {
+        return this.timer.use();
+    }
+
+    @Override
+    public void damage(ServerPlayer player, LivingEntity livingEntity, DamageSource source, SetGetter<Float> health, int lv) {
+        if (!this.timerUse.use()) {
             ServerLevel level = player.serverLevel();
-            List<LivingEntity> entities= level.getEntitiesOfClass(LivingEntity.class,AABB.ofSize(player.position(),8,1,8));
+            List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(player.position(), 8, 1, 8));
             entities.remove(player);
-            for(LivingEntity entity:entities){
-                ((HYLivingEntity)entity).defaultHurt(player.damageSources().playerAttack(player),lv*0.8f);
+            for (LivingEntity entity : entities) {
+                ((HYLivingEntity) entity).defaultHurt(player.damageSources().playerAttack(player), lv * 0.8f);
             }
         }
     }

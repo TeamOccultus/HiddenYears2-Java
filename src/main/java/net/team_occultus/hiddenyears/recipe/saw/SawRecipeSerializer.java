@@ -27,17 +27,17 @@ public class SawRecipeSerializer implements RecipeSerializer<SawRecipe> {
 
         @Override
         public <T> DataResult<SawRecipe> decode(DynamicOps<T> ops, MapLike<T> input) {
-            AmountData amount = AmountData.CODEC.decode(ops,input.get("amount")).getOrThrow().getFirst();
+            AmountData amount = AmountData.CODEC.decode(ops, input.get("amount")).getOrThrow().getFirst();
             Block ingredient = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(ops.getStringValue(input.get("ingredient")).getOrThrow()));
-            ItemStack item =new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(ops.getStringValue(input.get("output")).getOrThrow())));
-            return DataResult.success(new SawRecipe(ingredient,item,amount.mix(),amount.max()));
+            ItemStack item = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(ops.getStringValue(input.get("output")).getOrThrow())));
+            return DataResult.success(new SawRecipe(ingredient, item, amount.mix(), amount.max()));
         }
 
         @Override
         public <T> RecordBuilder<T> encode(SawRecipe input, DynamicOps<T> ops, RecordBuilder<T> prefix) {
-            prefix.add(ops.createString("amount"),AmountData.CODEC.encodeStart(ops,new AmountData(input.min, input.max)));
-            prefix.add(ops.createString("ingredient"),ops.createString(BuiltInRegistries.BLOCK.getKey(input.block).toString()));
-            prefix.add(ops.createString("output"),ops.createString(BuiltInRegistries.ITEM.getKey(input.output.getItem()).toString()));
+            prefix.add(ops.createString("amount"), AmountData.CODEC.encodeStart(ops, new AmountData(input.min(), input.max())));
+            prefix.add(ops.createString("ingredient"), ops.createString(BuiltInRegistries.BLOCK.getKey(input.block()).toString()));
+            prefix.add(ops.createString("output"), ops.createString(BuiltInRegistries.ITEM.getKey(input.output().getItem()).toString()));
             return prefix;
         }
     };
@@ -46,25 +46,27 @@ public class SawRecipeSerializer implements RecipeSerializer<SawRecipe> {
     public MapCodec<SawRecipe> codec() {
         return MAP_CODEC;
     }
-    public static final StreamCodec<RegistryFriendlyByteBuf,SawRecipe> STREAM_CODEC= new StreamCodec<>() {
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SawRecipe> STREAM_CODEC = new StreamCodec<>() {
         @Override
         public SawRecipe decode(RegistryFriendlyByteBuf buf) {
             Block block = RecipeUtil.BLOCK.fromNetworkBlock(buf);
-            ItemStack output = !buf.readBoolean()?ItemStack.STREAM_CODEC.decode(buf):ItemStack.EMPTY;
-            int min = buf.readInt(),max=buf.readInt();
-            return new SawRecipe(block,output,min,max);
+            ItemStack output = !buf.readBoolean() ? ItemStack.STREAM_CODEC.decode(buf) : ItemStack.EMPTY;
+            int min = buf.readInt(), max = buf.readInt();
+            return new SawRecipe(block, output, min, max);
         }
 
         @Override
         public void encode(RegistryFriendlyByteBuf buf, SawRecipe recipe) {
-            RecipeUtil.BLOCK.toNetworkBlock(recipe.block,buf);
-            boolean empty = recipe.output.isEmpty();
+            RecipeUtil.BLOCK.toNetworkBlock(recipe.block(), buf);
+            boolean empty = recipe.output().isEmpty();
             buf.writeBoolean(empty);
-            if(!empty)ItemStack.STREAM_CODEC.encode(buf,recipe.output);
-            buf.writeInt(recipe.min);
-            buf.writeInt(recipe.max);
+            if (!empty) ItemStack.STREAM_CODEC.encode(buf, recipe.output());
+            buf.writeInt(recipe.min());
+            buf.writeInt(recipe.max());
         }
     };
+
     @Override
     public StreamCodec<RegistryFriendlyByteBuf, SawRecipe> streamCodec() {
         return STREAM_CODEC;

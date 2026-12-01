@@ -10,22 +10,27 @@ import net.team_occultus.hiddenyears.util.SetGetter;
 public class WarriorSkill1 extends HYJobSkill {
     private final CoolingTimer timer;
     private final CoolingTimer timerUse;
-    public WarriorSkill1(){
-        this.timer=new CoolingTimer(200);
-        this.timerUse=new CoolingTimer(160);
+
+    public WarriorSkill1() {
+        this.timer = new CoolingTimer(200);
+        this.timerUse = new CoolingTimer(160);
     }
+
     @Override
     public void damage(ServerPlayer player, LivingEntity entity, DamageSource source, SetGetter<Float> health, int level) {
-        if (!timerUse.use()) {
-            health.set(health.get()+level*0.6f);
+        if (!this.timerUse.use()) {
+            health.set(health.get() + level * 0.6f);
         }
     }
-    public void useSkill(ServerPlayer player,int level){
-        timer.reset();
-        timerUse.reset();
-    }
+
     @Override
-    public boolean canUse(){
-        return timer.use();
+    public void useSkill(ServerPlayer player, int level) {
+        this.timer.reset();
+        this.timerUse.reset();
+    }
+
+    @Override
+    public boolean canUse() {
+        return this.timer.use();
     }
 }

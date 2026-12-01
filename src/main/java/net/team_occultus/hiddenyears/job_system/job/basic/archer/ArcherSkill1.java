@@ -6,15 +6,19 @@ import net.team_occultus.hiddenyears.util.CoolingTimer;
 
 public class ArcherSkill1 extends HYJobSkill {
     private final CoolingTimer timer;
-    public ArcherSkill1(){
-        this.timer=new CoolingTimer(200);
+
+    public ArcherSkill1() {
+        this.timer = new CoolingTimer(200);
     }
-    public void useSkill(ServerPlayer player,int level){
-        timer.reset();
-        player.setHealth(player.getHealth()+level*1.2f);
-    }
+
     @Override
-    public boolean canUse(){
-        return timer.use();
+    public void useSkill(ServerPlayer player, int level) {
+        this.timer.reset();
+        player.setHealth(player.getHealth() + level * 1.2f);
+    }
+
+    @Override
+    public boolean canUse() {
+        return this.timer.use();
     }
 }

@@ -16,24 +16,27 @@ public class ArcherSkill2 extends HYJobSkill {
     public ArcherSkill2() {
         this.timer = new CoolingTimer(240);
     }
+
     @Override
-    public void useSkill(ServerPlayer player,int lv){
-        timer.reset();
-        this.use=true;
+    public void useSkill(ServerPlayer player, int lv) {
+        this.timer.reset();
+        this.use = true;
 
     }
+
     @Override
     public boolean canUse() {
-        return timer.use();
+        return this.timer.use();
     }
-    private boolean use=false;
+
+    private boolean use = false;
 
     @Override
-    public void damage(ServerPlayer player,LivingEntity livingEntity, DamageSource source, SetGetter<Float> health, int lv) {
-        if(use&&source.getDirectEntity()!=source.getEntity()){
-            livingEntity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,160,2));
-            health.set(health.get()+lv*1.8f);
-            this.use=false;
+    public void damage(ServerPlayer player, LivingEntity livingEntity, DamageSource source, SetGetter<Float> health, int lv) {
+        if (this.use && source.getDirectEntity() != source.getEntity()) {
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 2));
+            health.set(health.get() + lv * 1.8f);
+            this.use = false;
         }
     }
 

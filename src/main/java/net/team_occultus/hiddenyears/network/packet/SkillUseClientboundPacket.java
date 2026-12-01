@@ -9,19 +9,13 @@ import net.neoforged.neoforge.network.handling.IPayloadHandler;
 import net.team_occultus.hiddenyears.mixin_use.job.HYJobOcc;
 import net.team_occultus.hiddenyears.network.HYPacketTypes;
 
-public class SkillUseClientboundPacket implements CustomPacketPayload{
-    private final int index;
-    public SkillUseClientboundPacket(int index){
-        this.index=index;
-    }
+public record SkillUseClientboundPacket(int index) implements CustomPacketPayload {
 
-    public int getIndex() {
-        return index;
-    }
-    public static final StreamCodec<FriendlyByteBuf,SkillUseClientboundPacket> STREAM_CODEC;
+    public static final StreamCodec<FriendlyByteBuf, SkillUseClientboundPacket> STREAM_CODEC;
     public static final IPayloadHandler<SkillUseClientboundPacket> HANDLER;
-    static{
-        STREAM_CODEC= new StreamCodec<>() {
+
+    static {
+        STREAM_CODEC = new StreamCodec<>() {
             @Override
             public SkillUseClientboundPacket decode(FriendlyByteBuf byteBuf) {
                 return new SkillUseClientboundPacket(byteBuf.readInt());
@@ -32,14 +26,15 @@ public class SkillUseClientboundPacket implements CustomPacketPayload{
                 buf.writeInt(packet.index);
             }
         };
-        HANDLER= (packet, iPayloadContext) -> {
-              SkillUseClientboundPacket.handle(iPayloadContext,packet);
+        HANDLER = (packet, iPayloadContext) -> {
+            handle(iPayloadContext, packet);
         };
     }
-    public static void handle(IPayloadContext context, SkillUseClientboundPacket packet){
-        context.enqueueWork(()->{
-            Player player= context.player();
-            HYJobOcc occupation = (HYJobOcc)player;
+
+    public static void handle(IPayloadContext context, SkillUseClientboundPacket packet) {
+        context.enqueueWork(() -> {
+            Player player = context.player();
+            HYJobOcc occupation = (HYJobOcc) player;
             occupation.useSkill(packet.index);
         });
     }

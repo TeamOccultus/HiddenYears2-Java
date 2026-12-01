@@ -3,8 +3,8 @@ package net.team_occultus.hiddenyears.recipe.crusher;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.team_occultus.hiddenyears.register.recipe.HYRecipeSerializer;
-import net.team_occultus.hiddenyears.register.recipe.HYRecipeType;
+import net.team_occultus.hiddenyears.registry.HYRecipeSerializers;
+import net.team_occultus.hiddenyears.registry.HYRecipeTypes;
 import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
 import org.jetbrains.annotations.NotNull;
 
@@ -12,11 +12,11 @@ public record CrusherRecipe(Item ingredient, Item output, int amount) implements
 
     @Override
     public @NotNull RecipeSerializer<?> getSerializer() {
-        return HYRecipeSerializer.CrusherRecipeSerializer.get();
+        return HYRecipeSerializers.CRUSHER.get();
     }
 
     @Override
     public @NotNull RecipeType<?> getType() {
-        return HYRecipeType.CrusherRecipeType.get();
+        return HYRecipeTypes.CRUSHER.get();
     }
 }

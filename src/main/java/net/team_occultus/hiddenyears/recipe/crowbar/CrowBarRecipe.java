@@ -4,27 +4,19 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
-import net.team_occultus.hiddenyears.register.recipe.HYRecipeSerializer;
-import net.team_occultus.hiddenyears.register.recipe.HYRecipeType;
+import net.team_occultus.hiddenyears.registry.HYRecipeSerializers;
+import net.team_occultus.hiddenyears.registry.HYRecipeTypes;
 import net.team_occultus.hiddenyears.util.recipe.QuickRecipe;
 
-public class CrowBarRecipe implements QuickRecipe{
-    public final Block block;
-    public final ItemStack output;
-    public final int max,min;
-    public CrowBarRecipe(Block block, ItemStack output, int min, int max){
-        this.block = block;
-        this.output =output;
-        this.min =min;
-        this.max=max;
-    }
+public record CrowBarRecipe(Block block, ItemStack output, int min, int max) implements QuickRecipe {
+
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return HYRecipeSerializer.CrowBarRecipeSerializer.get();
+        return HYRecipeSerializers.CROWBAR.get();
     }
 
     @Override
     public RecipeType<?> getType() {
-        return HYRecipeType.CrowBarRecipeType.get();
+        return HYRecipeTypes.CROWBAR.get();
     }
 }

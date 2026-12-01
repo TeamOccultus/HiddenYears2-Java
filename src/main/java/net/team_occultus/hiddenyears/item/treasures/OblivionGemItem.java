@@ -9,19 +9,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.team_occultus.hiddenyears.job_system.HYJobType;
 import net.team_occultus.hiddenyears.mixin_use.HYServerPlayer;
-import net.team_occultus.hiddenyears.register.item.HYTreasureItems;
+import net.team_occultus.hiddenyears.registry.HYItems;
 
-public class OblivionGemItem extends Item{
+public class OblivionGemItem extends Item {
     public OblivionGemItem(Item.Properties properties) {
         super(properties.stacksTo(1));
     }
+
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand result){
-        if(player instanceof ServerPlayer serverPlayer){
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand result) {
+        if (player instanceof ServerPlayer serverPlayer) {
             HYServerPlayer hyPlayer = (HYServerPlayer) serverPlayer;
-            hyPlayer.setJobType(HYJobType.EMPTY_JOB,false);
-            serverPlayer.addItem(new ItemStack(HYTreasureItems.TravelGemItem.get()));
+            hyPlayer.setJobType(HYJobType.EMPTY_JOB, false);
+            serverPlayer.addItem(new ItemStack(HYItems.TRAVEL_GEM_ITEM.get()));
         }
-        return InteractionResultHolder.sidedSuccess(ItemStack.EMPTY,level.isClientSide);
+        return InteractionResultHolder.sidedSuccess(ItemStack.EMPTY, level.isClientSide);
     }
 }

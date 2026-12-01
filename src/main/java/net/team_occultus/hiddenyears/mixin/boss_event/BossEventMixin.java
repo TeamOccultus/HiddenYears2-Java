@@ -9,20 +9,26 @@ import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(BossEvent.class)
 public abstract class BossEventMixin implements BossEventCustomRenderer {
-    @Unique private ResourceLocation empty$HY =null,filled$HY=null;
+    @Unique
+    private ResourceLocation empty$HY = null, filled$HY = null;
+
     @Override
     public ResourceLocation getEmpty$HY() {
         return this.empty$HY;
     }
+
     @Unique
-    private MixinTextureInfo empty1$HY=null,filled1$HY=null;
-    @Unique private boolean isUse$HY =false;
+    private MixinTextureInfo empty1$HY = null, filled1$HY = null;
+    @Unique
+    private boolean isUse$HY = false;
+
     @Override
     public void setUse$HY(boolean isUse) {
-        this.isUse$HY=isUse;
+        this.isUse$HY = isUse;
     }
+
     @Override
-    public boolean isUse$HY(){
+    public boolean isUse$HY() {
         return this.isUse$HY;
     }
 
@@ -33,7 +39,7 @@ public abstract class BossEventMixin implements BossEventCustomRenderer {
 
     @Override
     public void setEmptyInfo$HY(MixinTextureInfo info) {
-        this.empty1$HY=info;
+        this.empty1$HY = info;
     }
 
     @Override
@@ -54,7 +60,7 @@ public abstract class BossEventMixin implements BossEventCustomRenderer {
 
     @Override
     public void setEmpty$HY(ResourceLocation texture) {
-        this.empty$HY=texture;
+        this.empty$HY = texture;
     }
 
     @Override

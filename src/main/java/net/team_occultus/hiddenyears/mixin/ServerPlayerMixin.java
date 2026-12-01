@@ -23,81 +23,97 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ServerPlayer.class)
-@Implements(@Interface(prefix = "hy$",iface = HYServerPlayer.class))
-public abstract class ServerPlayerMixin extends LivingEntityMixin{
+@Implements(@Interface(prefix = "hy$", iface = HYServerPlayer.class))
+public abstract class ServerPlayerMixin extends LivingEntityMixin {
     @Shadow
     public abstract void sendSystemMessage(Component mesage);
 
+    @Override
     @Shadow
     public abstract boolean hurt(DamageSource p_9037_, float p_9038_);
 
     @Unique
     private FloatSetGetter hy$healthAccessor;
     @Unique
-    private int hy$coin =0;
-    @Inject(method = "<init>",at=@At("RETURN"))
-    public void initPlayer(MinecraftServer server, ServerLevel level, GameProfile gameProfile, ClientInformation clientInformation, CallbackInfo ci){
+    private int hy$coin = 0;
+
+    @Inject(method = "<init>", at = @At("RETURN"))
+    public void initPlayer(MinecraftServer server, ServerLevel level, GameProfile gameProfile, ClientInformation clientInformation, CallbackInfo ci) {
         this.hy$healthAccessor = new FloatSetGetter();
     }
-    public void hy$setJobType(HYJobType type,boolean message){
-        this.hy$job =new HYJob(type,(ServerPlayer) (Object)this);
-        if(message){
+
+    public void hy$setJobType(HYJobType type, boolean message) {
+        this.hy$job = new HYJob(type, (ServerPlayer) (Object) this);
+        if (message) {
             this.sendSystemMessage(Component.translatable("message.hiddenyears.job_set1", type.getStringName()));
         }
     }
 
-    public HYJob hy$getJob(){
+    public HYJob hy$getJob() {
         return this.hy$job;
     }
-    public void hy$useSkill(int index){
+
+    public void hy$useSkill(int index) {
         this.hy$job.useSkill(index);
     }
-    public int hy$getCoin(){
-       return this.hy$coin;
+
+    public int hy$getCoin() {
+        return this.hy$coin;
     }
-    public void hy$sendCoinCountMessage(){
-        this.sendSystemMessage(Component.translatable("message.hiddenyears.coin_tip1",this.hy$coin));
+
+    public void hy$sendCoinCountMessage() {
+        this.sendSystemMessage(Component.translatable("message.hiddenyears.coin_tip1", this.hy$coin));
     }
-    @Inject(method = "tick",at=@At("RETURN"))
-    public void tickPlayer(CallbackInfo ci){
+
+    @Inject(method = "tick", at = @At("RETURN"))
+    public void tickPlayer(CallbackInfo ci) {
         this.hy$job.tick();
     }
-    public void hy$reduceCoin(int count){
-        this.hy$coin -=count;
+
+    public void hy$reduceCoin(int count) {
+        this.hy$coin -= count;
     }
-    public void hy$addCoin(int count){
-        this.hy$coin +=count;
+
+    public void hy$addCoin(int count) {
+        this.hy$coin += count;
     }
-    public void hy$setCoin(int count){
-       this.hy$coin =count;
+
+    public void hy$setCoin(int count) {
+        this.hy$coin = count;
     }
-    @ModifyVariable(method = "hurt", at = @At("HEAD"),index = 2,argsOnly = true)
-    public float hurt2(float health, DamageSource source){
-            if (this.hy$job.getTalent() != null) {
-                this.hy$healthAccessor.set(health);
-                this.hy$job.getTalent().hurt((ServerPlayer) (Object) this, source, this.hy$healthAccessor, hy$job.getLevel(),this.hy$job.skills);
-                return this.hy$healthAccessor.get();
-            }
-            this.hy$job.hurtEvent((ServerPlayer) (Object) this, source, this.hy$healthAccessor, hy$job.getLevel());
+
+    @Override
+    @ModifyVariable(method = "hurt", at = @At("HEAD"), index = 2, argsOnly = true)
+    public float hurt2(float health, DamageSource source) {
+        if (this.hy$job.getTalent() != null) {
+            this.hy$healthAccessor.set(health);
+            this.hy$job.getTalent().hurt((ServerPlayer) (Object) this, source, this.hy$healthAccessor, this.hy$job.getLevel(), this.hy$job.skills);
+            return this.hy$healthAccessor.get();
+        }
+        this.hy$job.hurtEvent((ServerPlayer) (Object) this, source, this.hy$healthAccessor, this.hy$job.getLevel());
         return health;
     }
+
     @Unique
-    private HYJob hy$job =new HYJob(HYJobType.EMPTY_JOB,(ServerPlayer) (Object)this);
-    @Inject(method = "addAdditionalSaveData",at=@At("RETURN"))
-    public void save(CompoundTag tag, CallbackInfo ci){
-        CompoundTag hyTag = SafeTagUtil.getCompound(SafeTagUtil.getCompound(tag,"NeoForgeData"),HiddenYears.MODID);
+    private HYJob hy$job = new HYJob(HYJobType.EMPTY_JOB, (ServerPlayer) (Object) this);
+
+    @Inject(method = "addAdditionalSaveData", at = @At("RETURN"))
+    public void save(CompoundTag tag, CallbackInfo ci) {
+        CompoundTag hyTag = SafeTagUtil.getCompound(SafeTagUtil.getCompound(tag, "NeoForgeData"), HiddenYears.MOD_ID);
         hyTag.putString("job", this.hy$job.getType().getId().toString());
-        hyTag.putInt("level",this.hy$job.getLevel());
-        hyTag.putInt("coin",this.hy$coin);
+        hyTag.putInt("level", this.hy$job.getLevel());
+        hyTag.putInt("coin", this.hy$coin);
     }
+
     @Unique
     private final SafeTag hy$tagPool = new SafeTag();
-    @Inject(method = "readAdditionalSaveData",at=@At("RETURN"))
-    public void read(CompoundTag tag, CallbackInfo ci){
-        CompoundTag hyTag=SafeTagUtil.getCompound(SafeTagUtil.getCompound(tag,"NeoForgeData"),HiddenYears.MODID);
-        hy$tagPool.setCompoundTag(hyTag);
-        ResourceLocation id = ResourceLocation.parse(hy$tagPool.getString("job",HYJobType.EMPTY_JOB.getId().toString()));
-        this.hy$job = new HYJob(HYJobType.getOType(id), (ServerPlayer) (Object) this, hy$tagPool.getInt("level"));
-        this.hy$coin = hy$tagPool.getInt("coin");
+
+    @Inject(method = "readAdditionalSaveData", at = @At("RETURN"))
+    public void read(CompoundTag tag, CallbackInfo ci) {
+        CompoundTag hyTag = SafeTagUtil.getCompound(SafeTagUtil.getCompound(tag, "NeoForgeData"), HiddenYears.MOD_ID);
+        this.hy$tagPool.setCompoundTag(hyTag);
+        ResourceLocation id = ResourceLocation.parse(this.hy$tagPool.getString("job", HYJobType.EMPTY_JOB.getId().toString()));
+        this.hy$job = new HYJob(HYJobType.getOType(id), (ServerPlayer) (Object) this, this.hy$tagPool.getInt("level"));
+        this.hy$coin = this.hy$tagPool.getInt("coin");
     }
 }

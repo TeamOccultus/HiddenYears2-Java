@@ -12,26 +12,28 @@ import net.team_occultus.hiddenyears.util.CoolingTimer;
 public class KingRubyPastLighting extends Goal {
     private final KingRuby kingRuby;
     private final CoolingTimer timer;
-    public KingRubyPastLighting(KingRuby kingRuby, CoolingTimer timer){
+
+    public KingRubyPastLighting(KingRuby kingRuby, CoolingTimer timer) {
         this.kingRuby = kingRuby;
-        this.timer=timer;
+        this.timer = timer;
     }
 
     @Override
-    public void start(){
-            LivingEntity entity = kingRuby.getTarget();
-            if(entity!=null){
-                timer.reset();
-                Level level = kingRuby.level();
-                entity.sendSystemMessage(Component.translatable("message.hiddenyears.boss.king_of_ruby.past_lightning"));
-                LightningBolt lightningBolt = new LightningBolt(EntityType.LIGHTNING_BOLT, level);
-                lightningBolt.setPos(entity.position());
-                level.addFreshEntity(lightningBolt);
-            }
+    public void start() {
+        LivingEntity entity = this.kingRuby.getTarget();
+        if (entity != null) {
+            this.timer.reset();
+            Level level = this.kingRuby.level();
+            entity.sendSystemMessage(Component.translatable("message.hiddenyears.boss.king_of_ruby.past_lightning"));
+            LightningBolt lightningBolt = new LightningBolt(EntityType.LIGHTNING_BOLT, level);
+            lightningBolt.setPos(entity.position());
+            level.addFreshEntity(lightningBolt);
+        }
 
     }
+
     @Override
     public boolean canUse() {
-        return timer.use();
+        return this.timer.use();
     }
 }

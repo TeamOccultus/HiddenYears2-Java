@@ -9,44 +9,49 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.team_occultus.hiddenyears.mixin_use.HYArrowControl;
-import net.team_occultus.hiddenyears.register.item.HYWeaponItems;
+import net.team_occultus.hiddenyears.registry.HYItems;
 
 import java.util.Random;
 
 public class DayLightArrow extends AbstractArrow {
     private static final Random randomBaseDamage = new Random();
+
     public DayLightArrow(EntityType<? extends AbstractArrow> type, Level level) {
         super(type, level);
-        this.setBaseDamage(randomBaseDamage.nextDouble(3)+3);
-        HYArrowControl control=  ((HYArrowControl)this);
-        control.setCritScope(11,2);
+        this.setBaseDamage(randomBaseDamage.nextDouble(3) + 3);
+        HYArrowControl control = ((HYArrowControl) this);
+        control.setCritScope(11, 2);
     }
+
     @Override
-    public void tick(){
+    public void tick() {
         super.tick();
-        if(this.isInLava()){
+        if (this.isInLava()) {
             this.discard();
         }
     }
 
-    protected void doPostHurtEffects(LivingEntity entity){
+    @Override
+    protected void doPostHurtEffects(LivingEntity entity) {
         super.doPostHurtEffects(entity);
-        if(!entity.fireImmune()){
+        if (!entity.fireImmune()) {
             entity.igniteForSeconds(5f);
         }
     }
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return HYWeaponItems.DAY_LIGHT_ARROW.get().getDefaultInstance();
+        return HYItems.DAY_LIGHT_ARROW.get().getDefaultInstance();
     }
 
-    public static class Renderer extends ArrowRenderer<DayLightArrow>{
+    public static class Renderer extends ArrowRenderer<DayLightArrow> {
 
         public Renderer(EntityRendererProvider.Context context) {
             super(context);
         }
+
         private static final ResourceLocation TEXTURE_LOCATION = ResourceLocation.parse("hiddenyears:textures/entity/daylight_arrow.png");
+
         @Override
         public ResourceLocation getTextureLocation(DayLightArrow dayLightArrow) {
             return TEXTURE_LOCATION;

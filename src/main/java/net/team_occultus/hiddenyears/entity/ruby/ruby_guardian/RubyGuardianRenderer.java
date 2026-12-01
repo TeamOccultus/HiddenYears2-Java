@@ -8,7 +8,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.team_occultus.hiddenyears.HiddenYears;
 
 public class RubyGuardianRenderer extends MobRenderer<RubyGuardian, IllagerModel<RubyGuardian>> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(HiddenYears.MODID, "textures/entity/ruby_guardian.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(HiddenYears.MOD_ID, "textures/entity/ruby_guardian.png");
+
     public RubyGuardianRenderer(EntityRendererProvider.Context pContext) {
         super(pContext, new IllagerModel<>(pContext.bakeLayer(ModelLayers.PILLAGER)), 0.5f);
     }

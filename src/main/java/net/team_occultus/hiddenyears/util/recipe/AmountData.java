@@ -15,18 +15,18 @@ public record AmountData(int mix, int max) {
 
         @Override
         public <T> DataResult<T> encode(AmountData amountData, DynamicOps<T> ops, T t) {
-            T amount= ops.createMap(Map.of(
+            T amount = ops.createMap(Map.of(
                     ops.createString("min"), ops.createInt(amountData.mix),
-                    ops.createString("max"),ops.createInt(amountData.max)));
+                    ops.createString("max"), ops.createInt(amountData.max)));
             return DataResult.success(amount);
         }
 
         @Override
         public <T> DataResult<Pair<AmountData, T>> decode(DynamicOps<T> dynamicOps, T t) {
-            MapLike<T> map= dynamicOps.getMap(t).getOrThrow();
+            MapLike<T> map = dynamicOps.getMap(t).getOrThrow();
             int max = dynamicOps.getNumberValue(map.get(dynamicOps.createString("max"))).getOrThrow().intValue();
             int min = dynamicOps.getNumberValue(map.get(dynamicOps.createString("min"))).getOrThrow().intValue();
-            return DataResult.success(new Pair<>(new AmountData(min,max),t));
+            return DataResult.success(new Pair<>(new AmountData(min, max), t));
         }
     };
 }

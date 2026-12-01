@@ -4,16 +4,18 @@ import net.team_occultus.hiddenyears.util.SetGetter;
 
 public class SetterGetter<T> implements SetGetter<T> {
     private T value;
-    public SetterGetter(T value){
-        this.value =value;
+
+    public SetterGetter(T value) {
+        this.value = value;
     }
+
     @Override
     public T get() {
-        return value;
+        return this.value;
     }
 
     @Override
     public void set(T value) {
-        this.value=value;
+        this.value = value;
     }
 }

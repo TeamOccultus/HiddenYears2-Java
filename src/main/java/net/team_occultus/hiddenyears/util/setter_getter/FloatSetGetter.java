@@ -4,19 +4,22 @@ import net.team_occultus.hiddenyears.util.SetGetter;
 
 public class FloatSetGetter implements SetGetter<Float> {
     private float value;
-    public FloatSetGetter(float value){
-        this.value =value;
+
+    public FloatSetGetter(float value) {
+        this.value = value;
     }
-    public FloatSetGetter(){
-        this.value =0;
+
+    public FloatSetGetter() {
+        this.value = 0;
     }
+
     @Override
     public Float get() {
-        return value;
+        return this.value;
     }
 
     @Override
     public void set(Float value) {
-        this.value=value;
+        this.value = value;
     }
 }

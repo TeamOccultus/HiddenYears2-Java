@@ -12,16 +12,18 @@ import net.team_occultus.hiddenyears.mixin_use.HYServerPlayer;
 
 public class DecisionGemVItem extends Item {
     private final HYJobType jobType;
+
     public DecisionGemVItem(Properties properties, HYJobType jobType) {
         super(properties.stacksTo(1));
-        this.jobType =jobType;
+        this.jobType = jobType;
     }
+
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand result){
-        if(player instanceof ServerPlayer serverPlayer){
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand result) {
+        if (player instanceof ServerPlayer serverPlayer) {
             HYServerPlayer hyPlayer = (HYServerPlayer) serverPlayer;
-            hyPlayer.setJobType(jobType,true);
+            hyPlayer.setJobType(this.jobType, true);
         }
-        return InteractionResultHolder.sidedSuccess(ItemStack.EMPTY,level.isClientSide);
+        return InteractionResultHolder.sidedSuccess(ItemStack.EMPTY, level.isClientSide);
     }
 }

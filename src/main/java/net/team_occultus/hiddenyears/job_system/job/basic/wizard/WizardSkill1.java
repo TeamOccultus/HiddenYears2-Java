@@ -16,27 +16,32 @@ import java.util.List;
 public class WizardSkill1 extends HYJobSkill {
     private final CoolingTimer timer;
     private final CoolingTimer timerUse;
-    public WizardSkill1(){
-        this.timer=new CoolingTimer(200);
-        this.timerUse=new CoolingTimer(160);
+
+    public WizardSkill1() {
+        this.timer = new CoolingTimer(200);
+        this.timerUse = new CoolingTimer(160);
     }
+
     @Override
     public void damage(ServerPlayer player, LivingEntity livingEntity, DamageSource source, SetGetter<Float> health, int lv) {
-        if (!timerUse.use() && source.is(DamageTypes.MAGIC)) {
+        if (!this.timerUse.use() && source.is(DamageTypes.MAGIC)) {
             ServerLevel level = player.serverLevel();
-            List<LivingEntity> entities= level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(player.position(),5,1,5));
+            List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(player.position(), 5, 1, 5));
             entities.remove(player);
-            for(LivingEntity entity:entities){
-                ((HYLivingEntity)entity).defaultHurt(player.damageSources().playerAttack(player),lv*1.2f);
+            for (LivingEntity entity : entities) {
+                ((HYLivingEntity) entity).defaultHurt(player.damageSources().playerAttack(player), lv * 1.2f);
             }
         }
     }
-    public void useSkill(ServerPlayer player,int level){
-        timer.reset();
-        timerUse.reset();
-    }
+
     @Override
-    public boolean canUse(){
-        return timer.use();
+    public void useSkill(ServerPlayer player, int level) {
+        this.timer.reset();
+        this.timerUse.reset();
+    }
+
+    @Override
+    public boolean canUse() {
+        return this.timer.use();
     }
 }

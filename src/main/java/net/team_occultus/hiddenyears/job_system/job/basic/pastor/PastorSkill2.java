@@ -20,32 +20,37 @@ public class PastorSkill2 extends HYJobSkill {
     public PastorSkill2() {
         this.timer = new CoolingTimer(600);
     }
+
     @Override
-    public void useSkill(ServerPlayer player,int lv){
-        timer.reset();
-        this.use=true;
+    public void useSkill(ServerPlayer player, int lv) {
+        this.timer.reset();
+        this.use = true;
         ServerLevel level = player.serverLevel();
-        List<Player> entities= level.getEntitiesOfClass(Player.class, AABB.ofSize(player.position(),8,1,8));
+        List<Player> entities = level.getEntitiesOfClass(Player.class, AABB.ofSize(player.position(), 8, 1, 8));
         entities.remove(player);
-        for(Player entity:entities){
-            entity.setHealth(entity.getHealth()+lv*2.5f);
+        for (Player entity : entities) {
+            entity.setHealth(entity.getHealth() + lv * 2.5f);
         }
     }
+
     @Override
     public boolean canUse() {
-        return timer.use();
+        return this.timer.use();
     }
-    private boolean use=false;
+
+    private boolean use = false;
+
     @Override
-    public void tick(ServerPlayer player, int lv, HYJobTalent talent1){
-        if(this.use){
+    public void tick(ServerPlayer player, int lv, HYJobTalent talent1) {
+        if (this.use) {
             PastorTalent talent = (PastorTalent) talent1;
             talent.timer.reset();
-            this.use=false;
+            this.use = false;
         }
     }
+
     @Override
-    public void damage(ServerPlayer player,LivingEntity livingEntity, DamageSource source, SetGetter<Float> health, int lv) {
+    public void damage(ServerPlayer player, LivingEntity livingEntity, DamageSource source, SetGetter<Float> health, int lv) {
     }
 
 

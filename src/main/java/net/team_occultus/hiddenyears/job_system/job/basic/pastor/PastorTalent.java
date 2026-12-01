@@ -12,16 +12,17 @@ import java.util.Random;
 public class PastorTalent extends HYJobTalent {
     private final Random random = new Random();
     public final CoolingTimer timer;
-    public PastorTalent(){
-        this.timer=new CoolingTimer(100);
-    }
-    @Override
-    public void hurt(ServerPlayer player, DamageSource source, SetGetter<Float> health, int level, HYJobSkill[] skills) {
-        if(!timer.use()&&random.nextInt(100)%2==0){
-            player.setHealth(player.getHealth()+level*0.8f);
-        }
+
+    public PastorTalent() {
+        this.timer = new CoolingTimer(100);
     }
 
+    @Override
+    public void hurt(ServerPlayer player, DamageSource source, SetGetter<Float> health, int level, HYJobSkill[] skills) {
+        if (!this.timer.use() && this.random.nextInt(100) % 2 == 0) {
+            player.setHealth(player.getHealth() + level * 0.8f);
+        }
+    }
 
 
 }

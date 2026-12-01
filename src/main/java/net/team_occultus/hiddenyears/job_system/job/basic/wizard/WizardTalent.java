@@ -15,9 +15,9 @@ public class WizardTalent extends HYJobTalent {
     }
 
     @Override
-    public void damage(ServerPlayer player, LivingEntity entity, DamageSource source, SetGetter<Float> health, int level,HYJobSkill[] skills) {
-        if(source.is(DamageTypes.MAGIC)){
-            health.set(health.get()+level*0.6f);
+    public void damage(ServerPlayer player, LivingEntity entity, DamageSource source, SetGetter<Float> health, int level, HYJobSkill[] skills) {
+        if (source.is(DamageTypes.MAGIC)) {
+            health.set(health.get() + level * 0.6f);
         }
     }
 }

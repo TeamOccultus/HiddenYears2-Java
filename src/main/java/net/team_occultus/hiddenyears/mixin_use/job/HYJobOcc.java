@@ -4,7 +4,9 @@ import net.team_occultus.hiddenyears.job_system.HYJob;
 import net.team_occultus.hiddenyears.job_system.HYJobType;
 
 public interface HYJobOcc {
-    void setJobType(HYJobType type,boolean message);
+    void setJobType(HYJobType type, boolean message);
+
     HYJob getJob();
+
     void useSkill(int index);
 }

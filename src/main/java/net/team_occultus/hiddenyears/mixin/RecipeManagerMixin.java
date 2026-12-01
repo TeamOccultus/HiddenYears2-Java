@@ -11,12 +11,12 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(RecipeManager.class)
-@Implements(value=@Interface(iface=HYRMangerGet.class,prefix = "hy$"))
+@Implements(value = @Interface(iface = HYRMangerGet.class, prefix = "hy$"))
 public abstract class RecipeManagerMixin {
     @Shadow
     private Multimap<RecipeType<?>, RecipeHolder<?>> byType;
 
-    public Multimap<RecipeType<?>, RecipeHolder<?>> hy$getByType(){
+    public Multimap<RecipeType<?>, RecipeHolder<?>> hy$getByType() {
         return this.byType;
     }
 }

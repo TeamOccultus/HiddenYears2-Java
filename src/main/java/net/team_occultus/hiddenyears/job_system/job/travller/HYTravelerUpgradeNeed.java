@@ -7,8 +7,8 @@ import net.team_occultus.hiddenyears.mixin_use.HYServerPlayer;
 public class HYTravelerUpgradeNeed implements HYUpgradeNeed {
     @Override
     public boolean canUpgrade(ServerPlayer player) {
-        HYServerPlayer hyPlayer=(HYServerPlayer)player;
-        if(hyPlayer.getCoin()>=15){
+        HYServerPlayer hyPlayer = (HYServerPlayer) player;
+        if (hyPlayer.getCoin() >= 15) {
             hyPlayer.reduceCoin(15);
             return true;
         }

@@ -5,6 +5,6 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class KingRubyRender extends GeoEntityRenderer<KingRuby> {
     public KingRubyRender(EntityRendererProvider.Context context) {
-        super(context,new KingRubyModel());
+        super(context, new KingRubyModel());
     }
 }

@@ -91,7 +91,7 @@
 | 主题 | 数量 | 说明 |
 |---|---:|---|
 | 护甲（8 套 ×4 + hare_boots/soldiers_helmet/speed_boots） | 35 | Java 无任何护甲 |
-| 技能道具 `*_skill_1/2`（12 职业） | 24 | Java 改用按键（`HYKeys`）触发，属设计变更，但道具本身缺失 |
+| 技能道具 `*_skill_1/2`（12 职业） | 24 | Java 改用按键（`HYKeyMappings`）触发，属设计变更，但道具本身缺失 |
 | 图鉴 `article_1..26` | 25 | 无 |
 | 药剂 `medicine_1..14` | 14 | 只有 `complex_potion` 一种 |
 | 药锅 `desert_herbpot*` | 8 | 无 |

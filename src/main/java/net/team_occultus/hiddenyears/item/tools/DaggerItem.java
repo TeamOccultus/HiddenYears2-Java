@@ -5,6 +5,6 @@ import net.minecraft.world.item.Tier;
 
 public class DaggerItem extends SwordItem {
     public DaggerItem(Tier tier, Properties properties) {
-        super(tier,properties);
+        super(tier, properties);
     }
 }

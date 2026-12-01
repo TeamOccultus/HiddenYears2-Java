@@ -7,6 +7,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+
 import java.util.stream.Stream;
 
 public class MagicSmithingTableRecipeSerializer implements RecipeSerializer<MagicSmithingTableRecipe> {
@@ -28,22 +29,22 @@ public class MagicSmithingTableRecipeSerializer implements RecipeSerializer<Magi
             MagicSmithingTableRecipe.Type type = MagicSmithingTableRecipe.Type.valueOf2(ops.getStringValue(input.get("model_type")).getOrThrow());
             DataResult<String> lore1 = ops.getStringValue(input.get("lore"));
             String lore = "";
-            if(lore1.isSuccess()){
+            if (lore1.isSuccess()) {
                 lore = lore1.getOrThrow();
             }
             String base = ops.getStringValue(input.get("base")).getOrThrow();
             String addition = ops.getStringValue(input.get("addition")).getOrThrow();
             ItemStack output = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(ops.getStringValue(input.get("output")).getOrThrow())));
-            return DataResult.success(new MagicSmithingTableRecipe(type,lore,base,addition,output));
+            return DataResult.success(new MagicSmithingTableRecipe(type, lore, base, addition, output));
         }
 
         @Override
         public <T> RecordBuilder<T> encode(MagicSmithingTableRecipe input, DynamicOps<T> ops, RecordBuilder<T> prefix) {
-            prefix.add("model_type",ops.createString(input.type().toString()));
-            prefix.add("lore",ops.createString(input.lore()));
-            prefix.add("base",ops.createString(input.base()));
-            prefix.add("addition",ops.createString(input.addition()));
-            prefix.add("output",ops.createString(BuiltInRegistries.ITEM.getKey(input.output().getItem()).toString()));
+            prefix.add("model_type", ops.createString(input.type().toString()));
+            prefix.add("lore", ops.createString(input.lore()));
+            prefix.add("base", ops.createString(input.base()));
+            prefix.add("addition", ops.createString(input.addition()));
+            prefix.add("output", ops.createString(BuiltInRegistries.ITEM.getKey(input.output().getItem()).toString()));
             return prefix;
         }
     };
@@ -53,12 +54,13 @@ public class MagicSmithingTableRecipeSerializer implements RecipeSerializer<Magi
     public MapCodec<MagicSmithingTableRecipe> codec() {
         return MAP_CODEC;
     }
-    public static final StreamCodec<RegistryFriendlyByteBuf,MagicSmithingTableRecipe> STREAM_CODEC= new StreamCodec<>() {
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, MagicSmithingTableRecipe> STREAM_CODEC = new StreamCodec<>() {
         @Override
         public MagicSmithingTableRecipe decode(RegistryFriendlyByteBuf buf) {
             return new MagicSmithingTableRecipe(
-                    buf.readEnum(MagicSmithingTableRecipe.Type.class),buf.readUtf(),buf.readUtf(),
-                    buf.readUtf(),!buf.readBoolean()? ItemStack.STREAM_CODEC.decode(buf):ItemStack.EMPTY);
+                    buf.readEnum(MagicSmithingTableRecipe.Type.class), buf.readUtf(), buf.readUtf(),
+                    buf.readUtf(), !buf.readBoolean() ? ItemStack.STREAM_CODEC.decode(buf) : ItemStack.EMPTY);
         }
 
         @Override
@@ -69,9 +71,10 @@ public class MagicSmithingTableRecipeSerializer implements RecipeSerializer<Magi
             buf.writeUtf(recipe.addition());
             boolean empty = recipe.output().isEmpty();
             buf.writeBoolean(empty);
-            if(!empty)ItemStack.STREAM_CODEC.encode(buf,recipe.output());
+            if (!empty) ItemStack.STREAM_CODEC.encode(buf, recipe.output());
         }
     };
+
     @Override
     public StreamCodec<RegistryFriendlyByteBuf, MagicSmithingTableRecipe> streamCodec() {
         return STREAM_CODEC;
